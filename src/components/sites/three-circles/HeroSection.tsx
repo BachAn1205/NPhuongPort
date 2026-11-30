@@ -1,8 +1,13 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 export function HeroSection() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   const scrollToContact = () => {
     const el = document.getElementById("contact-section");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -21,9 +26,12 @@ export function HeroSection() {
           {/* bold with image upload placeholder frame */}
           <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>b</span>
-            <span className="inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors align-middle mx-1 shadow-sm cursor-pointer group" title="Khung ảnh đại diện - Bấm để tải ảnh lên">
+            <span
+              className="inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors align-middle mx-1 shadow-sm cursor-pointer group"
+              title={t.hero.avatarTitle}
+            >
               <span className="text-[9px] sm:text-[11px] font-bold text-[#D93863] text-center px-1 leading-tight group-hover:scale-105 transition-transform">
-                Khung ảnh
+                {t.hero.avatarPlaceholder}
               </span>
             </span>
             <span>ld</span>
@@ -55,16 +63,16 @@ export function HeroSection() {
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
           <div className="md:col-span-6 md:pr-4 space-y-2">
             <p className="font-heading font-bold text-base sm:text-lg text-[#21151A]">
-              Do Vu Nam Phuong
+              {t.common.name}
             </p>
             <p className="font-sans text-xs sm:text-sm text-[#756369] leading-relaxed">
-              History-Specialized High School Student | Hanoi, Vietnam
+              {t.hero.leadBio}
               <br />
-              Hanoi - Amsterdam High School for the Gifted (Class of 2027)
+              {t.common.school}
             </p>
-            {/* Red text / comment from docx -> Đang đợi thông tin */}
+            {/* Pending comment card */}
             <div className="p-3 bg-[#FFF0F3] rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs text-[#D93863] font-medium leading-relaxed">
-              <span className="font-bold">Đang đợi thông tin:</span> Câu mở đầu (15-20 từ) giới thiệu điều em đang quan tâm tìm hiểu về mối liên kết giữa lịch sử, đời sống người trẻ và nghệ thuật kể chuyện.
+              <span className="font-bold">{t.common.waitingInfo}:</span> {t.hero.leadPrompt}
             </div>
           </div>
           <div className="md:col-span-6">
@@ -79,8 +87,8 @@ export function HeroSection() {
           <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>gr</span>
             <div className="inline-flex flex-col items-center justify-center w-[54px] h-[54px] sm:w-[74px] sm:h-[74px] md:w-[88px] md:h-[88px] rounded-full border border-dashed border-[#D4BAC2] bg-[#FFF6F8] mx-1 align-middle select-none">
-              <span className="text-xs sm:text-sm text-[#21151A] font-semibold leading-tight">class</span>
-              <span className="text-xs sm:text-sm md:text-base text-[#D93863] font-bold leading-tight">2027</span>
+              <span className="text-xs sm:text-sm text-[#21151A] font-semibold leading-tight">{t.hero.classLabel}</span>
+              <span className="text-xs sm:text-sm md:text-base text-[#D93863] font-bold leading-tight">{t.hero.classYear}</span>
             </div>
             <span>wth</span>
           </div>
@@ -90,13 +98,13 @@ export function HeroSection() {
               onClick={scrollToAbout}
               className="px-6 py-3.5 sm:px-8 sm:py-4 bg-[#FEE79A] text-[#21151A] rounded-2xl font-sans font-medium text-xs sm:text-sm shadow-sm hover:bg-[#FEDC70] hover:shadow-md transition-all active:scale-95"
             >
-              Explore Portfolio
+              {t.common.explorePortfolio}
             </button>
             <button
               onClick={scrollToContact}
               className="px-6 py-3.5 sm:px-8 sm:py-4 bg-[#21151A] text-white rounded-2xl font-sans font-medium text-xs sm:text-sm shadow-sm hover:bg-[#150D10] hover:shadow-md transition-all active:scale-95"
             >
-              Get in Touch
+              {t.common.getInTouch}
             </button>
           </div>
         </div>

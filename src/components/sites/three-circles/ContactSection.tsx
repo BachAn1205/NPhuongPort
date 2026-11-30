@@ -2,8 +2,13 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 export function ContactSection() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [regarding, setRegarding] = useState("");
@@ -21,13 +26,13 @@ export function ContactSection() {
         {/* Section Header */}
         <div className="text-center mb-10">
           <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
-            05 contact &amp; cv
+            {t.contact.badge}
           </span>
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#21151A] tracking-tight mt-1">
-            Let&rsquo;s Connect &amp; Create Meaningful Stories
+            {t.contact.headline}
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#756369] mt-2 max-w-lg mx-auto">
-            Mở rộng cơ hội hợp tác trong các dự án cộng đồng, nghiên cứu văn hóa – lịch sử, và hoạt động nghệ thuật.
+            {t.contact.subhead}
           </p>
         </div>
 
@@ -39,10 +44,10 @@ export function ContactSection() {
                 ✓
               </div>
               <h3 className="font-heading font-bold text-xl text-[#21151A]">
-                Cảm ơn bạn đã gửi lời nhắn!
+                {t.contact.form.successTitle}
               </h3>
               <p className="text-sm text-[#756369]">
-                Nam Phương sẽ phản hồi tới bạn qua email sớm nhất có thể.
+                {t.contact.form.successMessage}
               </p>
             </div>
           ) : (
@@ -51,47 +56,47 @@ export function ContactSection() {
               className="space-y-6 font-sans text-sm sm:text-base leading-loose text-[#21151A]"
             >
               <div className="flex flex-wrap items-baseline gap-2">
-                <span>Xin chào Nam Phương, tôi là</span>
+                <span>{t.contact.form.greeting}</span>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="họ và tên"
+                  placeholder={t.contact.form.namePlaceholder}
                   className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent min-w-[140px] text-[#21151A] font-medium"
                 />
-                <span>, email của tôi là</span>
+                <span>{t.contact.form.emailConnector}</span>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="địa chỉ email"
+                  placeholder={t.contact.form.emailPlaceholder}
                   className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent min-w-[180px] text-[#21151A] font-medium"
                 />
               </div>
 
               <div className="flex flex-wrap items-baseline gap-2">
-                <span>, tôi muốn liên hệ về</span>
+                <span>{t.contact.form.regardingConnector}</span>
                 <input
                   type="text"
                   value={regarding}
                   onChange={(e) => setRegarding(e.target.value)}
-                  placeholder="dự án cộng đồng, nghiên cứu, nghệ thuật..."
+                  placeholder={t.contact.form.regardingPlaceholder}
                   className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent flex-1 min-w-[200px] text-[#21151A] font-medium"
                 />
               </div>
 
               <div className="pt-2">
                 <label className="block text-sm text-[#756369] mb-2 font-medium">
-                  Nội dung chi tiết:
+                  {t.contact.form.messageLabel}
                 </label>
                 <textarea
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Chia sẻ ý tưởng, mục tiêu hoặc lời nhắn gửi của bạn..."
+                  placeholder={t.contact.form.messagePlaceholder}
                   className="w-full p-4 rounded-2xl border border-dashed border-[#D4BAC2] bg-[#FFF6F8]/70 text-sm outline-none focus:border-[#EF6F8E] text-[#21151A] resize-none"
                 />
               </div>
@@ -101,7 +106,7 @@ export function ContactSection() {
                   type="submit"
                   className="px-8 py-3.5 sm:px-10 sm:py-4 bg-[#21151A] text-white rounded-xl font-medium text-sm sm:text-base hover:bg-[#150D10] transition-all active:scale-95 shadow-md"
                 >
-                  Gửi lời nhắn
+                  {t.contact.form.submitButton}
                 </button>
               </div>
             </form>
@@ -111,28 +116,28 @@ export function ContactSection() {
           <div className="mt-8 pt-8 border-t border-[#21151A]/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
-                Email Liên Hệ
+                {t.contact.directCards.emailLabel}
               </span>
               <span className="font-semibold text-[#D93863]">
-                [Đang đợi thông tin: Email Address]
+                {t.contact.directCards.emailValue}
               </span>
             </div>
 
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
-                Địa Điểm
+                {t.contact.directCards.locationLabel}
               </span>
               <span className="font-semibold text-[#21151A]">
-                Hà Nội, Việt Nam
+                {t.contact.directCards.locationValue}
               </span>
             </div>
 
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
-                Resume / CV
+                {t.contact.directCards.cvLabel}
               </span>
               <span className="font-semibold text-[#D93863]">
-                [Đang đợi thông tin: Link to Resume]
+                {t.contact.directCards.cvValue}
               </span>
             </div>
           </div>

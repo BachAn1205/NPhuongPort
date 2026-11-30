@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", sans-serif;
-  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-be-vietnam), "Be Vietnam Pro", "Bricolage Grotesque", sans-serif;
   --font-mono: var(--font-anonymous), "Anonymous Pro", monospace;
   --color-brand-pink: #EF6F8E;
   --color-brand-orange: #EF6F8E;

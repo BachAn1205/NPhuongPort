@@ -1,23 +1,27 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Be_Vietnam_Pro, Anonymous_Pro } from "next/font/google";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const anonymousPro = Anonymous_Pro({
   variable: "--font-anonymous",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +44,7 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${beVietnamPro.variable} ${anonymousPro.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full font-sans bg-[#FFF6F8] text-[#21151A] antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
