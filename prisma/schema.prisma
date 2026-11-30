@@ -7,3 +7,14 @@ datasource db {
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  regarding String?
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}

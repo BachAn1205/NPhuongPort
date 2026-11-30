@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { submitContactMessage } from "@/app/actions/contact";
 
 export function ContactSection() {
   const { language } = useLanguage();
@@ -13,11 +14,27 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [regarding, setRegarding] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setErrorMsg("");
+
+    try {
+      const res = await submitContactMessage({ name, email, regarding, message });
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMsg(language === "vi" ? "Có lỗi xảy ra khi gửi tin nhắn, vui lòng thử lại." : "Failed to send message, please try again.");
+      }
+    } catch {
+      setErrorMsg(language === "vi" ? "Không thể kết nối đến máy chủ." : "Could not connect to the server.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -101,12 +118,28 @@ export function ContactSection() {
                 />
               </div>
 
+              {errorMsg && (
+                <div className="p-3 bg-red-50 text-red-600 rounded-xl text-xs font-medium border border-red-200 text-center">
+                  {errorMsg}
+                </div>
+              )}
+
               <div className="pt-4 flex justify-center">
                 <button
                   type="submit"
-                  className="px-8 py-3.5 sm:px-10 sm:py-4 bg-[#21151A] text-white rounded-xl font-medium text-sm sm:text-base hover:bg-[#150D10] transition-all active:scale-95 shadow-md"
+                  disabled={loading}
+                  className="px-8 py-3.5 sm:px-10 sm:py-4 bg-[#21151A] text-white rounded-xl font-medium text-sm sm:text-base hover:bg-[#150D10] transition-all active:scale-95 shadow-md disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-                  {t.contact.form.submitButton}
+                  {loading && (
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                  )}
+                  <span>
+                    {loading
+                      ? language === "vi"
+                        ? "Đang gửi..."
+                        : "Sending..."
+                      : t.contact.form.submitButton}
+                  </span>
                 </button>
               </div>
             </form>
