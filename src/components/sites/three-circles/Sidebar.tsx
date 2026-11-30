@@ -177,24 +177,24 @@ export function Sidebar() {
             <LanguageSwitcher variant="sidebar" />
           </div>
 
-          <nav className="flex flex-col gap-2.5">
+          <nav className="flex flex-col gap-2">
             {/* 01 About */}
             <div
               onMouseEnter={() => setHoveredSection("about")}
               onMouseLeave={() => setHoveredSection(null)}
               onClick={() => scrollTo("about-section")}
-              className="bg-[#FEE79A] rounded-2xl p-3.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
+              className="bg-[#FEE79A] rounded-xl px-3.5 py-2.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-[#21151A]">{t.nav.about}</span>
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center font-bold text-xs text-[#21151A]">
+                <span className="font-heading font-bold text-sm text-[#21151A]">{t.nav.about}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center font-bold text-[11px] text-[#21151A]">
                   01
                 </span>
               </div>
               {currentActive === "about" && (
-                <div className="pt-3 mt-2.5 border-t border-[#21151A]/10 flex items-center justify-between text-xs animate-in fade-in duration-200">
+                <div className="pt-2 mt-2 border-t border-[#21151A]/10 flex items-center justify-between text-[11px] animate-in fade-in duration-200">
                   <span className="font-semibold text-[#21151A]">{t.nav.aboutDesc}</span>
-                  <span className="text-[#D93863] font-bold text-[11px]">2024-2027</span>
+                  <span className="text-[#D93863] font-bold text-[10px]">2024-2027</span>
                 </div>
               )}
             </div>
@@ -204,16 +204,16 @@ export function Sidebar() {
               onMouseEnter={() => setHoveredSection("impact")}
               onMouseLeave={() => setHoveredSection(null)}
               onClick={() => scrollTo("education-impact-section")}
-              className="bg-[#FEE79A] rounded-2xl p-3.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
+              className="bg-[#FEE79A] rounded-xl px-3.5 py-2.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-[#21151A]">{t.nav.impact}</span>
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center font-bold text-xs text-[#21151A]">
+                <span className="font-heading font-bold text-sm text-[#21151A]">{t.nav.impact}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center font-bold text-[11px] text-[#21151A]">
                   02
                 </span>
               </div>
               {currentActive === "impact" && (
-                <div className="pt-3 mt-2.5 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
+                <div className="pt-2 mt-2 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
                   <span className="font-semibold">{t.nav.impactDesc}</span>
                 </div>
               )}
@@ -224,16 +224,16 @@ export function Sidebar() {
               onMouseEnter={() => setHoveredSection("arts")}
               onMouseLeave={() => setHoveredSection(null)}
               onClick={() => scrollTo("artistic-works-section")}
-              className="bg-[#FEE79A] rounded-2xl p-3.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
+              className="bg-[#FEE79A] rounded-xl px-3.5 py-2.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-[#21151A]">{t.nav.arts}</span>
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center font-bold text-xs text-[#21151A]">
+                <span className="font-heading font-bold text-sm text-[#21151A]">{t.nav.arts}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center font-bold text-[11px] text-[#21151A]">
                   03
                 </span>
               </div>
               {currentActive === "arts" && (
-                <div className="pt-3 mt-2.5 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
+                <div className="pt-2 mt-2 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
                   <span className="font-semibold">{t.nav.artsDesc}</span>
                 </div>
               )}
@@ -244,16 +244,16 @@ export function Sidebar() {
               onMouseEnter={() => setHoveredSection("honors")}
               onMouseLeave={() => setHoveredSection(null)}
               onClick={() => scrollTo("honors-section")}
-              className="bg-[#FEE79A] rounded-2xl p-3.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
+              className="bg-[#FEE79A] rounded-xl px-3.5 py-2.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-[#21151A]">{t.nav.honors}</span>
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center font-bold text-xs text-[#21151A]">
+                <span className="font-heading font-bold text-sm text-[#21151A]">{t.nav.honors}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center font-bold text-[11px] text-[#21151A]">
                   04
                 </span>
               </div>
               {currentActive === "honors" && (
-                <div className="pt-3 mt-2.5 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
+                <div className="pt-2 mt-2 border-t border-[#21151A]/10 flex flex-col gap-1 text-[11px] text-[#21151A] animate-in fade-in duration-200">
                   <span className="font-semibold">{t.nav.honorsDesc}</span>
                 </div>
               )}
@@ -264,18 +264,18 @@ export function Sidebar() {
               onMouseEnter={() => setHoveredSection("contact")}
               onMouseLeave={() => setHoveredSection(null)}
               onClick={() => scrollTo("contact-section")}
-              className="bg-[#FEE79A] rounded-2xl p-3.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
+              className="bg-[#FEE79A] rounded-xl px-3.5 py-2.5 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-[#21151A]">{t.nav.contact}</span>
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center font-bold text-xs text-[#21151A]">
+                <span className="font-heading font-bold text-sm text-[#21151A]">{t.nav.contact}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center font-bold text-[11px] text-[#21151A]">
                   05
                 </span>
               </div>
               {currentActive === "contact" && (
-                <div className="pt-3 mt-2.5 border-t border-[#21151A]/10 flex items-center justify-between text-xs animate-in fade-in duration-200">
+                <div className="pt-2 mt-2 border-t border-[#21151A]/10 flex items-center justify-between text-[11px] animate-in fade-in duration-200">
                   <span className="font-semibold text-[#21151A]">{t.common.hanoiVietnam}</span>
-                  <span className="text-[#D93863] font-bold text-[11px]">{t.common.getInTouch}</span>
+                  <span className="text-[#D93863] font-bold text-[10px]">{t.common.getInTouch}</span>
                 </div>
               )}
             </div>
