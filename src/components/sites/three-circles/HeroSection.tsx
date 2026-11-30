@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 
 export function HeroSection() {
   const scrollToContact = () => {
@@ -9,28 +8,29 @@ export function HeroSection() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToAbout = () => {
+    const el = document.getElementById("about-section");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section id="hero" className="w-full pt-4 pb-16 md:pb-24">
-      <div className="flex flex-col gap-4 md:gap-8">
+    <section id="hero" className="w-full pt-4 pb-14 md:pb-20">
+      <div className="flex flex-col gap-5 md:gap-8">
         {/* Row 1: "bold moves" */}
         <div className="flex flex-wrap items-baseline gap-x-4 md:gap-x-8">
-          {/* bold */}
-          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[52px] sm:text-[76px] md:text-[96px] lg:text-[112px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
+          {/* bold with image upload placeholder frame */}
+          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>b</span>
-            <span className="inline-block relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[86px] md:h-[86px] lg:w-[92px] lg:h-[92px] rounded-full overflow-hidden align-middle mx-1 shadow-sm">
-              <Image
-                src="/sites/three-circles/16-Y1rpbPtKnTjQTLhSQ5SACNd6MM.jpg"
-                alt="Head illustration profile"
-                fill
-                priority
-                className="object-cover"
-              />
+            <span className="inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors align-middle mx-1 shadow-sm cursor-pointer group" title="Khung ảnh đại diện - Bấm để tải ảnh lên">
+              <span className="text-[9px] sm:text-[11px] font-bold text-[#D93863] text-center px-1 leading-tight group-hover:scale-105 transition-transform">
+                Khung ảnh
+              </span>
             </span>
             <span>ld</span>
           </div>
 
           {/* moves */}
-          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[52px] sm:text-[76px] md:text-[96px] lg:text-[112px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
+          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>m</span>
             {/* The exact triple lunar crescent mask */}
             <span className="relative inline-block w-[95px] sm:w-[125px] md:w-[145px] h-[55px] sm:h-[75px] md:h-[90px] align-middle mx-1 select-none">
@@ -51,37 +51,54 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Row 2: Subtitle + "inspire" */}
+        {/* Row 2: Subtitle & Information */}
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
-          <div className="md:col-span-5 md:pr-4">
-            <p className="font-sans text-sm sm:text-base text-[#21151A] font-normal leading-relaxed">
-              we combine insight, strategy, and design to help you move forward confidently, achieving results that last and make an impact.
+          <div className="md:col-span-6 md:pr-4 space-y-2">
+            <p className="font-heading font-bold text-base sm:text-lg text-[#21151A]">
+              Do Vu Nam Phuong
             </p>
+            <p className="font-sans text-xs sm:text-sm text-[#756369] leading-relaxed">
+              History-Specialized High School Student | Hanoi, Vietnam
+              <br />
+              Hanoi - Amsterdam High School for the Gifted (Class of 2027)
+            </p>
+            {/* Red text / comment from docx -> Đang đợi thông tin */}
+            <div className="p-3 bg-[#FFF0F3] rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs text-[#D93863] font-medium leading-relaxed">
+              <span className="font-bold">Đang đợi thông tin:</span> Câu mở đầu (15-20 từ) giới thiệu điều em đang quan tâm tìm hiểu về mối liên kết giữa lịch sử, đời sống người trẻ và nghệ thuật kể chuyện.
+            </div>
           </div>
-          <div className="md:col-span-7">
-            <h1 className="font-heading font-extrabold text-[58px] sm:text-[84px] md:text-[104px] lg:text-[124px] leading-[0.85] tracking-[-0.04em] text-[#21151A]">
+          <div className="md:col-span-6">
+            <h1 className="font-heading font-extrabold text-[58px] sm:text-[84px] md:text-[104px] lg:text-[120px] leading-[0.85] tracking-[-0.04em] text-[#21151A]">
               inspire
             </h1>
           </div>
         </div>
 
-        {/* Row 3: "growth" + Button */}
+        {/* Row 3: "growth" + Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
-          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[52px] sm:text-[76px] md:text-[96px] lg:text-[112px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
+          <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>gr</span>
             <div className="inline-flex flex-col items-center justify-center w-[54px] h-[54px] sm:w-[74px] sm:h-[74px] md:w-[88px] md:h-[88px] rounded-full border border-dashed border-[#D4BAC2] bg-[#FFF6F8] mx-1 align-middle select-none">
-              <span className="text-xs sm:text-sm text-[#21151A] font-semibold leading-tight">since</span>
-              <span className="text-xs sm:text-sm md:text-base text-[#D93863] font-bold leading-tight">2015</span>
+              <span className="text-xs sm:text-sm text-[#21151A] font-semibold leading-tight">class</span>
+              <span className="text-xs sm:text-sm md:text-base text-[#D93863] font-bold leading-tight">2027</span>
             </div>
             <span>wth</span>
           </div>
 
-          <button
-            onClick={scrollToContact}
-            className="px-8 py-4 sm:px-10 sm:py-5 bg-[#FEE79A] text-[#21151A] rounded-2xl font-sans font-medium text-sm sm:text-base shadow-sm hover:bg-[#FEDC70] hover:shadow-md transition-all duration-200 active:scale-95"
-          >
-            get started now
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={scrollToAbout}
+              className="px-6 py-3.5 sm:px-8 sm:py-4 bg-[#FEE79A] text-[#21151A] rounded-2xl font-sans font-medium text-xs sm:text-sm shadow-sm hover:bg-[#FEDC70] hover:shadow-md transition-all active:scale-95"
+            >
+              Explore Portfolio
+            </button>
+            <button
+              onClick={scrollToContact}
+              className="px-6 py-3.5 sm:px-8 sm:py-4 bg-[#21151A] text-white rounded-2xl font-sans font-medium text-xs sm:text-sm shadow-sm hover:bg-[#150D10] hover:shadow-md transition-all active:scale-95"
+            >
+              Get in Touch
+            </button>
+          </div>
         </div>
       </div>
     </section>

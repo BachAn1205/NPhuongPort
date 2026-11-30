@@ -21,8 +21,9 @@ const anonymousPro = Anonymous_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "three circles - One-Page Creative Studio Template",
-  description: "we combine insight, strategy, and design to help you move forward confidently, achieving results that last and make an impact.",
+  title: "Đỗ Vũ Nam Phương | History, Social Sciences & Arts Portfolio",
+  description:
+    "Portfolio cá nhân của Đỗ Vũ Nam Phương - Học sinh Chuyên Sử, Trường THPT Chuyên Hà Nội - Amsterdam (Niên khóa 2024 - 2027).",
   icons: {
     icon: "/sites/three-circles/0-FINFuWlDrvdTGrMGIQHG2CfiNQ.svg",
   },

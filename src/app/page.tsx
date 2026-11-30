@@ -2,20 +2,20 @@ import React from "react";
 import { Sidebar } from "@/components/sites/three-circles/Sidebar";
 import { TopBar } from "@/components/sites/three-circles/TopBar";
 import { HeroSection } from "@/components/sites/three-circles/HeroSection";
-import { ProjectsSection } from "@/components/sites/three-circles/ProjectsSection";
 import { AboutSection } from "@/components/sites/three-circles/AboutSection";
+import { ProjectsSection } from "@/components/sites/three-circles/ProjectsSection";
 import { ServicesSection } from "@/components/sites/three-circles/ServicesSection";
-import { AwardsSection } from "@/components/sites/three-circles/AwardsSection";
 import { StatsSection } from "@/components/sites/three-circles/StatsSection";
-import { TestimonialsSection } from "@/components/sites/three-circles/TestimonialsSection";
+import { AwardsSection } from "@/components/sites/three-circles/AwardsSection";
 import { BlogSection } from "@/components/sites/three-circles/BlogSection";
+import { TestimonialsSection } from "@/components/sites/three-circles/TestimonialsSection";
 import { ContactSection } from "@/components/sites/three-circles/ContactSection";
 import { FooterBanner } from "@/components/sites/three-circles/FooterBanner";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FFF6F8] text-[#21151A] relative selection:bg-[#EF6F8E]/20 selection:text-[#EF6F8E]">
-      {/* Sidebar Navigation (Desktop Fixed / Mobile Header & Drawer) */}
+      {/* Sidebar Navigation (Desktop Fixed / Mobile Drawer) */}
       <Sidebar />
 
       {/* Main Content Stream */}
@@ -23,13 +23,13 @@ export default function Home() {
         <div className="w-full max-w-[980px]">
           <TopBar />
           <HeroSection />
-          <ProjectsSection />
           <AboutSection />
+          <ProjectsSection />
           <ServicesSection />
-          <AwardsSection />
           <StatsSection />
-          <TestimonialsSection />
+          <AwardsSection />
           <BlogSection />
+          <TestimonialsSection />
           <ContactSection />
           <FooterBanner />
         </div>

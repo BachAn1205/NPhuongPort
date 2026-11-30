@@ -1,136 +1,191 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 
-interface ProjectItem {
+interface ProjectDetail {
   id: string;
   title: string;
-  category: string;
-  year: string;
-  image: string;
+  subtitle: string;
+  role: string;
+  timeline: string;
+  overview: string;
+  metrics: { label: string; value: string }[];
+  responsibilities: string[];
+  reflectionPrompt: string;
+  imageLabel: string;
 }
 
-const projects: ProjectItem[] = [
+const projectsData: ProjectDetail[] = [
   {
-    id: "1",
-    title: "art by fóra",
-    category: "portfolio website, artist",
-    year: "2024",
-    image: "/sites/three-circles/18-yBkMfuBWYvLOn2duo0PdDtLoU.jpg",
+    id: "hshk",
+    title: "High School Help Kit (HSHK)",
+    subtitle: "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS & THPT toàn quốc",
+    role: "Head of Human Resources (Trưởng ban Nhân sự)",
+    timeline: "2024 – Hiện tại",
+    overview:
+      "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS và THPT trên toàn quốc, đồng hành và hỗ trợ học sinh qua các kỳ thi tuyển sinh và định hướng tương lai.",
+    metrics: [
+      { value: "70.000+", label: "người theo dõi trên mạng xã hội" },
+      { value: "14", label: "nhóm học tập chuyên biệt ôn thi" },
+      { value: "600+", label: "học sinh & phụ huynh tại Unboxing Day 2025" },
+      { value: "100+", label: "tài liệu, đề thi & bài viết xuất bản" },
+    ],
+    responsibilities: [
+      "Lãnh đạo và quản lý nhân sự: Điều hành toàn bộ hoạt động tuyển dụng, đào tạo và gắn kết đội ngũ thành viên của tổ chức.",
+      "Đồng tổ chức sự kiện 'Unboxing Day 2025': Sự kiện offline lớn nhất trong năm của HSHK với quy mô 600+ người tham dự; phụ trách điều phối nhân sự vận hành, quản lý tình nguyện viên và hỗ trợ trải nghiệm của người tham dự.",
+      "Quản lý vận hành cộng đồng: Điều phối hoạt động của 14 nhóm học tập, đảm bảo môi trường học tập tích cực, an toàn và hiệu quả cho hàng nghìn học sinh.",
+    ],
+    reflectionPrompt:
+      "Cần trả lời: Việc quản lý một đội ngũ trẻ và phục vụ cộng đồng 70k+ học sinh dạy bạn điều gì về lãnh đạo? Bài học lớn nhất là gì?",
+    imageLabel: "Dự án High School Help Kit (HSHK) / Unboxing Day 2025",
   },
   {
-    id: "2",
-    title: "alex rey creative",
-    category: "designer portfolio, freelancer",
-    year: "2023",
-    image: "/sites/three-circles/19-ktPHjCuIErnOoG1BPysqhtv8RC0.jpg",
-  },
-  {
-    id: "3",
-    title: "studio haven",
-    category: "creative studio, fashion designer",
-    year: "2022",
-    image: "/sites/three-circles/20-h0mV9Qi9c17r629V7vKSwTw9HB4.jpg",
-  },
-  {
-    id: "4",
-    title: "mindset method",
-    category: "life coach, wellness trainer",
-    year: "2022",
-    image: "/sites/three-circles/21-YMBp9FSoc4CCy0g5MVt5aVBcvH0.jpg",
-  },
-  {
-    id: "5",
-    title: "create with lani",
-    category: "content creator, educator",
-    year: "2021",
-    image: "/sites/three-circles/22-FUx9ElDEQUIdDArSgTgUt7Mo8pY.jpg",
+    id: "advisor-advisee",
+    title: "Dự án Advisor x Advisee 2025",
+    subtitle: "Chương trình gia sư & cố vấn học tập môn Lịch sử chuyên",
+    role: "Tutor / Mentor (Gia sư trực tiếp môn Lịch sử)",
+    timeline: "2025",
+    overview:
+      "Chương trình đồng hành, hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Sử tại các trường THPT chuyên trên địa bàn Hà Nội.",
+    metrics: [
+      { value: "1-on-1", label: "cố vấn & định hướng cá nhân hóa" },
+      { value: "100%", label: "tận tâm bám sát tiến độ học tập" },
+      { value: "Chuyên Sử", label: "chuẩn đầu ra tuyển sinh lớp 10" },
+    ],
+    responsibilities: [
+      "Hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Sử tại Hà Nội.",
+      "Xây dựng lộ trình học tập cá nhân hóa, phương pháp ghi nhớ dòng sự kiện và kỹ năng viết luận lịch sử.",
+      "Giúp học sinh đạt kết quả tốt trong kỳ thi tuyển sinh vào các trường THPT chuyên.",
+    ],
+    reflectionPrompt:
+      "Chia sẻ cảm nhận khi từ một thí sinh đi thi trở thành người hướng dẫn, áp lực thi cử và sự đồng hành cùng các em học sinh lớp 9.",
+    imageLabel: "Dự án Advisor x Advisee 2025 / Hoạt động giảng dạy & cố vấn",
   },
 ];
 
 export function ProjectsSection() {
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>("hshk");
+  const activeProject =
+    projectsData.find((p) => p.id === selectedProjectId) || projectsData[0];
 
   return (
-    <section id="project-section" className="w-full py-12 md:py-20">
-      {/* Featured Project Card */}
-      <div className="relative w-full rounded-3xl overflow-hidden bg-[#EAE5D9] shadow-md border border-[#21151A]/10 group">
-        {/* Top Badges */}
-        <div className="absolute top-5 left-5 z-20">
-          <span className="inline-block px-3.5 py-1.5 bg-[#FEE79A] text-[#21151A] text-xs font-semibold rounded-full shadow-sm">
-            featured project
+    <section id="project-section" className="w-full py-12 md:py-20 scroll-mt-20">
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
+            02 education &amp; community impact
           </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight mt-1">
+            Empowering youth &amp; education
+          </h2>
         </div>
 
-        {/* Featured Image */}
-        <div className="relative w-full h-[360px] sm:h-[480px] md:h-[580px]">
-          <Image
-            src="/sites/three-circles/17-dUn1icWRzytnyPL83HNAC2QxzI.jpg"
-            alt="the bold coach featured project"
-            fill
-            priority
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-          />
-          {/* Subtle bottom gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-        </div>
-
-        {/* Overlay Info at bottom */}
-        <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-white">
-          <div>
-            <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-white drop-shadow">
-              the bold coach
-            </h3>
-            <p className="font-sans text-xs sm:text-sm text-white/80 font-medium">
-              coaching, female entrepreneur
-            </p>
-          </div>
-          <div className="font-mono text-sm text-white/80 font-medium">
-            2025
-          </div>
+        {/* Project Selector Tabs */}
+        <div className="flex items-center gap-2 bg-white/70 p-1.5 rounded-2xl border border-[#21151A]/10 self-start sm:self-auto">
+          {projectsData.map((proj) => (
+            <button
+              key={proj.id}
+              onClick={() => setSelectedProjectId(proj.id)}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                selectedProjectId === proj.id
+                  ? "bg-[#EF6F8E] text-white shadow-sm"
+                  : "text-[#756369] hover:text-[#21151A] hover:bg-black/5"
+              }`}
+            >
+              {proj.id === "hshk" ? "High School Help Kit" : "Advisor x Advisee"}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Project Rows */}
-      <div className="mt-12 flex flex-col divide-y divide-[#21151A]/10 border-t border-[#21151A]/10">
-        {projects.map((item) => (
-          <div
-            key={item.id}
-            onMouseEnter={() => setHoveredProject(item.id)}
-            onMouseLeave={() => setHoveredProject(null)}
-            className={`group relative py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer px-2 rounded-xl transition-all ${
-              hoveredProject === item.id ? "bg-black/[0.03] pl-4" : "hover:bg-black/[0.02]"
-            }`}
-          >
-            {/* Title & Preview */}
-            <div className="flex items-center gap-4">
-              <h4 className="font-heading font-bold text-lg sm:text-xl text-[#21151A] group-hover:text-[#D93863] transition-colors">
-                {item.title}
-              </h4>
-              <div
-                className="relative w-12 h-12 rounded-lg overflow-hidden border border-black/10 shadow-sm transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:scale-90 sm:group-hover:scale-100"
-              >
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            {/* Category & Year */}
-            <div className="flex items-center justify-between sm:justify-end gap-8 sm:gap-16">
-              <span className="font-sans text-xs sm:text-sm text-[#756369]">
-                {item.category}
-              </span>
-              <span className="font-mono text-xs sm:text-sm text-[#756369]">
-                {item.year}
-              </span>
-            </div>
+      {/* Flagship Project Card */}
+      <div className="relative w-full rounded-3xl overflow-hidden bg-white shadow-xl border border-[#21151A]/10 p-6 sm:p-10">
+        {/* Top Badges */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#21151A]/10">
+          <div className="flex items-center gap-2">
+            <span className="inline-block px-3.5 py-1.5 bg-[#FEE79A] text-[#21151A] text-xs font-bold rounded-full shadow-sm">
+              Featured Initiative
+            </span>
+            <span className="font-mono text-xs text-[#756369] font-medium">
+              {activeProject.timeline}
+            </span>
           </div>
-        ))}
+
+          <span className="font-sans text-xs sm:text-sm text-[#D93863] font-semibold">
+            {activeProject.role}
+          </span>
+        </div>
+
+        {/* Visual Media Placeholder */}
+        <div className="mt-6 mb-8">
+          <ImagePlaceholder
+            label={activeProject.imageLabel}
+            sublabel="[Đang đợi thông tin ảnh dự án]"
+            aspect="aspect-[16/9]"
+            height="h-[260px] sm:h-[380px] md:h-[440px]"
+            className="w-full shadow-inner"
+          />
+        </div>
+
+        {/* Project Title & Overview */}
+        <div className="space-y-4">
+          <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
+            {activeProject.title}
+          </h3>
+          <p className="font-sans text-sm sm:text-base text-[#756369] leading-relaxed max-w-3xl">
+            {activeProject.overview}
+          </p>
+        </div>
+
+        {/* Impact Metrics Grid */}
+        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {activeProject.metrics.map((metric, idx) => (
+            <div
+              key={idx}
+              className="bg-[#FFF6F8] rounded-2xl p-4 sm:p-5 border border-[#EF6F8E]/20 flex flex-col justify-between"
+            >
+              <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
+                {metric.value}
+              </div>
+              <p className="font-sans text-xs text-[#756369] mt-2 font-medium leading-snug">
+                {metric.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Key Responsibilities & Achievements */}
+        <div className="mt-8 pt-6 border-t border-[#21151A]/10">
+          <h4 className="font-mono text-xs uppercase tracking-wider text-[#756369] font-bold mb-3">
+            Key Responsibilities &amp; Achievements
+          </h4>
+          <ul className="space-y-2.5">
+            {activeProject.responsibilities.map((resp, rIdx) => (
+              <li
+                key={rIdx}
+                className="flex items-start gap-3 font-sans text-xs sm:text-sm text-[#21151A] leading-relaxed"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#EF6F8E] mt-2 flex-shrink-0"></span>
+                <span>{resp}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Reflection / Key Takeaway (Pending User Input) */}
+        <div className="mt-8 p-5 bg-[#FEE79A]/25 rounded-2xl border-2 border-dashed border-[#FEE79A] text-[#21151A]">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#D93863] animate-pulse"></span>
+            <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider">
+              [Đang đợi thông tin: Reflection / Key Takeaway (2–3 câu)]
+            </span>
+          </div>
+          <p className="font-sans text-xs sm:text-sm text-[#756369] italic leading-relaxed">
+            &ldquo;{activeProject.reflectionPrompt}&rdquo;
+          </p>
+        </div>
       </div>
     </section>
   );

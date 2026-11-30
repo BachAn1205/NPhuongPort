@@ -1,121 +1,90 @@
 import React from "react";
-import Image from "next/image";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 
-interface TestimonialItem {
+interface ReflectionItem {
   name: string;
   role: string;
-  avatar: string;
-  quote: string;
+  quotePrompt: string;
 }
 
-const testimonials: TestimonialItem[] = [
+const communityReflections: ReflectionItem[] = [
   {
-    name: "maya lin",
-    role: "founder, luna botanicals",
-    avatar: "/sites/three-circles/55-CSXZXEKDft8y58gead58gSKEpS4.jpg",
-    quote:
-      "they understood our complex startup vision and brought it to life with clarity, confidence, and incredible attention to detail.",
+    name: "[Đang đợi thông tin: Họ tên]",
+    role: "Cố vấn / Giáo viên hướng dẫn",
+    quotePrompt:
+      "[Đang đợi thông tin: Cảm nhận và nhận xét từ thầy cô, cố vấn học thuật môn Lịch sử]",
   },
   {
-    name: "lena torres",
-    role: "manager",
-    avatar: "/sites/three-circles/56-RaHJbXO2J2TL51JPIktUkQrNc.jpg",
-    quote:
-      "we saw a 2x increase in engagement within weeks. we now attract our dream clients and look like the premium brand we are.",
+    name: "[Đang đợi thông tin: Họ tên]",
+    role: "Đồng nghiệp ban điều hành High School Help Kit",
+    quotePrompt:
+      "[Đang đợi thông tin: Chia sẻ về trải nghiệm làm việc cùng Nam Phương tại HSHK và sự kiện Unboxing Day]",
   },
   {
-    name: "drew kim",
-    role: "co-founder, loopwave",
-    avatar: "/sites/three-circles/57-wnIy8W9r8Ui1p9DnvJ4gfkBQQ.jpg",
-    quote:
-      "they transformed scattered ideas into a stunning, unified brand presence. strategic minds with design mastery — a rare mix.",
+    name: "[Đang đợi thông tin: Họ tên]",
+    role: "Học sinh được cố vấn (Dự án Advisor x Advisee)",
+    quotePrompt:
+      "[Đang đợi thông tin: Cảm nhận của học sinh lớp 9 về sự đồng hành và phương pháp ôn thi chuyên Sử]",
   },
   {
-    name: "michael rey",
-    role: "creative director",
-    avatar: "/sites/three-circles/58-ydhTn3OnZRpEEPjjrDLMUf4xlE.jpg",
-    quote:
-      "they helped us redefine our brand identity, and the response from our customers has been overwhelming.",
+    name: "[Đang đợi thông tin: Họ tên]",
+    role: "Thành viên Khối Chuyên Sử / CLB HoHA Ams",
+    quotePrompt:
+      "[Đang đợi thông tin: Đánh giá về tinh thần trách nhiệm và khả năng kết nối trong các hoạt động ngoại khóa]",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonial-section" className="w-full py-16 md:py-24">
-      <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
-        hear from our satisfied clients
-      </h2>
+    <section id="testimonial-section" className="w-full py-16 md:py-24 scroll-mt-20">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
+            community &amp; mentorship
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight mt-1">
+            Voices &amp; collaborative reflections
+          </h2>
+        </div>
+        <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-xs">
+          Góc nhìn và chia sẻ từ thầy cô, đồng đội và học sinh đồng hành
+        </p>
+      </div>
 
-      {/* Masonry / Grid of Testimonial Cards */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {testimonials.map((item, idx) => (
+      {/* Grid of Testimonial Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {communityReflections.map((item, idx) => (
           <div
             key={idx}
             className="bg-[#FFF0F3] rounded-3xl p-6 sm:p-7 border border-[#21151A]/10 shadow-sm flex flex-col justify-between gap-5 hover:shadow-md transition-shadow"
           >
-            {/* Header: Name, Role & Avatar */}
+            {/* Header: Name, Role & Avatar Placeholder */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="font-heading font-bold text-lg text-[#21151A]">
+                <h3 className="font-heading font-bold text-base sm:text-lg text-[#21151A]">
                   {item.name}
                 </h3>
-                <p className="font-sans text-xs text-[#756369] font-medium">
+                <p className="font-sans text-xs text-[#756369] font-medium mt-0.5">
                   {item.role}
                 </p>
               </div>
 
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-black/10 shadow-inner flex-shrink-0">
-                <Image
-                  src={item.avatar}
-                  alt={item.name}
-                  fill
-                  className="object-cover"
+              <div className="w-12 h-12 flex-shrink-0">
+                <ImagePlaceholder
+                  label="Avatar"
+                  sublabel="[Chờ ảnh]"
+                  aspect="aspect-square"
+                  className="w-full h-full text-[9px] p-1"
                 />
               </div>
             </div>
 
-            {/* Quote */}
-            <p className="font-sans text-xs sm:text-sm text-[#21151A] leading-relaxed font-normal">
-              {item.quote}
-            </p>
+            {/* Waiting Quote */}
+            <div className="p-3.5 bg-white/70 rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs sm:text-sm text-[#756369] italic leading-relaxed">
+              &ldquo;{item.quotePrompt}&rdquo;
+            </div>
           </div>
         ))}
-      </div>
-
-      {/* Social Proof Footer Bar */}
-      <div className="mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-[#21151A]/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Rating */}
-        <div className="flex items-center gap-3">
-          <span className="font-heading font-extrabold text-xl text-[#21151A]">
-            4.5<span className="text-sm font-normal text-[#756369]">/5</span>
-          </span>
-          <div className="flex items-center gap-1 text-[#D93863]">
-            {[...Array(5)].map((_, i) => (
-              <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-            ))}
-          </div>
-          <span className="font-sans text-xs text-[#756369] font-medium">
-            trusted by clients
-          </span>
-        </div>
-
-        {/* Counter & Stack */}
-        <div className="flex items-center gap-3 text-xs sm:text-sm text-[#21151A] font-medium">
-          <div className="flex -space-x-2">
-            <div className="w-7 h-7 rounded-full overflow-hidden border-2 border-white shadow-sm relative">
-              <Image src="/sites/three-circles/55-CSXZXEKDft8y58gead58gSKEpS4.jpg" alt="client" fill className="object-cover" />
-            </div>
-            <div className="w-7 h-7 rounded-full overflow-hidden border-2 border-white shadow-sm relative">
-              <Image src="/sites/three-circles/56-RaHJbXO2J2TL51JPIktUkQrNc.jpg" alt="client" fill className="object-cover" />
-            </div>
-            <div className="w-7 h-7 rounded-full overflow-hidden border-2 border-white shadow-sm relative">
-              <Image src="/sites/three-circles/57-wnIy8W9r8Ui1p9DnvJ4gfkBQQ.jpg" alt="client" fill className="object-cover" />
-            </div>
-          </div>
-          <span>56+ times we&rsquo;ve helped clients take the leap.</span>
-        </div>
       </div>
     </section>
   );

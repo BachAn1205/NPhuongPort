@@ -1,81 +1,87 @@
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 
-interface BlogPost {
+interface WritingPost {
   title: string;
   category: string;
-  date: string;
-  image: string;
-  href: string;
+  status: string;
+  imageLabel: string;
 }
 
-const posts: BlogPost[] = [
+const posts: WritingPost[] = [
   {
-    title: "why your brand needs a story before a logo",
-    category: "branding",
-    date: "nov 12, 2025",
-    image: "/sites/three-circles/63-rAhx0TkmcnYYZFtki4VKhJbO4.jpg",
-    href: "#",
+    title: "Lịch sử và Văn hóa Việt Nam qua lăng kính người trẻ",
+    category: "Nghiên cứu độc lập",
+    status: "[Đang đợi thông tin: Báo cáo nghiên cứu]",
+    imageLabel: "Hình ảnh nghiên cứu Lịch sử & Văn hóa Việt Nam",
   },
   {
-    title: "2025 branding trends that actually matter",
-    category: "ui design",
-    date: "nov 5, 2025",
-    image: "/sites/three-circles/64-A8W14ZlHcpS9tEOuuRNFj5MIuw.jpg",
-    href: "#",
+    title: "Hồi Ức Vỡ: Góc nhìn lịch sử & tâm lý nhân vật qua nghệ thuật sân khấu",
+    category: "Tiểu luận nghệ thuật",
+    status: "[Đang đợi thông tin: Bài viết phản tư]",
+    imageLabel: "Hình ảnh sân khấu kịch & tư liệu nhân vật",
   },
   {
-    title: "the power of minimalist design in bold branding",
-    category: "ui design",
-    date: "oct 30, 2025",
-    image: "/sites/three-circles/65-MiynMkH9DwYlJHcGF0ByXn84Vww.jpg",
-    href: "#",
+    title: "Phương pháp tư duy dòng sự kiện & kỹ năng viết luận chuyên Sử",
+    category: "Tài liệu học thuật",
+    status: "[Đang đợi thông tin: Bài viết chia sẻ]",
+    imageLabel: "Hình ảnh tài liệu & sơ đồ tư duy Lịch sử",
   },
 ];
 
 export function BlogSection() {
   return (
-    <section id="blog-section" className="w-full py-16 md:py-24">
+    <section id="blog-section" className="w-full py-16 md:py-24 scroll-mt-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
-          our blog
-        </h2>
-        <Link
-          href="#blog-section"
-          className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#21151A] hover:text-[#D93863] transition-colors"
-        >
-          <span>view all blogs</span>
-          <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-        </Link>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
+            writings &amp; research
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight mt-1">
+            Historical reflections &amp; essays
+          </h2>
+        </div>
+        <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-xs">
+          Các bài viết, góc nhìn học thuật và tài liệu nghiên cứu độc lập
+        </p>
       </div>
 
       {/* Grid of 3 posts */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {posts.map((post, idx) => (
           <div
             key={idx}
             className="bg-white rounded-3xl p-5 border border-[#21151A]/10 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
           >
             <div>
-              <h3 className="font-heading font-bold text-base sm:text-lg text-[#21151A] group-hover:text-[#D93863] transition-colors leading-snug">
+              {/* Media Placeholder */}
+              <div className="mb-4">
+                <ImagePlaceholder
+                  label={post.imageLabel}
+                  sublabel="[Đang đợi thông tin ảnh]"
+                  aspect="aspect-[16/10]"
+                  height="h-36 sm:h-40"
+                  className="w-full"
+                />
+              </div>
+
+              {/* Category */}
+              <span className="font-mono text-[11px] text-[#D93863] font-semibold uppercase tracking-wider">
+                {post.category}
+              </span>
+
+              {/* Title */}
+              <h3 className="font-heading font-bold text-base sm:text-lg text-[#21151A] group-hover:text-[#D93863] transition-colors mt-1.5 leading-snug">
                 {post.title}
               </h3>
-              <div className="flex items-center gap-3 mt-2 text-xs text-[#756369]">
-                <span className="font-semibold text-[#21151A]">{post.category}</span>
-                <span>•</span>
-                <span className="font-mono">{post.date}</span>
-              </div>
             </div>
 
-            <div className="relative w-full h-44 rounded-2xl overflow-hidden mt-6 bg-[#FCE8ED]/40">
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
+            {/* Waiting info tag */}
+            <div className="mt-5 pt-3 border-t border-[#21151A]/10">
+              <span className="inline-block text-[11px] font-mono text-[#756369] italic">
+                {post.status}
+              </span>
             </div>
           </div>
         ))}

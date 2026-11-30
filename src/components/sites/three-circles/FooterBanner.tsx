@@ -1,17 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
 
 export function FooterBanner() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) setSubscribed(true);
-  };
-
   const scrollToContact = () => {
     const el = document.getElementById("contact-section");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -22,95 +13,89 @@ export function FooterBanner() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Headline & CTA */}
         <div className="lg:col-span-5 flex flex-col justify-between">
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-white leading-[1.08] tracking-tight">
-            it’s time to level up your brand
+          <span className="font-mono text-xs uppercase tracking-wider text-[#EF6F8E] font-semibold">
+            get in touch
+          </span>
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-white leading-[1.15] tracking-tight mt-2">
+            Let&rsquo;s Connect &amp; Create Meaningful Stories
           </h2>
+          <p className="font-sans text-xs sm:text-sm text-white/70 mt-3 leading-relaxed">
+            Mở rộng cơ hội hợp tác trong các dự án cộng đồng, nghiên cứu văn hóa – lịch sử, và hoạt động nghệ thuật.
+          </p>
           <div className="pt-6">
             <button
               onClick={scrollToContact}
-              className="px-7 py-3.5 bg-[#FEE79A] text-[#21151A] rounded-xl font-medium text-sm hover:bg-[#FEDC70] transition-colors shadow-sm active:scale-95"
+              className="px-7 py-3.5 bg-[#FEE79A] text-[#21151A] rounded-xl font-bold text-sm hover:bg-[#FEDC70] transition-colors shadow-sm active:scale-95"
             >
-              book a call
+              Gửi lời nhắn
             </button>
           </div>
         </div>
 
-        {/* Middle Column: Contact Info */}
-        <div className="lg:col-span-3 flex flex-col gap-6 text-sm text-white/80">
+        {/* Middle Column: Contact Info & Waiting Placeholders */}
+        <div className="lg:col-span-4 flex flex-col gap-5 text-sm text-white/80">
           <div>
-            <a
-              href="mailto:hello@example.com"
-              className="text-white hover:underline block font-medium"
-            >
-              hello@example.com
-            </a>
-            <a
-              href="tel:+1234567890"
-              className="text-white/80 hover:underline block mt-1"
-            >
-              +123-456-7890
-            </a>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
+              Email Liên Hệ
+            </span>
+            <span className="text-[#EF6F8E] font-medium block">
+              [Đang đợi thông tin: Email Address]
+            </span>
           </div>
 
           <div>
-            <p className="text-xs text-white/50 leading-relaxed max-w-[220px]">
-              123 remote work avenue, san francisco, ca 94105
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
+              Địa Điểm
+            </span>
+            <span className="text-white block font-medium">
+              Hà Nội, Việt Nam
+            </span>
+            <p className="text-xs text-white/50 mt-1">
+              Trường THPT Chuyên Hà Nội - Amsterdam
             </p>
+          </div>
+
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
+              Resume / CV
+            </span>
+            <span className="text-[#FEE79A] text-xs font-medium block">
+              [Đang đợi thông tin: Link to Resume / CV]
+            </span>
           </div>
         </div>
 
-        {/* Right Column: Newsletter & Socials */}
-        <div className="lg:col-span-4 flex flex-col gap-6">
+        {/* Right Column: Social Links & Tagline */}
+        <div className="lg:col-span-3 flex flex-col justify-between h-full gap-6">
           <div>
-            <h4 className="text-sm font-semibold text-white">
-              join our creative circle
-            </h4>
-            {subscribed ? (
-              <p className="text-xs text-[#FEE79A] mt-2 font-medium">
-                ✓ Thank you for subscribing!
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-2">
+              Mạng Xã Hội
+            </span>
+            <div className="space-y-1.5 text-xs text-white/70">
+              <p className="text-[#EF6F8E] font-medium">
+                [Đang đợi thông tin: Facebook / LinkedIn]
               </p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="mt-3 flex items-center bg-white/10 border border-white/10 rounded-xl px-3 py-1.5 focus-within:border-white/30 transition-colors">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="enter email address"
-                  className="bg-transparent border-none outline-none text-xs text-white placeholder-white/40 flex-1 py-1.5 px-1"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="p-1.5 text-white/70 hover:text-white transition-colors"
-                >
-                  →
-                </button>
-              </form>
-            )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 pt-2">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-              <Image src="/sites/three-circles/10-X80bZzkkLRKGykPwJYCoGBmkAc.svg" alt="Instagram" width={16} height={16} className="invert" />
-            </a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-              <Image src="/sites/three-circles/11-M6jES7Nekmucvc7x06OLkOa2FQ.svg" alt="X" width={16} height={16} className="invert" />
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-              <Image src="/sites/three-circles/12-s7rMb4y8AKkybRtdqpSO5Xx58.svg" alt="YouTube" width={16} height={16} className="invert" />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-              <Image src="/sites/three-circles/13-7n5N7HXPeeF40jSUMmjnacb8AS8.svg" alt="LinkedIn" width={16} height={16} className="invert" />
-            </a>
+          <div className="pt-4 border-t border-white/10">
+            <p className="font-sans text-xs italic text-white/80 leading-relaxed">
+              &ldquo;Preserving the past, inspiring the future.&rdquo;
+            </p>
+            <p className="font-heading font-bold text-xs text-white mt-1">
+              Đỗ Vũ Nam Phương
+            </p>
+            <p className="font-mono text-[10px] text-white/50">
+              Class of 2027 • Chuyên Ams
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Bottom Sub-bar */}
-      <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 gap-2">
-        <p>designed by webestica, powered by framer</p>
-        <p>© 2025 three circles. all rights reserved.</p>
+      {/* Bottom Copyright */}
+      <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40 font-mono">
+        <p>© 2025 – 2027 Đỗ Vũ Nam Phương. All rights reserved.</p>
+        <p>Hanoi - Amsterdam High School for the Gifted</p>
       </div>
     </footer>
   );
