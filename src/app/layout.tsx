@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolageGrotesque.variable} ${beVietnamPro.variable} ${anonymousPro.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full font-sans bg-[#FFFDEA] text-[#1C1B18] antialiased">
+      <body className="min-h-full font-sans bg-[#FFF6F8] text-[#21151A] antialiased">
         {children}
       </body>
     </html>

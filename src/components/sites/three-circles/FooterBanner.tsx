@@ -18,7 +18,7 @@ export function FooterBanner() {
   };
 
   return (
-    <footer className="w-full mt-12 bg-[#1C1B18] text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl border border-black/30">
+    <footer className="w-full mt-12 bg-[#21151A] text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl border border-black/30">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Headline & CTA */}
         <div className="lg:col-span-5 flex flex-col justify-between">
@@ -28,7 +28,7 @@ export function FooterBanner() {
           <div className="pt-6">
             <button
               onClick={scrollToContact}
-              className="px-7 py-3.5 bg-[#FFE68E] text-[#1C1B18] rounded-xl font-medium text-sm hover:bg-[#FFDE73] transition-colors shadow-sm active:scale-95"
+              className="px-7 py-3.5 bg-[#FEE79A] text-[#21151A] rounded-xl font-medium text-sm hover:bg-[#FEDC70] transition-colors shadow-sm active:scale-95"
             >
               book a call
             </button>
@@ -66,11 +66,11 @@ export function FooterBanner() {
               join our creative circle
             </h4>
             {subscribed ? (
-              <p className="text-xs text-[#BCF09C] mt-2 font-medium">
+              <p className="text-xs text-[#FEE79A] mt-2 font-medium">
                 ✓ Thank you for subscribing!
               </p>
             ) : (
-              <form onSubmit={handleSubscribe} className="mt-3 flex items-center bg-[#2B2925] border border-white/10 rounded-xl px-3 py-1.5 focus-within:border-white/30 transition-colors">
+              <form onSubmit={handleSubscribe} className="mt-3 flex items-center bg-white/10 border border-white/10 rounded-xl px-3 py-1.5 focus-within:border-white/30 transition-colors">
                 <input
                   type="email"
                   required

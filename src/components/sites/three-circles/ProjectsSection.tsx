@@ -55,10 +55,10 @@ export function ProjectsSection() {
   return (
     <section id="project-section" className="w-full py-12 md:py-20">
       {/* Featured Project Card */}
-      <div className="relative w-full rounded-3xl overflow-hidden bg-[#EAE5D9] shadow-md border border-[#1C1B18]/10 group">
+      <div className="relative w-full rounded-3xl overflow-hidden bg-[#EAE5D9] shadow-md border border-[#21151A]/10 group">
         {/* Top Badges */}
         <div className="absolute top-5 left-5 z-20">
-          <span className="inline-block px-3.5 py-1.5 bg-[#FFE68E] text-[#1C1B18] text-xs font-semibold rounded-full shadow-sm">
+          <span className="inline-block px-3.5 py-1.5 bg-[#FEE79A] text-[#21151A] text-xs font-semibold rounded-full shadow-sm">
             featured project
           </span>
         </div>
@@ -93,7 +93,7 @@ export function ProjectsSection() {
       </div>
 
       {/* Project Rows */}
-      <div className="mt-12 flex flex-col divide-y divide-[#1C1B18]/10 border-t border-[#1C1B18]/10">
+      <div className="mt-12 flex flex-col divide-y divide-[#21151A]/10 border-t border-[#21151A]/10">
         {projects.map((item) => (
           <div
             key={item.id}
@@ -105,12 +105,11 @@ export function ProjectsSection() {
           >
             {/* Title & Preview */}
             <div className="flex items-center gap-4">
-              <h4 className="font-heading font-bold text-lg sm:text-xl text-[#1C1B18] group-hover:text-[#F06231] transition-colors">
+              <h4 className="font-heading font-bold text-lg sm:text-xl text-[#21151A] group-hover:text-[#D93863] transition-colors">
                 {item.title}
               </h4>
-              {/* Floating preview for desktop or inline preview */}
               <div
-                className={`relative w-12 h-12 rounded-lg overflow-hidden border border-black/10 shadow-sm transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:scale-90 sm:group-hover:scale-100`}
+                className="relative w-12 h-12 rounded-lg overflow-hidden border border-black/10 shadow-sm transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:scale-90 sm:group-hover:scale-100"
               >
                 <Image
                   src={item.image}
@@ -123,10 +122,10 @@ export function ProjectsSection() {
 
             {/* Category & Year */}
             <div className="flex items-center justify-between sm:justify-end gap-8 sm:gap-16">
-              <span className="font-sans text-xs sm:text-sm text-[#675E50]">
+              <span className="font-sans text-xs sm:text-sm text-[#756369]">
                 {item.category}
               </span>
-              <span className="font-mono text-xs sm:text-sm text-[#675E50]">
+              <span className="font-mono text-xs sm:text-sm text-[#756369]">
                 {item.year}
               </span>
             </div>

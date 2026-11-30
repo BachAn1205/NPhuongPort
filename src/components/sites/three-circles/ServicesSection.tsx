@@ -51,7 +51,7 @@ export function ServicesSection() {
   return (
     <section id="service-section" className="w-full py-16 md:py-24">
       <div className="flex items-center justify-between">
-        <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1B18] tracking-tight">
+        <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
           services
         </h2>
       </div>
@@ -62,7 +62,7 @@ export function ServicesSection() {
             return (
               <div
                 key={idx}
-                className="bg-[#1C1B18] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[300px] shadow-lg border border-black/20"
+                className="bg-[#21151A] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[300px] shadow-lg border border-black/20"
               >
                 <div className="flex flex-col gap-4">
                   <div className="w-auto h-7">
@@ -82,7 +82,7 @@ export function ServicesSection() {
                 <div className="pt-8">
                   <button
                     onClick={scrollToContact}
-                    className="px-6 py-3 bg-[#FFE68E] text-[#1C1B18] rounded-xl font-medium text-sm hover:bg-[#FFDE73] transition-colors active:scale-95 shadow-sm"
+                    className="px-6 py-3 bg-[#FEE79A] text-[#21151A] rounded-xl font-medium text-sm hover:bg-[#FEDC70] transition-colors active:scale-95 shadow-sm"
                   >
                     let’s talk
                   </button>
@@ -94,12 +94,12 @@ export function ServicesSection() {
           return (
             <div
               key={idx}
-              className="bg-white rounded-3xl p-6 flex flex-col justify-between border border-[#1C1B18]/10 shadow-sm hover:shadow-md transition-shadow min-h-[300px] group"
+              className="bg-white rounded-3xl p-6 flex flex-col justify-between border border-[#21151A]/10 shadow-sm hover:shadow-md transition-shadow min-h-[300px] group"
             >
               <div>
                 {/* Visual Thumbnail */}
                 {service.image && (
-                  <div className="relative w-full h-32 rounded-2xl overflow-hidden bg-[#EAE5D9]/50 mb-5">
+                  <div className="relative w-full h-32 rounded-2xl overflow-hidden bg-[#FCE8ED]/40 mb-5">
                     <Image
                       src={service.image}
                       alt={service.title}
@@ -109,7 +109,7 @@ export function ServicesSection() {
                   </div>
                 )}
 
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-[#1C1B18]">
+                <h3 className="font-heading font-bold text-lg sm:text-xl text-[#21151A]">
                   {service.title}
                 </h3>
               </div>
@@ -119,7 +119,7 @@ export function ServicesSection() {
                 {service.tags?.map((tag, tIdx) => (
                   <span
                     key={tIdx}
-                    className="px-2.5 py-1 bg-[#F5F2EB] rounded-lg text-xs text-[#675E50] font-medium"
+                    className="px-2.5 py-1 bg-[#FFF0F3] rounded-lg text-xs text-[#756369] font-medium"
                   >
                     {tag}
                   </span>

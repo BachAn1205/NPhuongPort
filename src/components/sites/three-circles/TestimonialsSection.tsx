@@ -42,7 +42,7 @@ const testimonials: TestimonialItem[] = [
 export function TestimonialsSection() {
   return (
     <section id="testimonial-section" className="w-full py-16 md:py-24">
-      <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1B18] tracking-tight">
+      <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
         hear from our satisfied clients
       </h2>
 
@@ -51,15 +51,15 @@ export function TestimonialsSection() {
         {testimonials.map((item, idx) => (
           <div
             key={idx}
-            className="bg-[#FFEFC4]/60 rounded-3xl p-6 sm:p-7 border border-[#1C1B18]/10 shadow-sm flex flex-col justify-between gap-5 hover:shadow-md transition-shadow"
+            className="bg-[#FFF0F3] rounded-3xl p-6 sm:p-7 border border-[#21151A]/10 shadow-sm flex flex-col justify-between gap-5 hover:shadow-md transition-shadow"
           >
             {/* Header: Name, Role & Avatar */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="font-heading font-bold text-lg text-[#1C1B18]">
+                <h3 className="font-heading font-bold text-lg text-[#21151A]">
                   {item.name}
                 </h3>
-                <p className="font-sans text-xs text-[#675E50] font-medium">
+                <p className="font-sans text-xs text-[#756369] font-medium">
                   {item.role}
                 </p>
               </div>
@@ -75,7 +75,7 @@ export function TestimonialsSection() {
             </div>
 
             {/* Quote */}
-            <p className="font-sans text-xs sm:text-sm text-[#1C1B18] leading-relaxed font-normal">
+            <p className="font-sans text-xs sm:text-sm text-[#21151A] leading-relaxed font-normal">
               {item.quote}
             </p>
           </div>
@@ -83,26 +83,26 @@ export function TestimonialsSection() {
       </div>
 
       {/* Social Proof Footer Bar */}
-      <div className="mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-[#1C1B18]/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-[#21151A]/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Rating */}
         <div className="flex items-center gap-3">
-          <span className="font-heading font-extrabold text-xl text-[#1C1B18]">
-            4.5<span className="text-sm font-normal text-[#675E50]">/5</span>
+          <span className="font-heading font-extrabold text-xl text-[#21151A]">
+            4.5<span className="text-sm font-normal text-[#756369]">/5</span>
           </span>
-          <div className="flex items-center gap-1 text-[#F06231]">
+          <div className="flex items-center gap-1 text-[#D93863]">
             {[...Array(5)].map((_, i) => (
               <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             ))}
           </div>
-          <span className="font-sans text-xs text-[#675E50] font-medium">
+          <span className="font-sans text-xs text-[#756369] font-medium">
             trusted by clients
           </span>
         </div>
 
         {/* Counter & Stack */}
-        <div className="flex items-center gap-3 text-xs sm:text-sm text-[#1C1B18] font-medium">
+        <div className="flex items-center gap-3 text-xs sm:text-sm text-[#21151A] font-medium">
           <div className="flex -space-x-2">
             <div className="w-7 h-7 rounded-full overflow-hidden border-2 border-white shadow-sm relative">
               <Image src="/sites/three-circles/55-CSXZXEKDft8y58gead58gSKEpS4.jpg" alt="client" fill className="object-cover" />

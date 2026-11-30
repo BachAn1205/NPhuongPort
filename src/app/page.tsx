@@ -14,7 +14,7 @@ import { FooterBanner } from "@/components/sites/three-circles/FooterBanner";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FFFDEA] text-[#1C1B18] relative selection:bg-[#F06231]/20 selection:text-[#F06231]">
+    <div className="min-h-screen bg-[#FFF6F8] text-[#21151A] relative selection:bg-[#EF6F8E]/20 selection:text-[#EF6F8E]">
       {/* Sidebar Navigation (Desktop Fixed / Mobile Header & Drawer) */}
       <Sidebar />
 

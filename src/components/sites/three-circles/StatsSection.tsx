@@ -26,29 +26,29 @@ export function StatsSection() {
 
         {/* 3 Metric Cards */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-12 sm:pt-20">
-          <div className="bg-[#FFFDEA]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/40">
-            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1C1B18]">
+          <div className="bg-[#FFF6F8]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/50">
+            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
               100+
             </div>
-            <p className="font-sans text-xs sm:text-sm text-[#675E50] mt-1.5 font-medium leading-snug">
+            <p className="font-sans text-xs sm:text-sm text-[#756369] mt-1.5 font-medium leading-snug">
               a brand built from the ground up
             </p>
           </div>
 
-          <div className="bg-[#FFFDEA]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/40">
-            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1C1B18]">
+          <div className="bg-[#FFF6F8]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/50">
+            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
               15+
             </div>
-            <p className="font-sans text-xs sm:text-sm text-[#675E50] mt-1.5 font-medium leading-snug">
+            <p className="font-sans text-xs sm:text-sm text-[#756369] mt-1.5 font-medium leading-snug">
               industries served worldwide
             </p>
           </div>
 
-          <div className="bg-[#FFFDEA]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/40">
-            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1C1B18]">
+          <div className="bg-[#FFF6F8]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-md border border-white/50">
+            <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
               95%
             </div>
-            <p className="font-sans text-xs sm:text-sm text-[#675E50] mt-1.5 font-medium leading-snug">
+            <p className="font-sans text-xs sm:text-sm text-[#756369] mt-1.5 font-medium leading-snug">
               customer satisfaction score
             </p>
           </div>
