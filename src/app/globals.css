@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-bricolage), var(--font-be-vietnam), "Be Vietnam Pro", "Bricolage Grotesque", sans-serif;
-  --font-mono: var(--font-anonymous), "Anonymous Pro", monospace;
+  --font-mono: var(--font-mono), var(--font-be-vietnam), monospace;
   --color-brand-pink: #EF6F8E;
   --color-brand-orange: #EF6F8E;
   --color-brand-cream: #FFF6F8;

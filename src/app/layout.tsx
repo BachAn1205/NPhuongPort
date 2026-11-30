@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Be_Vietnam_Pro, Anonymous_Pro } from "next/font/google";
+import { Bricolage_Grotesque, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
@@ -17,10 +17,10 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: "swap",
 });
 
-const anonymousPro = Anonymous_Pro({
-  variable: "--font-anonymous",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -40,8 +40,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${bricolageGrotesque.variable} ${beVietnamPro.variable} ${anonymousPro.variable} h-full antialiased scroll-smooth`}
+      lang="vi"
+      className={`${bricolageGrotesque.variable} ${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full font-sans bg-[#FFF6F8] text-[#21151A] antialiased">
         <LanguageProvider>{children}</LanguageProvider>
