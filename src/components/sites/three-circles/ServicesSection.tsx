@@ -75,7 +75,7 @@ const artisticWorks: ArtisticWork[] = [
 
 export function ServicesSection() {
   return (
-    <section id="service-section" className="w-full py-16 md:py-24 scroll-mt-20">
+    <section id="artistic-works-section" className="w-full py-16 md:py-24 scroll-mt-20">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>

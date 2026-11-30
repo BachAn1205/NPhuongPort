@@ -70,7 +70,7 @@ export function ProjectsSection() {
     projectsData.find((p) => p.id === selectedProjectId) || projectsData[0];
 
   return (
-    <section id="project-section" className="w-full py-12 md:py-20 scroll-mt-20">
+    <section id="education-impact-section" className="w-full py-12 md:py-20 scroll-mt-20">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>

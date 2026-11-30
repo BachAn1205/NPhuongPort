@@ -76,7 +76,7 @@ const affiliations = [
 
 export function AwardsSection() {
   return (
-    <section id="award-section" className="w-full py-16 md:py-24 scroll-mt-20">
+    <section id="honors-section" className="w-full py-16 md:py-24 scroll-mt-20">
       {/* Section Header */}
       <div className="mb-12">
         <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
