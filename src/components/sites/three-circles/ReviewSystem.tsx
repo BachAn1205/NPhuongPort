@@ -43,7 +43,7 @@ export function ReviewSystem() {
   const [isAddingModalOpen, setIsAddingModalOpen] = useState<boolean>(false);
 
   // New review form
-  const [senderName, setSenderName] = useState<string>("");
+  const [senderName, setSenderName] = useState<string>("reviewer");
   const [reviewContent, setReviewContent] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -183,13 +183,14 @@ export function ReviewSystem() {
   // Submit new review
   const handleCreateReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reviewContent.trim() || !senderName.trim()) return;
+    const finalSender = senderName.trim() || "reviewer";
+    if (!reviewContent.trim()) return;
 
     setSubmitting(true);
     try {
       const res = await createReview({
         content: reviewContent,
-        sender: senderName,
+        sender: finalSender,
         selectedText: selectionText || undefined,
         pagePath: window.location.pathname || "/",
       });
@@ -347,12 +348,9 @@ export function ReviewSystem() {
                 </label>
                 <input
                   type="text"
-                  required
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  placeholder={
-                    language === "vi" ? "Ví dụ: Nguyễn Văn A hoặc an@example.com" : "e.g. Alex or alex@example.com"
-                  }
+                  placeholder="reviewer"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#21151A]/20 bg-[#FFF6F8]/60 text-sm focus:border-[#EF6F8E] outline-none text-[#21151A]"
                 />
               </div>
