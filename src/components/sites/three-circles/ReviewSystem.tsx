@@ -35,7 +35,11 @@ export function ReviewSystem() {
 
   // Floating selection state
   const [selectionText, setSelectionText] = useState<string>("");
-  const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
+  const [tooltipPos, setTooltipPos] = useState<{
+    x: number;
+    y: number;
+    placement: "top" | "bottom";
+  } | null>(null);
   const [isAddingModalOpen, setIsAddingModalOpen] = useState<boolean>(false);
 
   // New review form
@@ -61,57 +65,83 @@ export function ReviewSystem() {
 
   // 1. Listen for text selection across the document
   useEffect(() => {
-    const handleMouseUp = () => {
-      // Small timeout to allow selection to settle
-      setTimeout(() => {
-        const selection = window.getSelection();
-        if (!selection || selection.isCollapsed) {
-          if (!isAddingModalOpen) {
+    const updateTooltipFromSelection = () => {
+      if (isAddingModalOpen) return;
+
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed) {
+        setTooltipPos(null);
+        setSelectionText("");
+        return;
+      }
+
+      const text = selection.toString().trim();
+      if (text.length < 2) {
+        setTooltipPos(null);
+        setSelectionText("");
+        return;
+      }
+
+      // Avoid triggering if selection is inside inputs, drawer, or modal
+      const activeEl = document.activeElement;
+      const anchorNode = selection.anchorNode;
+      const anchorEl =
+        anchorNode?.nodeType === Node.TEXT_NODE
+          ? anchorNode.parentElement
+          : (anchorNode as HTMLElement | null);
+
+      if (
+        activeEl?.tagName === "INPUT" ||
+        activeEl?.tagName === "TEXTAREA" ||
+        activeEl?.closest(".review-ignore") ||
+        anchorEl?.closest(".review-ignore")
+      ) {
+        setTooltipPos(null);
+        return;
+      }
+
+      try {
+        const range = selection.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          // If selection is scrolled completely out of viewport, hide tooltip
+          if (rect.bottom < 0 || rect.top > window.innerHeight) {
             setTooltipPos(null);
-            setSelectionText("");
+            return;
           }
-          return;
-        }
 
-        const text = selection.toString().trim();
-        if (text.length < 2) {
-          if (!isAddingModalOpen) {
-            setTooltipPos(null);
-            setSelectionText("");
-          }
-          return;
-        }
+          setSelectionText(text);
+          const clampedX = Math.min(
+            Math.max(rect.left + rect.width / 2, 80),
+            window.innerWidth - 80
+          );
+          const showBelow = rect.top < 56;
 
-        // Avoid triggering if selection is inside the drawer or adding modal
-        const activeEl = document.activeElement;
-        if (
-          activeEl?.tagName === "INPUT" ||
-          activeEl?.tagName === "TEXTAREA" ||
-          activeEl?.closest(".review-ignore")
-        ) {
-          return;
+          setTooltipPos({
+            x: clampedX,
+            y: showBelow ? rect.bottom + 10 : rect.top - 10,
+            placement: showBelow ? "bottom" : "top",
+          });
         }
-
-        try {
-          const range = selection.getRangeAt(0);
-          const rect = range.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            setSelectionText(text);
-            // Position right above the center of selected text
-            setTooltipPos({
-              x: rect.left + rect.width / 2,
-              y: rect.top + window.scrollY - 10,
-            });
-          }
-        } catch {
-          // Ignore range errors
-        }
-      }, 20);
+      } catch {
+        // Ignore range errors
+      }
     };
 
-    document.addEventListener("mouseup", handleMouseUp);
+    const handleDelayedCheck = () => {
+      setTimeout(updateTooltipFromSelection, 20);
+    };
+
+    document.addEventListener("mouseup", handleDelayedCheck);
+    document.addEventListener("keyup", handleDelayedCheck);
+    document.addEventListener("touchend", handleDelayedCheck);
+    window.addEventListener("scroll", updateTooltipFromSelection, { passive: true });
+
     return () => {
-      document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("mouseup", handleDelayedCheck);
+      document.removeEventListener("keyup", handleDelayedCheck);
+      document.removeEventListener("touchend", handleDelayedCheck);
+      window.removeEventListener("scroll", updateTooltipFromSelection);
     };
   }, [isAddingModalOpen]);
 
@@ -246,10 +276,17 @@ export function ReviewSystem() {
       {/* ======================================================== */}
       {tooltipPos && !isAddingModalOpen && (
         <div
-          className="fixed z-50 -translate-x-1/2 -translate-y-full mb-2.5 transition-all duration-200 animate-in fade-in zoom-in-95 review-ignore"
+          className={`fixed z-50 -translate-x-1/2 transition-all duration-150 animate-in fade-in zoom-in-95 review-ignore ${
+            tooltipPos.placement === "top" ? "-translate-y-full" : "translate-y-0"
+          }`}
           style={{ left: `${tooltipPos.x}px`, top: `${tooltipPos.y}px` }}
         >
+          {tooltipPos.placement === "bottom" && (
+            <div className="w-2 h-2 bg-[#21151A] rotate-45 mx-auto -mb-1 pointer-events-none"></div>
+          )}
           <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={handleOpenAddModal}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21151A] text-white rounded-full shadow-2xl hover:bg-[#EF6F8E] transition-colors text-xs font-semibold cursor-pointer border border-white/20 hover:scale-105 active:scale-95"
             title={language === "vi" ? "Thêm nhận xét cho đoạn này" : "Add review for this selection"}
@@ -257,8 +294,9 @@ export function ReviewSystem() {
             <MessageSquarePlus className="w-3.5 h-3.5 text-[#FEE79A]" />
             <span>{language === "vi" ? "Thêm nhận xét" : "Add Comment"}</span>
           </button>
-          {/* Tooltip downward arrow */}
-          <div className="w-2 h-2 bg-[#21151A] rotate-45 mx-auto -mt-1 pointer-events-none"></div>
+          {tooltipPos.placement === "top" && (
+            <div className="w-2 h-2 bg-[#21151A] rotate-45 mx-auto -mt-1 pointer-events-none"></div>
+          )}
         </div>
       )}
 
