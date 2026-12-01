@@ -219,7 +219,10 @@ export function locateTextInTranslations(
           matchedByTopKey[entry.topKey] = { keys: [], score: 0 };
         }
         matchedByTopKey[entry.topKey].keys.push(entry.key);
-        matchedByTopKey[entry.topKey].score += effectiveScore;
+        matchedByTopKey[entry.topKey].score = Math.max(
+          matchedByTopKey[entry.topKey].score,
+          effectiveScore
+        ) + 10;
       }
     }
 
@@ -511,10 +514,12 @@ export interface GeneratedPromptResult {
   locator: TranslationMatch | null;
 }
 
-/**
- * Generates a structured, codebase-aware AI prompt from a natural-language review comment.
- */
-export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromptResult {
+export interface BatchReviewPromptItem extends GeneratePromptInput {
+  id?: string;
+  status?: string;
+}
+
+function resolvePromptContext(input: GeneratePromptInput) {
   const comment = input.content.trim();
   const selectedText = input.selectedText?.trim() || "";
   const pagePath = input.pagePath || "/";
@@ -537,6 +542,27 @@ export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromp
       ["replace", "rewrite", "typo", "translate", "add", "data_link", "general"].includes(i)
     ) || Boolean(locator?.matchedKeys.length);
 
+  return {
+    comment,
+    selectedText,
+    pagePath,
+    analysis,
+    locator,
+    resolvedSectionId,
+    componentFile,
+    sectionLabel,
+    resolvedTab,
+    needsTranslationSync,
+  };
+}
+
+/**
+ * Generates a structured, codebase-aware AI prompt from a natural-language review comment.
+ */
+export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromptResult {
+  const ctx = resolvePromptContext(input);
+  const { analysis, locator } = ctx;
+
   const lines: string[] = [];
 
   lines.push("Bạn là AI Senior Frontend Developer đang làm việc trên dự án Next.js Portfolio (`three-circles-studio`).");
@@ -557,13 +583,13 @@ export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromp
 
   lines.push("");
   lines.push("### 2. Vị trí chính xác trong codebase");
-  lines.push(`- **Đường dẫn trang (Route):** \`${pagePath}\``);
+  lines.push(`- **Đường dẫn trang (Route):** \`${ctx.pagePath}\``);
   lines.push(
-    `- **Khu vực (Section):** ${sectionLabel}${resolvedSectionId ? ` (\`#${resolvedSectionId}\`)` : ""}${
-      resolvedTab ? ` — Tab: \`${resolvedTab}\`` : ""
+    `- **Khu vực (Section):** ${ctx.sectionLabel}${ctx.resolvedSectionId ? ` (\`#${ctx.resolvedSectionId}\`)` : ""}${
+      ctx.resolvedTab ? ` — Tab: \`${ctx.resolvedTab}\`` : ""
     }`
   );
-  lines.push(`- **Component liên quan:** \`${componentFile}\``);
+  lines.push(`- **Component liên quan:** \`${ctx.componentFile}\``);
   if (locator?.matchedKeys && locator.matchedKeys.length > 0) {
     lines.push(
       `- **Key trong \`src/lib/translations.ts\` (${locator.language.toUpperCase()}):** ${locator.matchedKeys
@@ -574,17 +600,17 @@ export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromp
 
   lines.push("");
   lines.push("### 3. Ngữ cảnh & Nhận xét gốc");
-  if (selectedText) {
-    lines.push(`- **Đoạn văn bản được bôi đen:**\n  > "${selectedText}"`);
+  if (ctx.selectedText) {
+    lines.push(`- **Đoạn văn bản được bôi đen:**\n  > "${ctx.selectedText}"`);
   } else {
     lines.push("- **Đoạn văn bản được bôi đen:** (Không có đoạn text cụ thể)");
   }
-  lines.push(`- **Nhận xét của ${input.sender?.trim() || "reviewer"}:**\n  > ${comment}`);
+  lines.push(`- **Nhận xét của ${input.sender?.trim() || "reviewer"}:**\n  > ${ctx.comment}`);
 
   lines.push("");
   lines.push("### 4. Yêu cầu triển khai");
-  lines.push(`1. Mở và kiểm tra \`${componentFile}\`${needsTranslationSync ? " cùng `src/lib/translations.ts`" : ""}.`);
-  if (needsTranslationSync) {
+  lines.push(`1. Mở và kiểm tra \`${ctx.componentFile}\`${ctx.needsTranslationSync ? " cùng `src/lib/translations.ts`" : ""}.`);
+  if (ctx.needsTranslationSync) {
     lines.push(
       "2. Nếu thay đổi nội dung chữ, hãy cập nhật **đồng bộ cả hai ngôn ngữ `vi` và `en`** trong `src/lib/translations.ts` (trừ khi reviewer chỉ yêu cầu sửa riêng một ngôn ngữ)."
     );
@@ -601,4 +627,94 @@ export function generateReviewPrompt(input: GeneratePromptInput): GeneratedPromp
     analysis,
     locator,
   };
+}
+
+/**
+ * Combines multiple review comments into a single cohesive batch AI prompt.
+ */
+export function generateBatchReviewPrompt(items: BatchReviewPromptItem[]): string {
+  if (items.length === 0) return "";
+  if (items.length === 1) {
+    return generateReviewPrompt(items[0]).prompt;
+  }
+
+  const resolvedItems = items.map((item) => ({
+    item,
+    ctx: resolvePromptContext(item),
+  }));
+
+  const uniqueFiles = new Set<string>();
+  let anyTranslationSync = false;
+  for (const { ctx } of resolvedItems) {
+    uniqueFiles.add(ctx.componentFile);
+    if (ctx.needsTranslationSync) {
+      anyTranslationSync = true;
+      uniqueFiles.add("src/lib/translations.ts");
+    }
+  }
+
+  const lines: string[] = [];
+  lines.push("Bạn là AI Senior Frontend Developer đang làm việc trên dự án Next.js Portfolio (`three-circles-studio`).");
+  lines.push(
+    `Hãy xử lý trọn vẹn **${resolvedItems.length} nhận xét** dưới đây trong **1 lượt chỉnh sửa duy nhất**, đảm bảo không xung đột giữa các thay đổi.`
+  );
+
+  lines.push("");
+  lines.push("### 1. Tổng quan các file có khả năng cần chỉnh sửa");
+  for (const file of uniqueFiles) {
+    lines.push(`- \`${file}\``);
+  }
+
+  lines.push("");
+  lines.push(`### 2. Danh sách chi tiết ${resolvedItems.length} yêu cầu cần sửa`);
+
+  resolvedItems.forEach(({ item, ctx }, index) => {
+    const num = index + 1;
+    lines.push("");
+    lines.push(`#### Yêu cầu #${num} — ${item.sender?.trim() || "reviewer"}${item.status ? ` (${item.status})` : ""}`);
+    lines.push(`- **Phân loại:** ${ctx.analysis.intentLabelsVi.join(" • ")}`);
+    lines.push(`- **Hành động:** ${ctx.analysis.actionSummaryVi}`);
+    if (ctx.analysis.extractedReplacement) {
+      lines.push(`- **Nội dung gợi ý thay thế:** \`${ctx.analysis.extractedReplacement}\``);
+    }
+    if (ctx.analysis.toneHints.length > 0) {
+      lines.push(`- **Giọng văn / phong cách:** ${ctx.analysis.toneHints.join("; ")}`);
+    }
+    if (ctx.analysis.styleHints.length > 0) {
+      lines.push(`- **Giao diện / CSS:** ${ctx.analysis.styleHints.join("; ")}`);
+    }
+    lines.push(
+      `- **Vị trí:** Route \`${ctx.pagePath}\` • ${ctx.sectionLabel}${
+        ctx.resolvedSectionId ? ` (\`#${ctx.resolvedSectionId}\`)` : ""
+      }${ctx.resolvedTab ? ` — Tab: \`${ctx.resolvedTab}\`` : ""} • Component: \`${ctx.componentFile}\``
+    );
+    if (ctx.locator?.matchedKeys && ctx.locator.matchedKeys.length > 0) {
+      lines.push(
+        `- **Key \`translations.ts\` (${ctx.locator.language.toUpperCase()}):** ${ctx.locator.matchedKeys
+          .map((k) => `\`${ctx.locator?.language}.${k}\``)
+          .join(", ")}`
+      );
+    }
+    if (ctx.selectedText) {
+      lines.push(`- **Đoạn text được bôi đen:** "${ctx.selectedText}"`);
+    }
+    lines.push(`- **Nhận xét gốc:** ${ctx.comment}`);
+  });
+
+  lines.push("");
+  lines.push("### 3. Yêu cầu triển khai chung");
+  lines.push(`1. Thực hiện đầy đủ cả ${resolvedItems.length} yêu cầu trên theo đúng vị trí component và file liên quan.`);
+  if (anyTranslationSync) {
+    lines.push(
+      "2. Với các chỉnh sửa nội dung chữ, cập nhật **đồng bộ cả `vi` và `en`** trong `src/lib/translations.ts` (trừ khi reviewer chỉ định riêng 1 ngôn ngữ)."
+    );
+  } else {
+    lines.push("2. Đảm bảo responsive layout trên cả desktop và mobile không bị vỡ sau khi chỉnh sửa.");
+  }
+  lines.push(
+    "3. Giữ nguyên bảng màu Warm Creative Studio (`#EF6F8E`, `#FFF6F8`, `#FEE79A`, `#21151A`, `#756369`, `#D93863`) và cấu trúc component hiện tại."
+  );
+  lines.push("4. Sau khi hoàn tất toàn bộ thay đổi, chạy `npm run typecheck` để xác nhận không có lỗi TypeScript.");
+
+  return lines.join("\n");
 }

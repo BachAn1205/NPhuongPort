@@ -116,11 +116,6 @@ export function HeroSection() {
             <p className="font-heading font-bold text-base sm:text-lg text-[#21151A]">
               {t.common.name}
             </p>
-            <p className="font-sans text-xs sm:text-sm text-[#756369] leading-relaxed">
-              {t.hero.leadBio}
-              <br />
-              {t.common.school}
-            </p>
             {/* Pending comment card */}
             <div className="p-3 bg-[#FFF0F3] rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs text-[#D93863] font-medium leading-relaxed">
               <span className="font-bold">{t.common.waitingInfo}:</span> {t.hero.leadPrompt}
@@ -137,10 +132,23 @@ export function HeroSection() {
         <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
           <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>gr</span>
-            <div className="inline-flex flex-col items-center justify-center w-[54px] h-[54px] sm:w-[74px] sm:h-[74px] md:w-[88px] md:h-[88px] rounded-full border border-dashed border-[#D4BAC2] bg-[#FFF6F8] mx-1 align-middle select-none">
-              <span className="text-xs sm:text-sm text-[#21151A] font-semibold leading-tight">{t.hero.classLabel}</span>
-              <span className="text-xs sm:text-sm md:text-base text-[#D93863] font-bold leading-tight">{t.hero.classYear}</span>
-            </div>
+            <span
+              className="inline-flex items-center justify-center w-[48px] h-[48px] sm:w-[68px] sm:h-[68px] md:w-[82px] md:h-[82px] lg:w-[90px] lg:h-[90px] mx-1 align-middle select-none transition-transform duration-500 hover:rotate-45"
+              title={`${t.hero.classLabel} ${t.hero.classYear}`}
+              aria-label="o"
+            >
+              <svg
+                viewBox="79 0 30 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-full drop-shadow-sm"
+              >
+                <path
+                  fill="#C5E7FF"
+                  d="M108.338 10.267a5.865 5.865 0 0 0-7.39-3.766 6 6 0 0 0-.976.423c.063-.344.1-.697.1-1.059a5.865 5.865 0 1 0-11.73 0c0 .362.038.715.1 1.059a6 6 0 0 0-.976-.423 5.865 5.865 0 1 0-3.625 11.157c.345.111.692.185 1.038.231-.253.242-.49.505-.703.798a5.865 5.865 0 0 0 9.49 6.895c.213-.293.39-.6.541-.916.151.316.328.623.54.916a5.865 5.865 0 1 0 9.491-6.895 6 6 0 0 0-.704-.798c.347-.046.694-.12 1.038-.231a5.865 5.865 0 0 0 3.766-7.391m-14.13 9.104a4.807 4.807 0 1 1 0-9.613 4.807 4.807 0 0 1 0 9.613"
+                />
+              </svg>
+            </span>
             <span>wth</span>
           </div>
 

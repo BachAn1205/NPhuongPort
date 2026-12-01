@@ -42,10 +42,7 @@ export function ContactSection() {
       <div className="relative max-w-3xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-10">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
-            {t.contact.badge}
-          </span>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#21151A] tracking-tight mt-1">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#21151A] tracking-tight">
             {t.contact.headline}
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#756369] mt-2 max-w-lg mx-auto">
@@ -72,36 +69,50 @@ export function ContactSection() {
               onSubmit={handleSubmit}
               className="space-y-6 font-sans text-sm sm:text-base leading-loose text-[#21151A]"
             >
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span>{t.contact.form.greeting}</span>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t.contact.form.namePlaceholder}
-                  className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent min-w-[140px] text-[#21151A] font-medium"
-                />
-                <span>{t.contact.form.emailConnector}</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t.contact.form.emailPlaceholder}
-                  className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent min-w-[180px] text-[#21151A] font-medium"
-                />
-              </div>
+              <div className="space-y-3 text-[#21151A]">
+                <div className="flex flex-wrap sm:flex-nowrap items-baseline gap-2">
+                  <span className="whitespace-nowrap">{t.contact.form.greeting}</span>
+                  <div className="flex items-baseline gap-1 flex-1 min-w-[180px]">
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={t.contact.form.namePlaceholder}
+                      className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent w-full text-[#21151A] font-medium"
+                    />
+                    <span>,</span>
+                  </div>
+                </div>
 
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span>{t.contact.form.regardingConnector}</span>
-                <input
-                  type="text"
-                  value={regarding}
-                  onChange={(e) => setRegarding(e.target.value)}
-                  placeholder={t.contact.form.regardingPlaceholder}
-                  className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent flex-1 min-w-[200px] text-[#21151A] font-medium"
-                />
+                <div className="flex flex-wrap sm:flex-nowrap items-baseline gap-2">
+                  <span className="whitespace-nowrap">{t.contact.form.emailConnector}</span>
+                  <div className="flex items-baseline gap-1 flex-1 min-w-[180px]">
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t.contact.form.emailPlaceholder}
+                      className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent w-full text-[#21151A] font-medium"
+                    />
+                    <span>,</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap sm:flex-nowrap items-baseline gap-2">
+                  <span className="whitespace-nowrap">{t.contact.form.regardingConnector}</span>
+                  <div className="flex items-baseline gap-1 flex-1 min-w-[180px]">
+                    <input
+                      type="text"
+                      value={regarding}
+                      onChange={(e) => setRegarding(e.target.value)}
+                      placeholder={t.contact.form.regardingPlaceholder}
+                      className="border-b border-[#21151A]/30 px-2 py-0.5 outline-none focus:border-[#EF6F8E] bg-transparent w-full text-[#21151A] font-medium"
+                    />
+                    <span>,</span>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-2">
@@ -151,9 +162,12 @@ export function ContactSection() {
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
                 {t.contact.directCards.emailLabel}
               </span>
-              <span className="font-semibold text-[#D93863]">
+              <a
+                href={`mailto:${t.contact.directCards.emailValue}`}
+                className="font-semibold text-[#D93863] hover:underline break-all"
+              >
                 {t.contact.directCards.emailValue}
-              </span>
+              </a>
             </div>
 
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">

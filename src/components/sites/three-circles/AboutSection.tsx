@@ -13,11 +13,8 @@ export function AboutSection() {
   return (
     <section id="about-section" className="w-full py-16 md:py-24">
       {/* Big Impact Statement */}
-      <div className="max-w-2xl">
-        <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
-          {t.about.badge}
-        </span>
-        <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#21151A] leading-[1.2] tracking-tight mt-2">
+      <div className="w-full">
+        <h2 className="font-heading font-extrabold text-xl sm:text-2xl md:text-[28px] lg:text-[30px] xl:text-[32px] text-[#21151A] leading-[1.2] tracking-tight lg:whitespace-nowrap">
           {t.about.headlinePart1}
           <span className="text-[#D93863]">{t.about.headlineHighlight}</span>
           {t.about.headlinePart2}
@@ -144,9 +141,6 @@ export function AboutSection() {
           <h4 className="font-heading font-bold text-lg sm:text-xl text-[#21151A] mt-0.5">
             {t.common.name}
           </h4>
-          <p className="text-xs text-[#756369]">
-            {t.common.cohort} • {t.common.school}
-          </p>
         </div>
       </div>
     </section>

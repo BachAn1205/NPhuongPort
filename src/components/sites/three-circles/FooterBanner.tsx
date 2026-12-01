@@ -43,9 +43,12 @@ export function FooterBanner() {
             <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
               {t.footer.emailLabel}
             </span>
-            <span className="text-[#EF6F8E] font-medium block">
+            <a
+              href={`mailto:${t.contact.directCards.emailValue}`}
+              className="text-[#EF6F8E] font-medium block hover:underline break-all"
+            >
               {t.contact.directCards.emailValue}
-            </span>
+            </a>
           </div>
 
           <div>
@@ -55,9 +58,6 @@ export function FooterBanner() {
             <span className="text-white block font-medium">
               {t.common.hanoiVietnam}
             </span>
-            <p className="text-xs text-white/50 mt-1">
-              {t.footer.locationSub}
-            </p>
           </div>
 
           <div>
@@ -90,9 +90,6 @@ export function FooterBanner() {
             <p className="font-heading font-bold text-xs text-white mt-1">
               {t.common.name}
             </p>
-            <p className="font-mono text-[10px] text-white/50">
-              {t.common.cohort}
-            </p>
           </div>
         </div>
       </div>
@@ -100,7 +97,7 @@ export function FooterBanner() {
       {/* Bottom Copyright */}
       <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40 font-mono">
         <p>{t.common.copyrightYear}. {t.common.allRightsReserved}</p>
-        <p>{t.common.school}</p>
+        <p>{t.common.hanoiVietnam}</p>
       </div>
     </footer>
   );

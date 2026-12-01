@@ -18,6 +18,7 @@ import {
   MapPin,
   ChevronDown,
   ChevronUp,
+  Layers,
 } from "lucide-react";
 import { useLanguage, type Language } from "@/context/LanguageContext";
 import {
@@ -29,6 +30,7 @@ import {
 } from "@/app/actions/reviews";
 import {
   generateReviewPrompt,
+  generateBatchReviewPrompt,
   locateTextInTranslations,
   SECTION_ID_TO_META,
 } from "@/lib/review-prompt";
@@ -160,6 +162,13 @@ export function ReviewSystem() {
   const [metaCache, setMetaCache] = useState<Record<string, CachedReviewMeta>>({});
   const [copiedCardId, setCopiedCardId] = useState<string | null>(null);
   const [expandedPromptId, setExpandedPromptId] = useState<string | null>(null);
+  const [activeReviewId, setActiveReviewId] = useState<string | null>(null);
+  const [updatingStatusId, setUpdatingStatusId] = useState<string | null>(null);
+
+  // Batch prompt selection & copy states
+  const [selectedReviewIds, setSelectedReviewIds] = useState<string[]>([]);
+  const [batchCopied, setBatchCopied] = useState<boolean>(false);
+  const [showBatchPreview, setShowBatchPreview] = useState<boolean>(false);
 
   // Active DOM highlight overlay when jumping to a comment's text
   const [highlightOverlay, setHighlightOverlay] = useState<HighlightOverlayState | null>(null);
@@ -295,22 +304,29 @@ export function ReviewSystem() {
     };
   }, [isAddingModalOpen]);
 
-  // 2. Fetch reviews data
-  const fetchReviewsData = useCallback(async () => {
-    setLoadingReviews(true);
-    try {
-      const res = await getReviews(selectedPage);
-      if (res.success && res.reviews) {
-        setReviews(res.reviews as ReviewItem[]);
-        setAvailablePages(res.pages || []);
-        if (res.counts) setCounts(res.counts);
+  // 2. Fetch reviews data (silent by default so existing comments stay visible without loading flash)
+  const fetchReviewsData = useCallback(
+    async (options?: { showSpinner?: boolean }) => {
+      if (options?.showSpinner) {
+        setLoadingReviews(true);
       }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoadingReviews(false);
-    }
-  }, [selectedPage]);
+      try {
+        const res = await getReviews(selectedPage);
+        if (res.success && res.reviews) {
+          setReviews(res.reviews as ReviewItem[]);
+          setAvailablePages(res.pages || []);
+          if (res.counts) setCounts(res.counts);
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        if (options?.showSpinner) {
+          setLoadingReviews(false);
+        }
+      }
+    },
+    [selectedPage]
+  );
 
   useEffect(() => {
     let active = true;
@@ -365,6 +381,7 @@ export function ReviewSystem() {
       const targetPath = item.pagePath || "/";
       const currentPath = window.location.pathname || "/";
       const cached = metaCache[item.id];
+      setActiveReviewId(item.id);
 
       // Cross-page redirect if the comment belongs to a different route
       if (targetPath !== currentPath) {
@@ -376,12 +393,18 @@ export function ReviewSystem() {
         } catch {
           // Ignore sessionStorage issues
         }
-        setIsDrawerOpen(false);
+        if (window.innerWidth < 768) {
+          setIsDrawerOpen(false);
+        }
         router.push(targetPath);
         return;
       }
 
-      setIsDrawerOpen(false);
+      // Keep parallel sidebar open on tablet/desktop so user can compare side-by-side;
+      // only close on small mobile screens where it covers the page.
+      if (window.innerWidth < 768) {
+        setIsDrawerOpen(false);
+      }
 
       if (!item.selectedText?.trim()) {
         showToast(
@@ -657,6 +680,24 @@ export function ReviewSystem() {
         });
         setMetaCache(readMetaCache());
 
+        const createdReview = res.review as ReviewItem;
+        setReviews((prev) => {
+          const matchesPageFilter =
+            selectedPage === "all" || createdReview.pagePath === selectedPage;
+          const next = matchesPageFilter ? [createdReview, ...prev] : prev;
+          setCounts({
+            total: next.length,
+            pending: next.filter((r) => r.status === "Chưa sửa").length,
+            resolved: next.filter((r) => r.status === "Đã sửa").length,
+          });
+          return next;
+        });
+        setAvailablePages((prev) =>
+          prev.includes(createdReview.pagePath)
+            ? prev
+            : [...prev, createdReview.pagePath]
+        );
+
         setIsAddingModalOpen(false);
         setReviewContent("");
         setSelectionText("");
@@ -667,7 +708,6 @@ export function ReviewSystem() {
             : "Review saved & AI Prompt generated!",
           finalPrompt
         );
-        fetchReviewsData();
       } else {
         alert(res.error || "Có lỗi xảy ra");
       }
@@ -699,28 +739,38 @@ export function ReviewSystem() {
     }
   };
 
-  // Toggle status
+  // Toggle status (only operation that reloads from server)
   const handleToggleStatus = async (
     e: React.MouseEvent,
     review: ReviewItem
   ) => {
     e.stopPropagation();
+    if (updatingStatusId === review.id) return;
     const nextStatus = review.status === "Chưa sửa" ? "Đã sửa" : "Chưa sửa";
+    setUpdatingStatusId(review.id);
     try {
       const res = await updateReviewStatus(
         review.id,
         nextStatus as "Chưa sửa" | "Đã sửa"
       );
       if (res.success) {
-        setReviews((prev) =>
-          prev.map((r) =>
+        setReviews((prev) => {
+          const next = prev.map((r) =>
             r.id === review.id ? { ...r, status: nextStatus } : r
-          )
-        );
-        fetchReviewsData();
+          );
+          setCounts({
+            total: next.length,
+            pending: next.filter((r) => r.status === "Chưa sửa").length,
+            resolved: next.filter((r) => r.status === "Đã sửa").length,
+          });
+          return next;
+        });
+        await fetchReviewsData({ showSpinner: false });
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setUpdatingStatusId((prev) => (prev === review.id ? null : prev));
     }
   };
 
@@ -736,8 +786,17 @@ export function ReviewSystem() {
     try {
       const res = await deleteReview(id);
       if (res.success) {
-        setReviews((prev) => prev.filter((r) => r.id !== id));
-        fetchReviewsData();
+        setReviews((prev) => {
+          const next = prev.filter((r) => r.id !== id);
+          setCounts({
+            total: next.length,
+            pending: next.filter((r) => r.status === "Chưa sửa").length,
+            resolved: next.filter((r) => r.status === "Đã sửa").length,
+          });
+          return next;
+        });
+        setSelectedReviewIds((prev) => prev.filter((rid) => rid !== id));
+        setActiveReviewId((prev) => (prev === id ? null : prev));
       }
     } catch (err) {
       console.error(err);
@@ -745,10 +804,79 @@ export function ReviewSystem() {
   };
 
   // Filter reviews
-  const filteredReviews = reviews.filter((r) => {
-    if (statusFilter === "all") return true;
-    return r.status === statusFilter;
-  });
+  const filteredReviews = useMemo(
+    () =>
+      reviews.filter((r) => {
+        if (statusFilter === "all") return true;
+        return r.status === statusFilter;
+      }),
+    [reviews, statusFilter]
+  );
+
+  const selectedInView = useMemo(
+    () => filteredReviews.filter((r) => selectedReviewIds.includes(r.id)),
+    [filteredReviews, selectedReviewIds]
+  );
+
+  const batchTargetReviews = useMemo(
+    () => (selectedInView.length > 0 ? selectedInView : filteredReviews),
+    [selectedInView, filteredReviews]
+  );
+
+  const batchPromptText = useMemo(
+    () =>
+      generateBatchReviewPrompt(
+        batchTargetReviews.map((item) => {
+          const cached = metaCache[item.id];
+          return {
+            id: item.id,
+            content: item.content,
+            selectedText: item.selectedText,
+            pagePath: item.pagePath,
+            sender: item.sender,
+            status: item.status,
+            sectionId: cached?.sectionId,
+            projectTab: cached?.projectTab,
+            language: cached?.language || language,
+          };
+        })
+      ),
+    [batchTargetReviews, metaCache, language]
+  );
+
+  const toggleSelectReview = (e: React.SyntheticEvent, id: string) => {
+    e.stopPropagation();
+    setSelectedReviewIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSelectAllInView = () => {
+    if (selectedInView.length === filteredReviews.length) {
+      const viewIds = new Set(filteredReviews.map((r) => r.id));
+      setSelectedReviewIds((prev) => prev.filter((id) => !viewIds.has(id)));
+    } else {
+      const merged = new Set([
+        ...selectedReviewIds,
+        ...filteredReviews.map((r) => r.id),
+      ]);
+      setSelectedReviewIds(Array.from(merged));
+    }
+  };
+
+  const handleCopyBatchPrompt = async () => {
+    if (!batchPromptText) return;
+    const ok = await copyTextToClipboard(batchPromptText);
+    if (ok) {
+      setBatchCopied(true);
+      setTimeout(() => setBatchCopied(false), 2000);
+      showToast(
+        language === "vi"
+          ? `Đã copy Batch Prompt gồm ${batchTargetReviews.length} nhận xét!`
+          : `Copied Batch Prompt for ${batchTargetReviews.length} comment(s)!`
+      );
+    }
+  };
 
   const formatDate = (dateVal: Date | string) => {
     try {
@@ -1054,84 +1182,84 @@ export function ReviewSystem() {
       {/* ======================================================== */}
       {/* 3. FLOATING ACTION BUTTON (BOTTOM-RIGHT)                 */}
       {/* ======================================================== */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2 review-ignore">
-        <button
-          onClick={() => {
-            setIsDrawerOpen(true);
-            fetchReviewsData();
-          }}
-          className="flex items-center gap-2.5 px-4 py-3 bg-[#21151A] hover:bg-[#150D10] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/20 group"
-          aria-label="Quản lý nhận xét"
-        >
-          <div className="relative">
-            <MessageSquare className="w-5 h-5 text-[#FEE79A] group-hover:scale-110 transition-transform" />
+      {!isDrawerOpen && (
+        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2 review-ignore">
+          <button
+            onClick={() => setIsDrawerOpen(true)}
+            className="flex items-center gap-2.5 px-4 py-3 bg-[#21151A] hover:bg-[#150D10] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/20 group"
+            aria-label="Quản lý nhận xét"
+          >
+            <div className="relative">
+              <MessageSquare className="w-5 h-5 text-[#FEE79A] group-hover:scale-110 transition-transform" />
+              {counts.pending > 0 && (
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#EF6F8E] text-[10px] font-bold text-white flex items-center justify-center animate-pulse">
+                  {counts.pending}
+                </span>
+              )}
+            </div>
+            <span className="font-heading font-bold text-xs sm:text-sm hidden sm:inline">
+              {language === "vi" ? "Quản lý nhận xét" : "Reviews"}
+            </span>
             {counts.pending > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#EF6F8E] text-[10px] font-bold text-white flex items-center justify-center animate-pulse">
-                {counts.pending}
+              <span className="bg-[#EF6F8E]/30 text-[#FEE79A] px-2 py-0.5 rounded-full text-[10px] font-mono hidden md:inline">
+                {counts.pending} {language === "vi" ? "chưa sửa" : "pending"}
               </span>
             )}
-          </div>
-          <span className="font-heading font-bold text-xs sm:text-sm hidden sm:inline">
-            {language === "vi" ? "Quản lý nhận xét" : "Reviews"}
-          </span>
-          {counts.pending > 0 && (
-            <span className="bg-[#EF6F8E]/30 text-[#FEE79A] px-2 py-0.5 rounded-full text-[10px] font-mono hidden md:inline">
-              {counts.pending} {language === "vi" ? "chưa sửa" : "pending"}
-            </span>
-          )}
-        </button>
-      </div>
+          </button>
+        </div>
+      )}
 
       {/* ======================================================== */}
-      {/* 4. DRAWER / MODAL: REVIEW MANAGEMENT BY PAGE             */}
+      {/* 4. FLOATING PARALLEL COMMENT SIDEBAR (NON-BLOCKING)      */}
       {/* ======================================================== */}
       {isDrawerOpen && (
-        <div
-          onClick={() => setIsDrawerOpen(false)}
-          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-end animate-in fade-in duration-200 review-ignore"
+        <aside
+          ref={drawerRef}
+          aria-label={
+            language === "vi"
+              ? "Thanh nhận xét nổi song song"
+              : "Floating review sidebar"
+          }
+          className="fixed top-3 right-3 bottom-3 sm:top-5 sm:right-5 sm:bottom-5 z-40 w-[calc(100vw-24px)] sm:w-[375px] lg:w-[400px] bg-[#FFF6F8] rounded-3xl shadow-2xl flex flex-col justify-between border border-[#21151A]/15 overflow-hidden animate-in slide-in-from-right duration-200 review-ignore"
         >
-          <div
-            ref={drawerRef}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl h-full bg-[#FFF6F8] shadow-2xl flex flex-col justify-between border-l border-[#21151A]/10 animate-in slide-in-from-right duration-300"
-          >
-            {/* Drawer Top Header */}
-            <div className="p-5 sm:p-6 bg-white border-b border-[#21151A]/10 shadow-sm flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#21151A] flex items-center gap-2">
-                    <MessageSquare className="w-5 h-5 text-[#EF6F8E]" />
-                    <span>
-                      {language === "vi"
-                        ? "Quản lý nhận xét trang web"
-                        : "Page Reviews Manager"}
-                    </span>
-                  </h3>
-                  <p className="font-sans text-xs text-[#756369] mt-0.5">
+          {/* Sidebar Top Header */}
+          <div className="p-4 sm:p-5 bg-white border-b border-[#21151A]/10 shadow-sm flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="font-heading font-extrabold text-lg sm:text-xl text-[#21151A] flex items-center gap-2 truncate">
+                  <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-[#EF6F8E] flex-shrink-0" />
+                  <span className="truncate">
                     {language === "vi"
-                      ? "Bấm vào nhận xét để nhảy tới đúng đoạn chữ, hoặc copy Prompt AI để sửa nhanh"
-                      : "Click any comment to jump directly to the text, or copy its AI Prompt"}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={fetchReviewsData}
-                    disabled={loadingReviews}
-                    title={language === "vi" ? "Tải lại dữ liệu" : "Refresh"}
-                    className="p-2 text-[#756369] hover:text-[#21151A] hover:bg-black/5 rounded-xl transition-colors"
-                  >
-                    <RefreshCw
-                      className={`w-4 h-4 ${loadingReviews ? "animate-spin" : ""}`}
-                    />
-                  </button>
-                  <button
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="p-2 text-[#756369] hover:text-[#21151A] hover:bg-black/5 rounded-xl transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
+                      ? "Nhận xét trang web"
+                      : "Page Reviews"}
+                  </span>
+                </h3>
+                <p className="font-sans text-[11px] text-[#756369] mt-0.5 leading-snug">
+                  {language === "vi"
+                    ? "Nổi song song • Bấm để nhảy tới đúng đoạn chữ"
+                    : "Side-by-side • Click a comment to jump to text"}
+                </p>
               </div>
+              <div className="flex items-center gap-1 flex-shrink-0">
+                <button
+                  onClick={() => void fetchReviewsData({ showSpinner: true })}
+                  disabled={loadingReviews}
+                  title={language === "vi" ? "Tải lại dữ liệu" : "Refresh"}
+                  className="p-2 text-[#756369] hover:text-[#21151A] hover:bg-black/5 rounded-xl transition-colors"
+                >
+                  <RefreshCw
+                    className={`w-4 h-4 ${loadingReviews ? "animate-spin" : ""}`}
+                  />
+                </button>
+                <button
+                  onClick={() => setIsDrawerOpen(false)}
+                  title={language === "vi" ? "Thu gọn" : "Close"}
+                  className="p-2 text-[#756369] hover:text-[#21151A] hover:bg-black/5 rounded-xl transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
 
               {/* Status & Page Filters */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
@@ -1198,11 +1326,105 @@ export function ReviewSystem() {
                   </select>
                 </div>
               </div>
+
+              {/* Batch Copy Prompt Toolbar */}
+              {filteredReviews.length > 0 && (
+                <div className="pt-3 border-t border-[#21151A]/10 flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#21151A] hover:text-[#D93863] transition-colors cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={
+                          filteredReviews.length > 0 &&
+                          selectedInView.length === filteredReviews.length
+                        }
+                        onChange={toggleSelectAllInView}
+                        className="w-3.5 h-3.5 rounded accent-[#D93863] cursor-pointer"
+                        aria-label={
+                          language === "vi" ? "Chọn tất cả" : "Select all"
+                        }
+                      />
+                      <span>
+                        {selectedInView.length > 0
+                          ? language === "vi"
+                            ? `Đã chọn ${selectedInView.length}/${filteredReviews.length}`
+                            : `${selectedInView.length}/${filteredReviews.length} selected`
+                          : language === "vi"
+                          ? `Chọn nhận xét (mặc định copy cả ${filteredReviews.length})`
+                          : `Select items (defaults to all ${filteredReviews.length})`}
+                      </span>
+                    </label>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowBatchPreview((prev) => !prev)}
+                        className="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-[#756369] hover:text-[#21151A] hover:bg-black/5 transition-colors flex items-center gap-1"
+                      >
+                        <span>
+                          {showBatchPreview
+                            ? language === "vi"
+                              ? "Ẩn xem trước"
+                              : "Hide preview"
+                            : language === "vi"
+                            ? "Xem Batch"
+                            : "Preview"}
+                        </span>
+                        {showBatchPreview ? (
+                          <ChevronUp className="w-3 h-3" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3" />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyBatchPrompt()}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all ${
+                          batchCopied
+                            ? "bg-[#1E7E34] text-white"
+                            : "bg-[#21151A] hover:bg-[#150D10] text-white"
+                        }`}
+                      >
+                        {batchCopied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#FEE79A]" />
+                            <span>
+                              {language === "vi"
+                                ? `Đã copy (${batchTargetReviews.length})`
+                                : `Copied (${batchTargetReviews.length})`}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Layers className="w-3.5 h-3.5 text-[#FEE79A]" />
+                            <span>
+                              {selectedInView.length > 0
+                                ? language === "vi"
+                                  ? `Copy đã chọn (${selectedInView.length})`
+                                  : `Copy Selected (${selectedInView.length})`
+                                : language === "vi"
+                                ? `Copy Batch Prompt (${filteredReviews.length})`
+                                : `Copy Batch Prompt (${filteredReviews.length})`}
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {showBatchPreview && (
+                    <pre className="p-3 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/10 text-[11px] font-mono text-[#21151A] whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
+                      {batchPromptText}
+                    </pre>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Drawer Body: Review Cards List */}
-            <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4">
-              {loadingReviews ? (
+            <div className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5">
+              {loadingReviews && reviews.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-20 text-[#756369] gap-3">
                   <span className="w-6 h-6 border-2 border-[#EF6F8E]/30 border-t-[#EF6F8E] rounded-full animate-spin"></span>
                   <span className="text-xs">
@@ -1232,6 +1454,7 @@ export function ReviewSystem() {
                   const { prompt, intentLabels } = getPromptForReview(item);
                   const isCopied = copiedCardId === item.id;
                   const isPromptExpanded = expandedPromptId === item.id;
+                  const isActiveCard = activeReviewId === item.id;
 
                   return (
                     <div
@@ -1252,38 +1475,54 @@ export function ReviewSystem() {
                             : "Click to jump to this exact text"
                           : undefined
                       }
-                      className={`bg-white rounded-3xl p-5 border transition-all duration-200 shadow-sm flex flex-col gap-3.5 cursor-pointer group hover:shadow-md ${
-                        item.status === "Chưa sửa"
+                      className={`bg-white rounded-3xl p-4 sm:p-5 border transition-all duration-200 shadow-sm flex flex-col gap-3 cursor-pointer group hover:shadow-md ${
+                        isActiveCard
+                          ? "ring-2 ring-[#EF6F8E] border-[#EF6F8E]"
+                          : item.status === "Chưa sửa"
                           ? "border-[#EF6F8E]/30 hover:border-[#EF6F8E]"
                           : "border-[#1E7E34]/20 opacity-90 hover:opacity-100"
                       }`}
                     >
-                      {/* Card Header: Sender, Time, Status */}
+                      {/* Card Header: Checkbox, Sender, Time, Status */}
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
-                              {item.sender}
-                            </h4>
-                            {item.selectedText && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF6F8] group-hover:bg-[#EF6F8E] text-[#D93863] group-hover:text-white text-[10px] font-bold border border-[#EF6F8E]/25 transition-colors">
-                                <MapPin className="w-2.5 h-2.5" />
-                                <span>
-                                  {language === "vi"
-                                    ? "Đi tới đoạn chữ"
-                                    : "Jump to text"}
+                        <div className="flex items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={selectedReviewIds.includes(item.id)}
+                            onClick={(e) => e.stopPropagation()}
+                            onChange={(e) => toggleSelectReview(e, item.id)}
+                            title={
+                              language === "vi"
+                                ? "Chọn để copy vào Batch Prompt"
+                                : "Select for Batch Prompt"
+                            }
+                            className="mt-1 w-4 h-4 rounded accent-[#D93863] cursor-pointer flex-shrink-0"
+                          />
+                          <div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
+                                {item.sender}
+                              </h4>
+                              {item.selectedText && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF6F8] group-hover:bg-[#EF6F8E] text-[#D93863] group-hover:text-white text-[10px] font-bold border border-[#EF6F8E]/25 transition-colors">
+                                  <MapPin className="w-2.5 h-2.5" />
+                                  <span>
+                                    {language === "vi"
+                                      ? "Đi tới đoạn chữ"
+                                      : "Jump to text"}
+                                  </span>
                                 </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 text-[11px] text-[#756369] mt-0.5">
+                              <span className="font-mono">
+                                {formatDate(item.createdAt)}
                               </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 text-[11px] text-[#756369] mt-0.5">
-                            <span className="font-mono">
-                              {formatDate(item.createdAt)}
-                            </span>
-                            <span>•</span>
-                            <span className="px-2 py-0.5 bg-[#FFF6F8] rounded-md font-mono text-[10px] text-[#21151A]">
-                              {item.pagePath}
-                            </span>
+                              <span>•</span>
+                              <span className="px-2 py-0.5 bg-[#FFF6F8] rounded-md font-mono text-[10px] text-[#21151A]">
+                                {item.pagePath}
+                              </span>
+                            </div>
                           </div>
                         </div>
 
@@ -1418,14 +1657,17 @@ export function ReviewSystem() {
 
                           <button
                             type="button"
+                            disabled={updatingStatusId === item.id}
                             onClick={(e) => void handleToggleStatus(e, item)}
-                            className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all ${
+                            className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all disabled:opacity-60 ${
                               item.status === "Chưa sửa"
                                 ? "bg-[#1E7E34] text-white hover:bg-[#155d27] shadow-sm"
                                 : "bg-[#21151A] text-white hover:bg-[#150D10]"
                             }`}
                           >
-                            {item.status === "Chưa sửa" ? (
+                            {updatingStatusId === item.id ? (
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                            ) : item.status === "Chưa sửa" ? (
                               <>
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>
@@ -1443,6 +1685,11 @@ export function ReviewSystem() {
                                     : "Reopen"}
                                 </span>
                               </>
+                            )}
+                            {updatingStatusId === item.id && (
+                              <span>
+                                {language === "vi" ? "Đang cập nhật..." : "Updating..."}
+                              </span>
                             )}
                           </button>
                         </div>
@@ -1466,16 +1713,15 @@ export function ReviewSystem() {
               )}
             </div>
 
-            {/* Drawer Bottom Info */}
-            <div className="p-4 bg-white border-t border-[#21151A]/10 text-center text-xs text-[#756369]">
+            {/* Sidebar Bottom Info */}
+            <div className="px-4 py-3 bg-white border-t border-[#21151A]/10 text-center text-[11px] text-[#756369]">
               <span>
                 {language === "vi"
-                  ? "Dữ liệu được lưu trữ trực tiếp trên cơ sở dữ liệu Supabase."
-                  : "All comments are securely persisted on Supabase Postgres."}
+                  ? "Dữ liệu được lưu trữ trực tiếp trên Supabase."
+                  : "All comments are persisted on Supabase Postgres."}
               </span>
             </div>
-          </div>
-        </div>
+        </aside>
       )}
 
       {/* ======================================================== */}

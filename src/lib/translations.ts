@@ -2,8 +2,6 @@ export interface TranslationData {
   common: {
     name: string;
     englishName: string;
-    school: string;
-    cohort: string;
     shortTitle: string;
     history: string;
     arts: string;
@@ -34,7 +32,6 @@ export interface TranslationData {
     academicPortfolio: string;
   };
   topBar: {
-    statusText: string;
     pills: {
       history: string;
       arts: string;
@@ -46,7 +43,6 @@ export interface TranslationData {
     avatarTitle: string;
     classLabel: string;
     classYear: string;
-    leadBio: string;
     leadPrompt: string;
     inspireTitle: string;
   };
@@ -81,7 +77,8 @@ export interface TranslationData {
   };
   projects: {
     badge: string;
-    headline: string;
+    headlinePart1: string;
+    headlineHighlight: string;
     tabHshk: string;
     tabAdvisor: string;
     hshk: {
@@ -109,7 +106,8 @@ export interface TranslationData {
   };
   services: {
     badge: string;
-    headline: string;
+    headlinePart1: string;
+    headlineHighlight: string;
     subhead: string;
     works: {
       id: string;
@@ -117,6 +115,7 @@ export interface TranslationData {
       role: string;
       timeline: string;
       imageLabel: string;
+      videoUrl?: string;
       tags: string[];
       details: string[];
       reflectionPrompt?: string;
@@ -218,8 +217,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     common: {
       name: "Đỗ Vũ Nam Phương",
       englishName: "Do Vu Nam Phuong",
-      school: "THPT Chuyên Hà Nội - Amsterdam (Niên khóa 2024 - 2027)",
-      cohort: "Khối Chuyên Sử • Niên khóa 2024 – 2027",
       shortTitle: "Học sinh Chuyên Sử • Hà Nội, Việt Nam",
       history: "Lịch sử",
       arts: "Nghệ thuật",
@@ -250,7 +247,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       academicPortfolio: "Hồ sơ Học thuật & Hoạt động",
     },
     topBar: {
-      statusText: "THPT Chuyên Hà Nội - Amsterdam (Niên khóa 2024 - 2027)",
       pills: {
         history: "Lịch sử",
         arts: "Nghệ thuật",
@@ -262,7 +258,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       avatarTitle: "Khung ảnh chân dung đại diện",
       classLabel: "khóa",
       classYear: "2027",
-      leadBio: "Học sinh Chuyên Sử | Trường THPT Chuyên Hà Nội - Amsterdam",
       leadPrompt:
         "Câu mở đầu (15-20 từ) giới thiệu điều em đang quan tâm tìm hiểu về mối liên kết giữa lịch sử, đời sống người trẻ và nghệ thuật kể chuyện.",
       inspireTitle: "truyền cảm hứng",
@@ -304,7 +299,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     projects: {
       badge: "02 giáo dục & tác động cộng đồng",
-      headline: "Tiếp sức thế hệ trẻ & Giáo dục",
+      headlinePart1: "Tiếp sức thế hệ trẻ ",
+      headlineHighlight: "& Giáo dục",
       tabHshk: "High School Help Kit",
       tabAdvisor: "Advisor x Advisee",
       hshk: {
@@ -353,7 +349,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     services: {
       badge: "03 nghệ thuật & văn hóa",
-      headline: "Kể chuyện qua Nghệ thuật & Âm nhạc",
+      headlinePart1: "Kể chuyện qua ",
+      headlineHighlight: "Nghệ thuật & Âm nhạc",
       subhead: "Kết hợp lăng kính lịch sử với nhạc kịch, nghệ thuật biểu diễn và piano cổ điển",
       works: [
         {
@@ -362,6 +359,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Nữ diễn viên chính / Lead Actress – Clara",
           timeline: "2025",
           imageLabel: "Hình ảnh biểu diễn Nhạc kịch GALA'25: Hồi Ức Vỡ (Vai Clara)",
+          videoUrl: "https://drive.google.com/file/d/1hC0WLPp5BIjle4YpfQNpN5-MLV1gNCnA/view",
           tags: ["Nhạc kịch", "Nữ chính", "1.000+ Khán giả", "Chuyên Ams"],
           details: [
             "Vở nhạc kịch thường niên quy mô lớn của học sinh trường THPT Chuyên Hà Nội - Amsterdam.",
@@ -448,7 +446,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
         {
           title: "Học bổng Khuyến khích Học tập Chuyên Ams",
-          category: "Trường THPT Chuyên Hà Nội - Amsterdam",
+          category: "",
           year: "Các kỳ học",
         },
         {
@@ -481,7 +479,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
       ],
       affiliations: [
-        "THPT Chuyên Hà Nội - Amsterdam",
         "Khối Chuyên Sử Ams",
         "Humans of Hanoi-Amsterdam (HoHA)",
         "High School Help Kit (HSHK)",
@@ -549,9 +546,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       form: {
         greeting: "Xin chào Nam Phương, tôi là",
         namePlaceholder: "họ và tên",
-        emailConnector: ", email của tôi là",
+        emailConnector: "email của tôi là",
         emailPlaceholder: "địa chỉ email",
-        regardingConnector: ", tôi muốn liên hệ về",
+        regardingConnector: "tôi muốn liên hệ về",
         regardingPlaceholder: "dự án cộng đồng, nghiên cứu, nghệ thuật...",
         messageLabel: "Nội dung chi tiết:",
         messagePlaceholder: "Chia sẻ ý tưởng, mục tiêu hoặc lời nhắn gửi của bạn...",
@@ -561,7 +558,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
       directCards: {
         emailLabel: "Email Liên Hệ",
-        emailValue: "[Đang đợi thông tin: Email Address]",
+        emailValue: "dovunamphuong1204@gmail.com",
         locationLabel: "Địa Điểm",
         locationValue: "Hà Nội, Việt Nam",
         cvLabel: "Hồ sơ / Resume",
@@ -586,8 +583,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     common: {
       name: "Do Vu Nam Phuong",
       englishName: "Do Vu Nam Phuong",
-      school: "Hanoi - Amsterdam High School for the Gifted (Class of 2027)",
-      cohort: "History-Specialized Cohort • Class of 2027",
       shortTitle: "History-Specialized Student • Hanoi, Vietnam",
       history: "History",
       arts: "Arts",
@@ -618,7 +613,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       academicPortfolio: "Academic Portfolio & Resume",
     },
     topBar: {
-      statusText: "Hanoi - Amsterdam High School for the Gifted (Class of 2027)",
       pills: {
         history: "History",
         arts: "Arts",
@@ -630,7 +624,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       avatarTitle: "Profile Photo Frame",
       classLabel: "class",
       classYear: "2027",
-      leadBio: "History-Specialized High School Student | Hanoi, Vietnam",
       leadPrompt:
         "Opening statement (15–20 words) introducing your passion for the connection between history, youth culture, and the art of storytelling.",
       inspireTitle: "inspire",
@@ -672,7 +665,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     projects: {
       badge: "02 education & community impact",
-      headline: "Empowering youth & education",
+      headlinePart1: "Empowering youth ",
+      headlineHighlight: "& education",
       tabHshk: "High School Help Kit",
       tabAdvisor: "Advisor x Advisee",
       hshk: {
@@ -721,7 +715,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     services: {
       badge: "03 artistic & cultural works",
-      headline: "Storytelling through art & music",
+      headlinePart1: "Storytelling through ",
+      headlineHighlight: "art & music",
       subhead: "Bridging historical narratives with musical theatre, performance art, and classical piano",
       works: [
         {
@@ -730,6 +725,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Lead Actress – Clara",
           timeline: "2025",
           imageLabel: "Musical Theatre GALA'25: Shattered Memories (Role: Clara)",
+          videoUrl: "https://drive.google.com/file/d/1hC0WLPp5BIjle4YpfQNpN5-MLV1gNCnA/view",
           tags: ["Musical Theatre", "Lead Actress", "1,000+ Audience", "Ams Gifted"],
           details: [
             "Major annual musical production staged by students of Hanoi - Amsterdam High School for the Gifted.",
@@ -816,7 +812,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
         {
           title: "Merit Academic Scholarship, Hanoi - Amsterdam High School",
-          category: "Hanoi - Amsterdam High School for the Gifted",
+          category: "",
           year: "Academic Semesters",
         },
         {
@@ -849,7 +845,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
       ],
       affiliations: [
-        "Hanoi - Amsterdam High School for the Gifted",
         "Ams History-Specialized Cohort",
         "Humans of Hanoi-Amsterdam (HoHA)",
         "High School Help Kit (HSHK)",
@@ -917,9 +912,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       form: {
         greeting: "Hello Nam Phuong, my name is",
         namePlaceholder: "your full name",
-        emailConnector: ", my email is",
+        emailConnector: "my email is",
         emailPlaceholder: "your email address",
-        regardingConnector: ", I would like to connect regarding",
+        regardingConnector: "I would like to connect regarding",
         regardingPlaceholder: "community projects, research, arts...",
         messageLabel: "Your message:",
         messagePlaceholder: "Share your ideas, project goals, or warm notes...",
@@ -929,7 +924,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
       directCards: {
         emailLabel: "Contact Email",
-        emailValue: "[Pending: Email Address]",
+        emailValue: "dovunamphuong1204@gmail.com",
         locationLabel: "Location",
         locationValue: "Hanoi, Vietnam",
         cvLabel: "Resume / CV",

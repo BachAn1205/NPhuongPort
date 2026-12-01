@@ -14,10 +14,7 @@ export function BlogSection() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
-            {t.blog.badge}
-          </span>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight mt-1">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
             {t.blog.headline}
           </h2>
         </div>

@@ -95,7 +95,6 @@ export function Sidebar() {
             <div className="pb-2 border-b border-white/20 flex items-start justify-between">
               <div>
                 <h3 className="font-heading font-extrabold text-xl text-white">{t.common.name}</h3>
-                <p className="text-white/80 text-xs mt-0.5">{t.common.school}</p>
               </div>
             </div>
 
@@ -165,9 +164,6 @@ export function Sidebar() {
               </h2>
               <p className="font-sans text-xs text-white/90 font-medium mt-1 leading-snug">
                 {t.common.shortTitle}
-              </p>
-              <p className="font-sans text-[11px] text-white/75 mt-0.5">
-                {t.common.school}
               </p>
             </Link>
           </div>

@@ -33,11 +33,9 @@ export function ProjectsSection() {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold">
-            {t.projects.badge}
-          </span>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight mt-1">
-            {t.projects.headline}
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
+            {t.projects.headlinePart1}
+            <span className="text-[#D93863]">{t.projects.headlineHighlight}</span>
           </h2>
         </div>
 
@@ -99,8 +97,14 @@ export function ProjectsSection() {
           />
         </div>
 
-        {/* 4 Quantitative Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* Quantitative Metrics */}
+        <div
+          className={`grid gap-3 sm:gap-4 ${
+            project.metrics.length === 3
+              ? "grid-cols-1 sm:grid-cols-3"
+              : "grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           {project.metrics.map((m, idx) => (
             <div
               key={idx}
