@@ -4,6 +4,7 @@ import React from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function BlogSection() {
   const { language } = useLanguage();
@@ -55,11 +56,13 @@ export function BlogSection() {
             </div>
 
             {/* Waiting info tag */}
-            <div className="mt-5 pt-3 border-t border-[#21151A]/10">
-              <span className="inline-block text-[11px] font-mono text-[#756369] italic">
-                {post.status}
-              </span>
-            </div>
+            {SHOW_PENDING_CONTENT && (
+              <div className="mt-5 pt-3 border-t border-[#21151A]/10">
+                <span className="inline-block text-[11px] font-mono text-[#756369] italic">
+                  {post.status}
+                </span>
+              </div>
+            )}
           </div>
         ))}
       </div>

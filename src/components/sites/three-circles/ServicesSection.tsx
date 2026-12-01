@@ -5,6 +5,7 @@ import { Maximize2, ExternalLink, X } from "lucide-react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 function getVideoSource(url: string): { kind: "drive" | "video" | "iframe"; src: string } {
   const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
@@ -140,7 +141,7 @@ export function ServicesSection() {
 
               {/* Bottom: Tags & Reflection Prompt */}
               <div className="mt-6 pt-4 border-t border-[#21151A]/10 space-y-3">
-                {work.reflectionPrompt && (
+                {SHOW_PENDING_CONTENT && work.reflectionPrompt && (
                   <div className="p-3 bg-[#FFF0F3] rounded-xl text-xs text-[#756369] italic border border-dashed border-[#EF6F8E]/30 leading-relaxed">
                     <span className="font-bold text-[#D93863] not-italic block mb-0.5">
                       {language === "vi" ? "Góc nhìn phản tư:" : "Reflective Insight:"}

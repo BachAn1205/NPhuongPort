@@ -62,17 +62,25 @@ export function AwardsSection() {
             ))}
           </div>
 
-          {/* Bottom Rosy Pink Affiliations Strip */}
-          <div className="mt-6 bg-[#FFF0F3] border border-[#EF6F8E]/25 rounded-2xl px-5 py-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-              {t.awards.affiliations.map((aff, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-center gap-2 font-heading font-bold text-xs sm:text-sm text-[#21151A]/85"
+          {/* Bottom Rosy Pink Affiliations Infinite Marquee (borderless) */}
+          <div className="mt-6 bg-[#FFF0F3] rounded-2xl py-3.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="animate-awards-marquee">
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  aria-hidden={dupIdx === 1}
+                  className="flex items-center gap-8 pr-8 flex-shrink-0"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF6F8E] flex-shrink-0" />
-                  <span>{aff}</span>
-                </span>
+                  {t.awards.affiliations.map((aff, idx) => (
+                    <span
+                      key={`${dupIdx}-${idx}`}
+                      className="inline-flex items-center gap-2 font-heading font-bold text-xs sm:text-sm text-[#21151A]/85 whitespace-nowrap"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#EF6F8E] flex-shrink-0" />
+                      <span>{aff}</span>
+                    </span>
+                  ))}
+                </div>
               ))}
             </div>
           </div>

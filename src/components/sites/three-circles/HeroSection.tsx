@@ -5,6 +5,7 @@ import { Loader2, Upload } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 import { useSiteImages, compressImageFile } from "@/context/SiteImagesContext";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function HeroSection() {
   const { language } = useLanguage();
@@ -48,11 +49,10 @@ export function HeroSection() {
             <span>b</span>
             <span
               onClick={() => !uploadingAvatar && avatarInputRef.current?.click()}
-              className={`inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden align-middle mx-1 shadow-sm cursor-pointer group ${
-                heroAvatar
+              className={`inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden align-middle mx-1 shadow-sm cursor-pointer group ${heroAvatar
                   ? "border-2 border-[#EF6F8E]"
                   : "border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors"
-              }`}
+                }`}
               title={t.hero.avatarTitle}
             >
               <input
@@ -117,9 +117,11 @@ export function HeroSection() {
               {t.common.name}
             </p>
             {/* Pending comment card */}
-            <div className="p-3 bg-[#FFF0F3] rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs text-[#D93863] font-medium leading-relaxed">
-              <span className="font-bold">{t.common.waitingInfo}:</span> {t.hero.leadPrompt}
-            </div>
+            {SHOW_PENDING_CONTENT && (
+              <div className="p-3 bg-[#FFF0F3] rounded-xl border border-dashed border-[#EF6F8E]/30 text-xs text-[#D93863] font-medium leading-relaxed">
+                <span className="font-bold">{t.common.waitingInfo}:</span> {t.hero.leadPrompt}
+              </div>
+            )}
           </div>
           <div className="md:col-span-6">
             <h1 className="font-heading font-extrabold text-[58px] sm:text-[84px] md:text-[104px] lg:text-[120px] leading-[0.85] tracking-[-0.04em] text-[#21151A]">

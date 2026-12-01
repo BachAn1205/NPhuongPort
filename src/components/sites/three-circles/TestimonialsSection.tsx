@@ -4,10 +4,15 @@ import React from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function TestimonialsSection() {
   const { language } = useLanguage();
   const t = translations[language];
+
+  if (!SHOW_PENDING_CONTENT) {
+    return null;
+  }
 
   return (
     <section id="testimonial-section" className="w-full py-16 md:py-24 scroll-mt-20">

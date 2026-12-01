@@ -6,6 +6,7 @@ import { BrandLogo } from "./BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function Sidebar() {
   const { language } = useLanguage();
@@ -290,9 +291,11 @@ export function Sidebar() {
             >
               {t.common.downloadCv}
             </button>
-            <p className="text-[10px] text-white/70 mt-1 text-center">
-              {t.common.downloadCvNote}
-            </p>
+            {SHOW_PENDING_CONTENT && (
+              <p className="text-[10px] text-white/70 mt-1 text-center">
+                {t.common.downloadCvNote}
+              </p>
+            )}
           </div>
 
           <div className="bg-white rounded-xl p-2.5 flex items-center justify-between text-xs shadow-sm">

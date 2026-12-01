@@ -136,3 +136,28 @@
     @apply font-sans;
   }
 }
+
+@keyframes awards-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-awards-marquee {
+  display: flex;
+  width: max-content;
+  animation: awards-marquee 24s linear infinite;
+}
+
+.animate-awards-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-awards-marquee {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function ProjectsSection() {
   const { language } = useLanguage();
@@ -43,21 +44,19 @@ export function ProjectsSection() {
         <div className="flex items-center gap-2 bg-white/70 p-1.5 rounded-2xl border border-[#21151A]/10 self-start sm:self-auto">
           <button
             onClick={() => setSelectedProjectId("hshk")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-              selectedProjectId === "hshk"
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${selectedProjectId === "hshk"
                 ? "bg-[#EF6F8E] text-white shadow-sm"
                 : "text-[#756369] hover:text-[#21151A] hover:bg-black/5"
-            }`}
+              }`}
           >
             {t.projects.tabHshk}
           </button>
           <button
             onClick={() => setSelectedProjectId("advisor")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-              selectedProjectId === "advisor"
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${selectedProjectId === "advisor"
                 ? "bg-[#EF6F8E] text-white shadow-sm"
                 : "text-[#756369] hover:text-[#21151A] hover:bg-black/5"
-            }`}
+              }`}
           >
             {t.projects.tabAdvisor}
           </button>
@@ -99,16 +98,15 @@ export function ProjectsSection() {
 
         {/* Quantitative Metrics */}
         <div
-          className={`grid gap-3 sm:gap-4 ${
-            project.metrics.length === 3
+          className={`grid gap-3 sm:gap-4 ${project.metrics.length === 3
               ? "grid-cols-1 sm:grid-cols-3"
               : "grid-cols-2 lg:grid-cols-4"
-          }`}
+            }`}
         >
           {project.metrics.map((m, idx) => (
             <div
               key={idx}
-              className="bg-[#FFF6F8] rounded-2xl p-4 sm:p-5 border border-[#21151A]/5 flex flex-col justify-between"
+              className="bg-[#FFF6F8] rounded-2xl p-4 sm:p-5 border border-[#21151A]/5 flex flex-col items-center justify-center text-center"
             >
               <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#21151A]">
                 {m.value}
@@ -136,14 +134,16 @@ export function ProjectsSection() {
         </div>
 
         {/* Reflection Prompt Card */}
-        <div className="p-4 sm:p-5 bg-[#FEE79A]/30 rounded-2xl border border-dashed border-[#FEE79A] text-xs sm:text-sm text-[#21151A] leading-relaxed">
-          <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider block mb-1">
-            {language === "vi" ? "Góc nhìn phản tư & Bài học lãnh đạo" : "Leadership Reflection & Insights"}
-          </span>
-          <p className="italic text-[#756369]">
-            &ldquo;{project.reflectionPrompt}&rdquo;
-          </p>
-        </div>
+        {SHOW_PENDING_CONTENT && (
+          <div className="p-4 sm:p-5 bg-[#FEE79A]/30 rounded-2xl border border-dashed border-[#FEE79A] text-xs sm:text-sm text-[#21151A] leading-relaxed">
+            <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider block mb-1">
+              {language === "vi" ? "Góc nhìn phản tư & Bài học lãnh đạo" : "Leadership Reflection & Insights"}
+            </span>
+            <p className="italic text-[#756369]">
+              &ldquo;{project.reflectionPrompt}&rdquo;
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

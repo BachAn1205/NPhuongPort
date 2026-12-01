@@ -3,6 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
+import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function FooterBanner() {
   const { language } = useLanguage();
@@ -60,30 +61,37 @@ export function FooterBanner() {
             </span>
           </div>
 
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
-              {t.footer.cvLabel}
-            </span>
-            <span className="text-[#FEE79A] text-xs font-medium block">
-              {t.contact.directCards.cvValue}
-            </span>
-          </div>
+          {SHOW_PENDING_CONTENT && (
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
+                {t.footer.cvLabel}
+              </span>
+              <span className="text-[#FEE79A] text-xs font-medium block">
+                {t.contact.directCards.cvValue}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Right Column: Social Links & Tagline */}
-        <div className="lg:col-span-3 flex flex-col justify-between h-full gap-6">
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-2">
-              {t.footer.socialLabel}
-            </span>
-            <div className="space-y-1.5 text-xs text-white/70">
-              <p className="text-[#EF6F8E] font-medium">
-                {t.footer.socialValue}
-              </p>
+        <div
+          className={`lg:col-span-3 flex flex-col h-full gap-6 ${SHOW_PENDING_CONTENT ? "justify-between" : "justify-end"
+            }`}
+        >
+          {SHOW_PENDING_CONTENT && (
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-2">
+                {t.footer.socialLabel}
+              </span>
+              <div className="space-y-1.5 text-xs text-white/70">
+                <p className="text-[#EF6F8E] font-medium">
+                  {t.footer.socialValue}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="pt-4 border-t border-white/10">
+          <div className={SHOW_PENDING_CONTENT ? "pt-4 border-t border-white/10" : ""}>
             <p className="font-sans text-xs italic text-white/80 leading-relaxed">
               &ldquo;{t.footer.quote}&rdquo;
             </p>
