@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { SiteImagesProvider } from "@/context/SiteImagesContext";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -44,7 +45,9 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full font-sans bg-[#FFF6F8] text-[#21151A] antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SiteImagesProvider>{children}</SiteImagesProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

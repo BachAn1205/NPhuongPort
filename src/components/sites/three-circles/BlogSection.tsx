@@ -37,6 +37,7 @@ export function BlogSection() {
               {/* Media Placeholder */}
               <div className="mb-4">
                 <ImagePlaceholder
+                  slotKey={`blog_${idx}`}
                   label={post.imageLabel}
                   sublabel={`[${t.common.waitingPhoto}]`}
                   aspect="aspect-[16/10]"

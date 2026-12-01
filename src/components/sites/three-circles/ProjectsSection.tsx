@@ -75,6 +75,7 @@ export function ProjectsSection() {
         {/* Media Frame Placeholder */}
         <div className="w-full">
           <ImagePlaceholder
+            slotKey={`project_${selectedProjectId}`}
             label={project.imageLabel}
             sublabel={`[${t.common.waitingPhoto}]`}
             aspect="aspect-[16/9]"

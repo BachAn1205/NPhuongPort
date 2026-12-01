@@ -37,6 +37,7 @@ export function ServicesSection() {
               {/* Media Frame Placeholder */}
               <div className="mb-5">
                 <ImagePlaceholder
+                  slotKey={`art_${work.id}`}
                   label={work.imageLabel}
                   sublabel={`[${t.common.waitingPhoto}]`}
                   aspect="aspect-[16/10]"

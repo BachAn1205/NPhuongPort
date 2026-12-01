@@ -45,9 +45,11 @@ export function TestimonialsSection() {
 
               <div className="w-12 h-12 flex-shrink-0">
                 <ImagePlaceholder
+                  slotKey={`testimonial_${idx}`}
                   label="Avatar"
                   sublabel={`[${t.common.waitingPhoto}]`}
                   aspect="aspect-square"
+                  compact
                   className="w-full h-full text-[9px] p-1"
                 />
               </div>

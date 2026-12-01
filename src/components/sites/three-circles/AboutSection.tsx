@@ -52,6 +52,7 @@ export function AboutSection() {
 
           <div className="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
             <ImagePlaceholder
+              slotKey="about_portrait"
               label={t.about.portraitLabel}
               sublabel={`[${t.common.waitingPhoto}]`}
               aspect="aspect-square"

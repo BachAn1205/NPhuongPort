@@ -15,6 +15,7 @@ export function StatsSection() {
         {/* Background Visual Placeholder */}
         <div className="absolute inset-0 z-0 opacity-40">
           <ImagePlaceholder
+            slotKey="stats_bg"
             label={t.stats.bgLabel}
             sublabel={`[${t.common.waitingPhoto}]`}
             aspect="aspect-auto"
