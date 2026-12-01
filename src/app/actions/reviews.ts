@@ -2,6 +2,10 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import {
+  generateReviewPrompt,
+  type GeneratePromptInput,
+} from "@/lib/review-prompt";
 
 export interface CreateReviewInput {
   content: string;
@@ -99,4 +103,102 @@ export async function deleteReview(id: string) {
     console.error("Error deleting review:", error);
     return { success: false, error: "Không thể xóa nhận xét" };
   }
+}
+
+export async function generateSmartPromptAction(input: GeneratePromptInput) {
+  const base = generateReviewPrompt(input);
+
+  const systemInstruction = [
+    "You convert natural-language website review feedback into a clear, actionable AI coding prompt for a Next.js + Tailwind CSS + TypeScript codebase (`three-circles-studio`).",
+    "Keep every exact file path, section ID, translation key, and quoted text accurate from the provided context. Output only the final ready-to-copy markdown prompt in Vietnamese (keeping code identifiers/paths in English backticks).",
+  ].join(" ");
+
+  const userPayload = `Dựa trên ngữ cảnh đã phân tích tự động bên dưới, hãy viết lại hoặc giữ nguyên để tạo ra một prompt hoàn chỉnh, súc tích, rõ ràng nhất để copy dán cho AI lập trình viên:\n\n${base.prompt}`;
+
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (geminiKey) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+          geminiKey
+        )}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: userPayload }] }],
+            generationConfig: { temperature: 0.25, maxOutputTokens: 1024 },
+          }),
+          signal: AbortSignal.timeout(6000),
+        }
+      );
+
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const aiText = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (aiText) {
+          return {
+            success: true,
+            prompt: aiText,
+            source: "gemini" as const,
+            analysis: base.analysis,
+            locator: base.locator,
+          };
+        }
+      }
+    } catch {
+      // Fallback gracefully to built-in NLP prompt generator
+    }
+  }
+
+  const openaiKey = process.env.OPENAI_API_KEY;
+  if (openaiKey) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${openaiKey}`,
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          temperature: 0.25,
+          messages: [
+            { role: "system", content: systemInstruction },
+            { role: "user", content: userPayload },
+          ],
+        }),
+        signal: AbortSignal.timeout(6000),
+      });
+
+      if (res.ok) {
+        const json = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const aiText = json.choices?.[0]?.message?.content?.trim();
+        if (aiText) {
+          return {
+            success: true,
+            prompt: aiText,
+            source: "openai" as const,
+            analysis: base.analysis,
+            locator: base.locator,
+          };
+        }
+      }
+    } catch {
+      // Fallback gracefully to built-in NLP prompt generator
+    }
+  }
+
+  return {
+    success: true,
+    prompt: base.prompt,
+    source: "builtin" as const,
+    analysis: base.analysis,
+    locator: base.locator,
+  };
 }

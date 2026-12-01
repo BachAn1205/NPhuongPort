@@ -4,9 +4,9 @@
   "private": true,
   "description": "Three Circles - One-Page Creative Studio Website built with Next.js 16, React 19, and Tailwind CSS v4",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/run-next.mjs dev",
+    "build": "node scripts/run-next.mjs build",
+    "start": "node scripts/run-next.mjs start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",

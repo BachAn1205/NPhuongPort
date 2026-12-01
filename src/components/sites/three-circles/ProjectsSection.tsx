@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
@@ -11,10 +11,25 @@ export function ProjectsSection() {
 
   const [selectedProjectId, setSelectedProjectId] = useState<"hshk" | "advisor">("hshk");
 
+  useEffect(() => {
+    const handleSelectTab = (event: Event) => {
+      const customEvent = event as CustomEvent<{ tab?: "hshk" | "advisor" }>;
+      if (customEvent.detail?.tab === "hshk" || customEvent.detail?.tab === "advisor") {
+        setSelectedProjectId(customEvent.detail.tab);
+      }
+    };
+    window.addEventListener("three-circles:select-project-tab", handleSelectTab);
+    return () => window.removeEventListener("three-circles:select-project-tab", handleSelectTab);
+  }, []);
+
   const project = selectedProjectId === "hshk" ? t.projects.hshk : t.projects.advisor;
 
   return (
-    <section id="education-impact-section" className="w-full py-12 md:py-20 scroll-mt-20">
+    <section
+      id="education-impact-section"
+      data-project-tab={selectedProjectId}
+      className="w-full py-12 md:py-20 scroll-mt-20"
+    >
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
