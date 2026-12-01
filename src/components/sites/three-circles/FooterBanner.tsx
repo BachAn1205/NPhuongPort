@@ -75,8 +75,9 @@ export function FooterBanner() {
 
         {/* Right Column: Social Links & Tagline */}
         <div
-          className={`lg:col-span-3 flex flex-col h-full gap-6 ${SHOW_PENDING_CONTENT ? "justify-between" : "justify-end"
-            }`}
+          className={`lg:col-span-3 flex flex-col h-full gap-6 ${
+            SHOW_PENDING_CONTENT ? "justify-between" : "justify-end"
+          }`}
         >
           {SHOW_PENDING_CONTENT && (
             <div>

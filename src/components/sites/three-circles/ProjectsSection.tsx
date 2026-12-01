@@ -44,19 +44,21 @@ export function ProjectsSection() {
         <div className="flex items-center gap-2 bg-white/70 p-1.5 rounded-2xl border border-[#21151A]/10 self-start sm:self-auto">
           <button
             onClick={() => setSelectedProjectId("hshk")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${selectedProjectId === "hshk"
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              selectedProjectId === "hshk"
                 ? "bg-[#EF6F8E] text-white shadow-sm"
                 : "text-[#756369] hover:text-[#21151A] hover:bg-black/5"
-              }`}
+            }`}
           >
             {t.projects.tabHshk}
           </button>
           <button
             onClick={() => setSelectedProjectId("advisor")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${selectedProjectId === "advisor"
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              selectedProjectId === "advisor"
                 ? "bg-[#EF6F8E] text-white shadow-sm"
                 : "text-[#756369] hover:text-[#21151A] hover:bg-black/5"
-              }`}
+            }`}
           >
             {t.projects.tabAdvisor}
           </button>
@@ -98,10 +100,11 @@ export function ProjectsSection() {
 
         {/* Quantitative Metrics */}
         <div
-          className={`grid gap-3 sm:gap-4 ${project.metrics.length === 3
+          className={`grid gap-3 sm:gap-4 ${
+            project.metrics.length === 3
               ? "grid-cols-1 sm:grid-cols-3"
               : "grid-cols-2 lg:grid-cols-4"
-            }`}
+          }`}
         >
           {project.metrics.map((m, idx) => (
             <div

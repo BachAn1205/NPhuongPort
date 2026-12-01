@@ -49,10 +49,11 @@ export function HeroSection() {
             <span>b</span>
             <span
               onClick={() => !uploadingAvatar && avatarInputRef.current?.click()}
-              className={`inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden align-middle mx-1 shadow-sm cursor-pointer group ${heroAvatar
+              className={`inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden align-middle mx-1 shadow-sm cursor-pointer group ${
+                heroAvatar
                   ? "border-2 border-[#EF6F8E]"
                   : "border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors"
-                }`}
+              }`}
               title={t.hero.avatarTitle}
             >
               <input

@@ -159,8 +159,9 @@ export function ContactSection() {
 
           {/* Direct Contact & Waiting Info Bar */}
           <div
-            className={`mt-8 pt-8 border-t border-[#21151A]/10 grid grid-cols-1 gap-4 text-xs ${SHOW_PENDING_CONTENT ? "sm:grid-cols-3" : "sm:grid-cols-2"
-              }`}
+            className={`mt-8 pt-8 border-t border-[#21151A]/10 grid grid-cols-1 gap-4 text-xs ${
+              SHOW_PENDING_CONTENT ? "sm:grid-cols-3" : "sm:grid-cols-2"
+            }`}
           >
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
