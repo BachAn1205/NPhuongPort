@@ -11,101 +11,106 @@ export function AwardsSection() {
   return (
     <section id="honors-section" className="w-full py-16 md:py-24 scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <div className="mb-10">
         <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
           {t.awards.headline}
         </h2>
       </div>
 
-      {/* Balanced 2-Row Layout: Top (Counter + Academic Honors), Bottom (Full-width Leadership Grid) */}
       <div className="flex flex-col gap-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Number of honors & Affiliations */}
-          <div className="md:col-span-4 flex flex-col justify-between bg-white rounded-3xl p-6 sm:p-8 border border-[#21151A]/10 shadow-sm h-full">
+        {/* Part A: Honors Editorial Table (Image 1 Layout in Brand Pink Palette) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-[#EF6F8E]/20 shadow-sm">
+          {/* Table Top Summary Row */}
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
             <div>
-              <span className="font-mono text-xs text-[#756369] uppercase tracking-wider">
-                {t.awards.counterBadge}
+              <span className="font-sans text-xs font-medium text-[#756369] block">
+                {t.awards.counterLabel}
               </span>
-              <div className="font-heading font-extrabold text-5xl sm:text-6xl text-[#D93863] my-2">
+              <div className="font-heading font-extrabold text-4xl sm:text-5xl text-[#D93863] leading-none mt-1.5">
                 6+
               </div>
-              <p className="font-sans font-bold text-sm text-[#21151A]">
-                {t.awards.counterLabel}
-              </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#21151A]/10">
-              <span className="font-mono text-xs text-[#756369] uppercase tracking-wider block mb-2">
-                {t.awards.affiliationsTitle}
+            <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#D93863]">
+              <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25">
+                2018
               </span>
-              <div className="flex flex-wrap gap-1.5">
-                {t.awards.affiliations.map((aff, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 bg-[#FFF0F3] text-[#21151A] rounded-lg text-xs font-medium border border-[#EF6F8E]/20"
-                  >
-                    {aff}
-                  </span>
-                ))}
-              </div>
+              <span className="text-[#756369]">–</span>
+              <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25">
+                2026
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Part A — Academic & Artistic Honors */}
-          <div className="md:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-[#21151A]/10 shadow-sm h-full">
-            <h3 className="font-heading font-bold text-lg sm:text-xl text-[#21151A] mb-4 pb-3 border-b border-[#21151A]/10">
-              {t.awards.honorsTitle}
-            </h3>
-            <div className="divide-y divide-[#21151A]/10">
-              {t.awards.honorsList.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <div>
-                    <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
-                      {item.title}
-                    </h4>
-                    {item.category && (
-                      <p className="font-sans text-xs text-[#756369] mt-0.5">
-                        {item.category}
-                      </p>
-                    )}
-                  </div>
-                  <span className="font-mono text-xs font-semibold text-[#D93863] whitespace-nowrap self-start sm:self-auto px-2.5 py-1 bg-[#FFF0F3] rounded-lg">
-                    {item.year}
-                  </span>
+          {/* 3-Column Dashed-Divider Table */}
+          <div className="border-y border-dashed border-[#D4BAC2] divide-y divide-dashed divide-[#D4BAC2]">
+            {t.awards.honorsList.map((item, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 items-baseline py-4 px-2 -mx-2 rounded-xl hover:bg-[#FFF0F3]/60 transition-colors"
+              >
+                <div className="md:col-span-5 font-heading font-bold text-sm sm:text-[15px] text-[#21151A] leading-snug">
+                  {item.title}
                 </div>
+                <div className="md:col-span-5 font-sans text-xs sm:text-sm text-[#756369] leading-snug">
+                  {item.category}
+                </div>
+                <div className="md:col-span-2 md:text-right font-mono text-xs font-semibold text-[#D93863] whitespace-nowrap pt-0.5 md:pt-0">
+                  {item.year}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Rosy Pink Affiliations Strip */}
+          <div className="mt-6 bg-[#FFF0F3] border border-[#EF6F8E]/25 rounded-2xl px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              {t.awards.affiliations.map((aff, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center gap-2 font-heading font-bold text-xs sm:text-sm text-[#21151A]/85"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF6F8E] flex-shrink-0" />
+                  <span>{aff}</span>
+                </span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Part B: Full-Width Extracurricular Leadership Roles */}
-        <div className="w-full bg-white rounded-3xl p-6 sm:p-8 border border-[#21151A]/10 shadow-sm">
-          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#21151A] mb-5 pb-3 border-b border-[#21151A]/10">
-            {t.awards.leadershipTitle}
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Part B: Extracurricular Roles & Leadership (Matching Editorial Pink Table) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-[#EF6F8E]/20 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
+            <h3 className="font-heading font-bold text-lg sm:text-xl text-[#21151A]">
+              {t.awards.leadershipTitle}
+            </h3>
+            <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25 font-mono text-xs font-bold text-[#D93863]">
+              2024 – {language === "vi" ? "Hiện tại" : "Present"}
+            </span>
+          </div>
+
+          <div className="border-y border-dashed border-[#D4BAC2] divide-y divide-dashed divide-[#D4BAC2]">
             {t.awards.leadershipList.map((role, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/5 flex flex-col justify-between gap-3"
+                className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start py-4 px-2 -mx-2 rounded-xl hover:bg-[#FFF0F3]/60 transition-colors"
               >
-                <div className="space-y-1.5">
-                  <span className="font-mono text-[11px] text-[#756369] block">
-                    {role.timeline}
-                  </span>
-                  <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A] leading-snug">
+                <div className="md:col-span-4 space-y-0.5">
+                  <h4 className="font-heading font-bold text-sm sm:text-[15px] text-[#21151A] leading-snug">
                     {role.title}
                   </h4>
-                  <span className="inline-block text-xs font-bold text-[#D93863]">
+                  <span className="block font-sans text-xs font-semibold text-[#D93863]">
                     {role.role}
                   </span>
                 </div>
-                <p className="font-sans text-xs text-[#756369] leading-relaxed">
+
+                <p className="md:col-span-6 font-sans text-xs sm:text-sm text-[#756369] leading-relaxed">
                   {role.description}
                 </p>
+
+                <div className="md:col-span-2 md:text-right font-mono text-xs font-semibold text-[#D93863] whitespace-nowrap">
+                  {role.timeline}
+                </div>
               </div>
             ))}
           </div>

@@ -446,7 +446,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
         {
           title: "Học bổng Khuyến khích Học tập Chuyên Ams",
-          category: "",
+          category: "Học tập xuất sắc toàn diện",
           year: "Các kỳ học",
         },
         {
@@ -812,7 +812,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         },
         {
           title: "Merit Academic Scholarship, Hanoi - Amsterdam High School",
-          category: "",
+          category: "Academic Merit Distinction",
           year: "Academic Semesters",
         },
         {
