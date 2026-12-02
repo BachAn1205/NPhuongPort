@@ -15,7 +15,7 @@ export function AboutSection() {
     <section id="about-section" className="w-full py-16 md:py-24">
       {/* Big Impact Statement */}
       <div className="w-full">
-        <h2 className="font-heading font-extrabold text-xl sm:text-2xl md:text-[28px] lg:text-[30px] xl:text-[32px] text-[#21151A] leading-[1.2] tracking-tight lg:whitespace-nowrap">
+        <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] leading-[1.2] tracking-tight">
           {t.about.headlinePart1}
           <span className="text-[#D93863]">{t.about.headlineHighlight}</span>
           {t.about.headlinePart2}

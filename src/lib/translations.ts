@@ -39,8 +39,6 @@ export interface TranslationData {
     };
   };
   hero: {
-    avatarPlaceholder: string;
-    avatarTitle: string;
     classLabel: string;
     classYear: string;
     leadPrompt: string;
@@ -257,8 +255,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
     },
     hero: {
-      avatarPlaceholder: "Khung ảnh",
-      avatarTitle: "Khung ảnh chân dung đại diện",
       classLabel: "khóa",
       classYear: "2027",
       leadPrompt:
@@ -271,7 +267,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       headlineHighlight: "nghệ thuật kể chuyện con người",
       headlinePart2: "",
       cardBadge: "tiểu sử & câu chuyện cá nhân",
-      schoolSubtitle: "Trường THPT Chuyên Hà Nội - Amsterdam • Niên khóa 2024 – 2027",
+      schoolSubtitle: "Lịch sử • Nghệ thuật • Tác động Xã hội",
       portraitLabel: "Ảnh chân dung",
       bodyPendingTitle: "[Đang đợi thông tin: Câu chuyện cá nhân (150–220 từ)]",
       bodyPendingLead: "4 định hướng nội dung cốt lõi của bài viết:",
@@ -626,8 +622,6 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
     },
     hero: {
-      avatarPlaceholder: "Photo Frame",
-      avatarTitle: "Profile Photo Frame",
       classLabel: "class",
       classYear: "2027",
       leadPrompt:
@@ -640,7 +634,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       headlineHighlight: "human storytelling",
       headlinePart2: "",
       cardBadge: "short bio & personal narrative",
-      schoolSubtitle: "Hanoi - Amsterdam High School for the Gifted • Class of 2027",
+      schoolSubtitle: "History • Arts • Social Impact",
       portraitLabel: "Portrait Photo",
       bodyPendingTitle: "[Pending: Personal Narrative (150–220 words)]",
       bodyPendingLead: "4 core narrative directions:",

@@ -1,33 +1,13 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
-import { useSiteImages, compressImageFile } from "@/context/SiteImagesContext";
 import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function HeroSection() {
   const { language } = useLanguage();
   const t = translations[language];
-  const { images, saveImage } = useSiteImages();
-  const avatarInputRef = useRef<HTMLInputElement>(null);
-  const [uploadingAvatar, setUploadingAvatar] = useState(false);
-
-  const heroAvatar = images["hero_avatar"];
-
-  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingAvatar(true);
-    try {
-      const dataUrl = await compressImageFile(file);
-      await saveImage("hero_avatar", dataUrl, "Hero Avatar");
-    } finally {
-      setUploadingAvatar(false);
-      if (avatarInputRef.current) avatarInputRef.current.value = "";
-    }
-  };
 
   const scrollToContact = () => {
     const el = document.getElementById("contact-section");
@@ -44,47 +24,24 @@ export function HeroSection() {
       <div className="flex flex-col gap-5 md:gap-8">
         {/* Row 1: "bold moves" */}
         <div className="flex flex-wrap items-baseline gap-x-4 md:gap-x-8">
-          {/* bold with image upload placeholder frame */}
+          {/* bold with yellow ring "o" matching sidebar BrandLogo */}
           <div className="inline-flex items-center gap-1 font-heading font-extrabold text-[50px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.88] tracking-[-0.04em] text-[#21151A]">
             <span>b</span>
             <span
-              onClick={() => !uploadingAvatar && avatarInputRef.current?.click()}
-              className={`inline-flex items-center justify-center relative w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[84px] md:h-[84px] lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden align-middle mx-1 shadow-sm cursor-pointer group ${
-                heroAvatar
-                  ? "border-2 border-[#EF6F8E]"
-                  : "border-2 border-dashed border-[#EF6F8E] bg-[#FFF0F3] hover:bg-[#FFE5EC] transition-colors"
-              }`}
-              title={t.hero.avatarTitle}
+              className="inline-flex items-center justify-center w-[46px] h-[46px] sm:w-[68px] sm:h-[68px] md:w-[82px] md:h-[82px] lg:w-[90px] lg:h-[90px] mx-1 align-middle select-none transition-transform duration-300 hover:scale-105"
+              aria-label="o"
             >
-              <input
-                ref={avatarInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleAvatarChange}
-                className="hidden"
-              />
-              {heroAvatar ? (
-                <>
-                  <img
-                    src={heroAvatar.url}
-                    alt={t.common.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    {uploadingAvatar ? (
-                      <Loader2 className="w-5 h-5 text-white animate-spin" />
-                    ) : (
-                      <Upload className="w-5 h-5 text-white" />
-                    )}
-                  </span>
-                </>
-              ) : uploadingAvatar ? (
-                <Loader2 className="w-5 h-5 text-[#D93863] animate-spin" />
-              ) : (
-                <span className="text-[9px] sm:text-[11px] font-bold text-[#D93863] text-center px-1 leading-tight group-hover:scale-105 transition-transform">
-                  {t.hero.avatarPlaceholder}
-                </span>
-              )}
+              <svg
+                viewBox="40 0 28.5 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-full drop-shadow-sm"
+              >
+                <path
+                  fill="#FFE479"
+                  d="M68.12 14c0 7.732-6.268 14-14 14s-14-6.268-14-14 6.268-14 14-14 14 6.268 14 14m-19.16 0a5.161 5.161 0 1 0 10.322 0 5.161 5.161 0 0 0-10.322 0"
+                />
+              </svg>
             </span>
             <span>ld</span>
           </div>
