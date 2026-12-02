@@ -13,7 +13,8 @@ export function AwardsSection() {
       {/* Section Header */}
       <div className="mb-10">
         <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
-          {t.awards.headline}
+          {t.awards.headlinePart1}
+          <span className="text-[#D93863]">{t.awards.headlineHighlight}</span>
         </h2>
       </div>
 
@@ -90,7 +91,8 @@ export function AwardsSection() {
         <div className="bg-white rounded-3xl p-6 sm:p-9 border border-[#EF6F8E]/20 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
             <h3 className="font-heading font-bold text-lg sm:text-xl text-[#21151A]">
-              {t.awards.leadershipTitle}
+              {t.awards.leadershipTitlePart1}
+              <span className="text-[#D93863]">{t.awards.leadershipTitleHighlight}</span>
             </h3>
             <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25 font-mono text-xs font-bold text-[#D93863]">
               2024 – {language === "vi" ? "Hiện tại" : "Present"}

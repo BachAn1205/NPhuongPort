@@ -131,11 +131,13 @@ export interface TranslationData {
   };
   awards: {
     badge: string;
-    headline: string;
+    headlinePart1: string;
+    headlineHighlight: string;
     counterBadge: string;
     counterLabel: string;
     honorsTitle: string;
-    leadershipTitle: string;
+    leadershipTitlePart1: string;
+    leadershipTitleHighlight: string;
     affiliationsTitle: string;
     honorsList: {
       title: string;
@@ -152,7 +154,8 @@ export interface TranslationData {
   };
   blog: {
     badge: string;
-    headline: string;
+    headlinePart1: string;
+    headlineHighlight: string;
     subhead: string;
     posts: {
       title: string;
@@ -422,11 +425,13 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     awards: {
       badge: "04 thành tích & hoạt động ngoại khóa",
-      headline: "Giải thưởng học thuật & Vị trí lãnh đạo",
+      headlinePart1: "Giải thưởng học thuật & ",
+      headlineHighlight: "Vị trí lãnh đạo",
       counterBadge: "học thuật & nghệ thuật",
       counterLabel: "Giải thưởng & Danh hiệu tiêu biểu",
       honorsTitle: "Giải thưởng & Thành tích Học thuật",
-      leadershipTitle: "Hoạt động Ngoại khóa & Vai trò Lãnh đạo",
+      leadershipTitlePart1: "Hoạt động Ngoại khóa & Vai trò ",
+      leadershipTitleHighlight: "Lãnh đạo",
       affiliationsTitle: "Các tổ chức & Đơn vị đồng hành",
       honorsList: [
         {
@@ -488,7 +493,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     blog: {
       badge: "bài viết & nghiên cứu",
-      headline: "Góc nhìn lịch sử, tiểu luận & phản tư",
+      headlinePart1: "Góc nhìn lịch sử, ",
+      headlineHighlight: "tiểu luận & phản tư",
       subhead: "Các bài viết, góc nhìn học thuật và tài liệu nghiên cứu độc lập",
       posts: [
         {
@@ -788,11 +794,13 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     awards: {
       badge: "04 leadership, activities & honors",
-      headline: "Honors & extracurricular leadership",
+      headlinePart1: "Honors & ",
+      headlineHighlight: "extracurricular leadership",
       counterBadge: "academic & artistic",
       counterLabel: "Prominent Honors & Distinctions",
       honorsTitle: "Academic & Artistic Honors",
-      leadershipTitle: "Extracurricular Roles & Leadership",
+      leadershipTitlePart1: "Extracurricular Roles & ",
+      leadershipTitleHighlight: "Leadership",
       affiliationsTitle: "Associated Organizations & Cohorts",
       honorsList: [
         {
@@ -854,7 +862,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     },
     blog: {
       badge: "writings & research",
-      headline: "Historical reflections & essays",
+      headlinePart1: "Historical reflections & ",
+      headlineHighlight: "essays",
       subhead: "Academic perspectives, historical essays, and independent research briefs",
       posts: [
         {

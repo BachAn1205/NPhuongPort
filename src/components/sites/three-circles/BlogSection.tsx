@@ -16,7 +16,8 @@ export function BlogSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
-            {t.blog.headline}
+            {t.blog.headlinePart1}
+            <span className="text-[#D93863]">{t.blog.headlineHighlight}</span>
           </h2>
         </div>
         <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-xs">
