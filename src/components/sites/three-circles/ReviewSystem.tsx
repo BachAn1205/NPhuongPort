@@ -381,7 +381,7 @@ export function ReviewSystem() {
     async (item: ReviewItem) => {
       const targetPath = item.pagePath || "/";
       const rawPath = window.location.pathname || "/";
-      const currentPath = rawPath === "/dev" ? "/" : rawPath;
+    const currentPath = rawPath === "/dev" ? "/" : rawPath;
       const cached = metaCache[item.id];
       setActiveReviewId(item.id);
 
@@ -532,10 +532,10 @@ export function ReviewSystem() {
             setHighlightOverlay((prev) =>
               prev
                 ? {
-                  ...prev,
-                  rects: computeOverlayRects(refreshed.rects, refreshed.isFixed),
-                  isFixed: refreshed.isFixed,
-                }
+                    ...prev,
+                    rects: computeOverlayRects(refreshed.rects, refreshed.isFixed),
+                    isFixed: refreshed.isFixed,
+                  }
                 : null
             );
           }
@@ -716,8 +716,8 @@ export function ReviewSystem() {
               ? "Đã lưu nhận xét & tạo sẵn Prompt AI!"
               : "Review saved & AI Prompt generated!"
             : language === "vi"
-              ? "Đã gửi nhận xét thành công! Cảm ơn bạn."
-              : "Review submitted successfully! Thank you.",
+            ? "Đã gửi nhận xét thành công! Cảm ơn bạn."
+            : "Review submitted successfully! Thank you.",
           isDevRoute ? finalPrompt : undefined
         );
       } else {
@@ -911,8 +911,9 @@ export function ReviewSystem() {
       {/* ======================================================== */}
       {highlightOverlay && highlightOverlay.rects.length > 0 && (
         <div
-          className={`${highlightOverlay.isFixed ? "fixed" : "absolute"
-            } inset-0 pointer-events-none z-40 review-ignore`}
+          className={`${
+            highlightOverlay.isFixed ? "fixed" : "absolute"
+          } inset-0 pointer-events-none z-40 review-ignore`}
           aria-hidden="true"
         >
           {highlightOverlay.rects.map((rect, idx) => (
@@ -951,8 +952,9 @@ export function ReviewSystem() {
       {/* ======================================================== */}
       {tooltipPos && !isAddingModalOpen && (
         <div
-          className={`fixed z-50 -translate-x-1/2 transition-all duration-150 animate-in fade-in zoom-in-95 review-ignore ${tooltipPos.placement === "top" ? "-translate-y-full" : "translate-y-0"
-            }`}
+          className={`fixed z-50 -translate-x-1/2 transition-all duration-150 animate-in fade-in zoom-in-95 review-ignore ${
+            tooltipPos.placement === "top" ? "-translate-y-full" : "translate-y-0"
+          }`}
           style={{ left: `${tooltipPos.x}px`, top: `${tooltipPos.y}px` }}
         >
           {tooltipPos.placement === "bottom" && (
@@ -1094,8 +1096,8 @@ export function ReviewSystem() {
                               ? "Thu gọn"
                               : "Hide"
                             : language === "vi"
-                              ? "Xem chi tiết"
-                              : "Preview"}
+                            ? "Xem chi tiết"
+                            : "Preview"}
                         </span>
                         {showModalPromptPreview ? (
                           <ChevronUp className="w-3 h-3" />
@@ -1185,8 +1187,8 @@ export function ReviewSystem() {
                         ? "Gửi & tạo Prompt"
                         : "Submit & Generate"
                       : language === "vi"
-                        ? "Gửi nhận xét"
-                        : "Submit Review"}
+                      ? "Gửi nhận xét"
+                      : "Submit Review"}
                   </span>
                 </button>
               </div>
@@ -1277,464 +1279,472 @@ export function ReviewSystem() {
               </div>
             </div>
 
-            {/* Status & Page Filters */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-              {/* Status Segmented Buttons */}
-              <div className="flex items-center p-1 bg-[#FFF6F8] rounded-2xl border border-[#21151A]/10 text-xs font-semibold">
-                <button
-                  onClick={() => setStatusFilter("all")}
-                  className={`px-3 py-1.5 rounded-xl transition-all ${statusFilter === "all"
-                      ? "bg-[#21151A] text-white shadow-sm"
-                      : "text-[#756369] hover:text-[#21151A]"
+              {/* Status & Page Filters */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                {/* Status Segmented Buttons */}
+                <div className="flex items-center p-1 bg-[#FFF6F8] rounded-2xl border border-[#21151A]/10 text-xs font-semibold">
+                  <button
+                    onClick={() => setStatusFilter("all")}
+                    className={`px-3 py-1.5 rounded-xl transition-all ${
+                      statusFilter === "all"
+                        ? "bg-[#21151A] text-white shadow-sm"
+                        : "text-[#756369] hover:text-[#21151A]"
                     }`}
-                >
-                  {language === "vi" ? "Tất cả" : "All"} ({counts.total})
-                </button>
-                <button
-                  onClick={() => setStatusFilter("Chưa sửa")}
-                  className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${statusFilter === "Chưa sửa"
-                      ? "bg-[#D93863] text-white shadow-sm"
-                      : "text-[#756369] hover:text-[#21151A]"
+                  >
+                    {language === "vi" ? "Tất cả" : "All"} ({counts.total})
+                  </button>
+                  <button
+                    onClick={() => setStatusFilter("Chưa sửa")}
+                    className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+                      statusFilter === "Chưa sửa"
+                        ? "bg-[#D93863] text-white shadow-sm"
+                        : "text-[#756369] hover:text-[#21151A]"
                     }`}
-                >
-                  <Clock className="w-3 h-3" />
-                  <span>{language === "vi" ? "Chưa sửa" : "Pending"}</span>
-                  <span>({counts.pending})</span>
-                </button>
-                <button
-                  onClick={() => setStatusFilter("Đã sửa")}
-                  className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${statusFilter === "Đã sửa"
-                      ? "bg-[#1E7E34] text-white shadow-sm"
-                      : "text-[#756369] hover:text-[#21151A]"
+                  >
+                    <Clock className="w-3 h-3" />
+                    <span>{language === "vi" ? "Chưa sửa" : "Pending"}</span>
+                    <span>({counts.pending})</span>
+                  </button>
+                  <button
+                    onClick={() => setStatusFilter("Đã sửa")}
+                    className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+                      statusFilter === "Đã sửa"
+                        ? "bg-[#1E7E34] text-white shadow-sm"
+                        : "text-[#756369] hover:text-[#21151A]"
                     }`}
-                >
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>{language === "vi" ? "Đã sửa" : "Resolved"}</span>
-                  <span>({counts.resolved})</span>
-                </button>
-              </div>
+                  >
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>{language === "vi" ? "Đã sửa" : "Resolved"}</span>
+                    <span>({counts.resolved})</span>
+                  </button>
+                </div>
 
-              {/* Page Selector */}
-              <div className="flex items-center gap-1.5 text-xs text-[#756369]">
-                <span className="font-medium">
-                  {language === "vi" ? "Trang:" : "Page:"}
-                </span>
-                <select
-                  value={selectedPage}
-                  onChange={(e) => setSelectedPage(e.target.value)}
-                  className="bg-white border border-[#21151A]/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#21151A] outline-none cursor-pointer focus:border-[#EF6F8E]"
-                >
-                  <option value="all">
-                    {language === "vi" ? "Tất cả các trang" : "All Pages"}
-                  </option>
-                  {availablePages.map((pg, idx) => (
-                    <option key={idx} value={pg}>
-                      {pg === "/"
-                        ? language === "vi"
-                          ? "Trang chủ (/)"
-                          : "Home (/)"
-                        : pg}
+                {/* Page Selector */}
+                <div className="flex items-center gap-1.5 text-xs text-[#756369]">
+                  <span className="font-medium">
+                    {language === "vi" ? "Trang:" : "Page:"}
+                  </span>
+                  <select
+                    value={selectedPage}
+                    onChange={(e) => setSelectedPage(e.target.value)}
+                    className="bg-white border border-[#21151A]/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#21151A] outline-none cursor-pointer focus:border-[#EF6F8E]"
+                  >
+                    <option value="all">
+                      {language === "vi" ? "Tất cả các trang" : "All Pages"}
                     </option>
-                  ))}
-                </select>
+                    {availablePages.map((pg, idx) => (
+                      <option key={idx} value={pg}>
+                        {pg === "/"
+                          ? language === "vi"
+                            ? "Trang chủ (/)"
+                            : "Home (/)"
+                          : pg}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </div>
 
-            {/* Batch Copy Prompt Toolbar (only on /dev) */}
-            {isDevRoute && filteredReviews.length > 0 && (
-              <div className="pt-3 border-t border-[#21151A]/10 flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#21151A] hover:text-[#D93863] transition-colors cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={
-                        filteredReviews.length > 0 &&
-                        selectedInView.length === filteredReviews.length
-                      }
-                      onChange={toggleSelectAllInView}
-                      className="w-3.5 h-3.5 rounded accent-[#D93863] cursor-pointer"
-                      aria-label={
-                        language === "vi" ? "Chọn tất cả" : "Select all"
-                      }
-                    />
-                    <span>
-                      {selectedInView.length > 0
-                        ? language === "vi"
-                          ? `Đã chọn ${selectedInView.length}/${filteredReviews.length}`
-                          : `${selectedInView.length}/${filteredReviews.length} selected`
-                        : language === "vi"
+              {/* Batch Copy Prompt Toolbar (only on /dev) */}
+              {isDevRoute && filteredReviews.length > 0 && (
+                <div className="pt-3 border-t border-[#21151A]/10 flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#21151A] hover:text-[#D93863] transition-colors cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={
+                          filteredReviews.length > 0 &&
+                          selectedInView.length === filteredReviews.length
+                        }
+                        onChange={toggleSelectAllInView}
+                        className="w-3.5 h-3.5 rounded accent-[#D93863] cursor-pointer"
+                        aria-label={
+                          language === "vi" ? "Chọn tất cả" : "Select all"
+                        }
+                      />
+                      <span>
+                        {selectedInView.length > 0
+                          ? language === "vi"
+                            ? `Đã chọn ${selectedInView.length}/${filteredReviews.length}`
+                            : `${selectedInView.length}/${filteredReviews.length} selected`
+                          : language === "vi"
                           ? `Chọn nhận xét (mặc định copy cả ${filteredReviews.length})`
                           : `Select items (defaults to all ${filteredReviews.length})`}
-                    </span>
-                  </label>
+                      </span>
+                    </label>
 
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setShowBatchPreview((prev) => !prev)}
-                      className="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-[#756369] hover:text-[#21151A] hover:bg-black/5 transition-colors flex items-center gap-1"
-                    >
-                      <span>
-                        {showBatchPreview
-                          ? language === "vi"
-                            ? "Ẩn xem trước"
-                            : "Hide preview"
-                          : language === "vi"
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowBatchPreview((prev) => !prev)}
+                        className="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-[#756369] hover:text-[#21151A] hover:bg-black/5 transition-colors flex items-center gap-1"
+                      >
+                        <span>
+                          {showBatchPreview
+                            ? language === "vi"
+                              ? "Ẩn xem trước"
+                              : "Hide preview"
+                            : language === "vi"
                             ? "Xem Batch"
                             : "Preview"}
-                      </span>
-                      {showBatchPreview ? (
-                        <ChevronUp className="w-3 h-3" />
-                      ) : (
-                        <ChevronDown className="w-3 h-3" />
-                      )}
-                    </button>
+                        </span>
+                        {showBatchPreview ? (
+                          <ChevronUp className="w-3 h-3" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3" />
+                        )}
+                      </button>
 
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyBatchPrompt()}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all ${batchCopied
-                          ? "bg-[#1E7E34] text-white"
-                          : "bg-[#21151A] hover:bg-[#150D10] text-white"
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyBatchPrompt()}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all ${
+                          batchCopied
+                            ? "bg-[#1E7E34] text-white"
+                            : "bg-[#21151A] hover:bg-[#150D10] text-white"
                         }`}
-                    >
-                      {batchCopied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#FEE79A]" />
-                          <span>
-                            {language === "vi"
-                              ? `Đã copy (${batchTargetReviews.length})`
-                              : `Copied (${batchTargetReviews.length})`}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Layers className="w-3.5 h-3.5 text-[#FEE79A]" />
-                          <span>
-                            {selectedInView.length > 0
-                              ? language === "vi"
-                                ? `Copy đã chọn (${selectedInView.length})`
-                                : `Copy Selected (${selectedInView.length})`
-                              : language === "vi"
+                      >
+                        {batchCopied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#FEE79A]" />
+                            <span>
+                              {language === "vi"
+                                ? `Đã copy (${batchTargetReviews.length})`
+                                : `Copied (${batchTargetReviews.length})`}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Layers className="w-3.5 h-3.5 text-[#FEE79A]" />
+                            <span>
+                              {selectedInView.length > 0
+                                ? language === "vi"
+                                  ? `Copy đã chọn (${selectedInView.length})`
+                                  : `Copy Selected (${selectedInView.length})`
+                                : language === "vi"
                                 ? `Copy Batch Prompt (${filteredReviews.length})`
                                 : `Copy Batch Prompt (${filteredReviews.length})`}
-                          </span>
-                        </>
-                      )}
-                    </button>
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
+
+                  {showBatchPreview && (
+                    <pre className="p-3 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/10 text-[11px] font-mono text-[#21151A] whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
+                      {batchPromptText}
+                    </pre>
+                  )}
                 </div>
+              )}
+            </div>
 
-                {showBatchPreview && (
-                  <pre className="p-3 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/10 text-[11px] font-mono text-[#21151A] whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
-                    {batchPromptText}
-                  </pre>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Drawer Body: Review Cards List */}
-          <div className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5">
-            {loadingReviews && reviews.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-[#756369] gap-3">
-                <span className="w-6 h-6 border-2 border-[#EF6F8E]/30 border-t-[#EF6F8E] rounded-full animate-spin"></span>
-                <span className="text-xs">
-                  {language === "vi"
-                    ? "Đang tải nhận xét..."
-                    : "Loading reviews..."}
-                </span>
-              </div>
-            ) : filteredReviews.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-center px-4 bg-white rounded-3xl border border-dashed border-[#21151A]/10">
-                <div className="w-14 h-14 rounded-full bg-[#FFF0F3] text-[#EF6F8E] flex items-center justify-center mb-3">
-                  <MessageSquare className="w-6 h-6" />
+            {/* Drawer Body: Review Cards List */}
+            <div className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5">
+              {loadingReviews && reviews.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-20 text-[#756369] gap-3">
+                  <span className="w-6 h-6 border-2 border-[#EF6F8E]/30 border-t-[#EF6F8E] rounded-full animate-spin"></span>
+                  <span className="text-xs">
+                    {language === "vi"
+                      ? "Đang tải nhận xét..."
+                      : "Loading reviews..."}
+                  </span>
                 </div>
-                <h4 className="font-heading font-bold text-base text-[#21151A]">
-                  {language === "vi"
-                    ? "Chưa có nhận xét nào"
-                    : "No reviews found"}
-                </h4>
-                <p className="text-xs text-[#756369] mt-1 max-w-xs leading-relaxed">
-                  {language === "vi"
-                    ? "Khi bạn hoặc khách bôi đen chữ trên trang web và bấm 'Thêm nhận xét', ý kiến sẽ xuất hiện ở đây."
-                    : "When you or visitors highlight text on the site and click 'Add Comment', reviews will appear here."}
-                </p>
-              </div>
-            ) : (
-              filteredReviews.map((item) => {
-                const { prompt, intentLabels } = getPromptForReview(item);
-                const isCopied = copiedCardId === item.id;
-                const isPromptExpanded = expandedPromptId === item.id;
-                const isActiveCard = activeReviewId === item.id;
+              ) : filteredReviews.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-20 text-center px-4 bg-white rounded-3xl border border-dashed border-[#21151A]/10">
+                  <div className="w-14 h-14 rounded-full bg-[#FFF0F3] text-[#EF6F8E] flex items-center justify-center mb-3">
+                    <MessageSquare className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-heading font-bold text-base text-[#21151A]">
+                    {language === "vi"
+                      ? "Chưa có nhận xét nào"
+                      : "No reviews found"}
+                  </h4>
+                  <p className="text-xs text-[#756369] mt-1 max-w-xs leading-relaxed">
+                    {language === "vi"
+                      ? "Khi bạn hoặc khách bôi đen chữ trên trang web và bấm 'Thêm nhận xét', ý kiến sẽ xuất hiện ở đây."
+                      : "When you or visitors highlight text on the site and click 'Add Comment', reviews will appear here."}
+                  </p>
+                </div>
+              ) : (
+                filteredReviews.map((item) => {
+                  const { prompt, intentLabels } = getPromptForReview(item);
+                  const isCopied = copiedCardId === item.id;
+                  const isPromptExpanded = expandedPromptId === item.id;
+                  const isActiveCard = activeReviewId === item.id;
 
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => void locateAndHighlightReview(item)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        void locateAndHighlightReview(item);
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => void locateAndHighlightReview(item)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          void locateAndHighlightReview(item);
+                        }
+                      }}
+                      title={
+                        item.selectedText
+                          ? language === "vi"
+                            ? "Bấm để đi tới đúng đoạn văn bản này"
+                            : "Click to jump to this exact text"
+                          : undefined
                       }
-                    }}
-                    title={
-                      item.selectedText
-                        ? language === "vi"
-                          ? "Bấm để đi tới đúng đoạn văn bản này"
-                          : "Click to jump to this exact text"
-                        : undefined
-                    }
-                    className={`bg-white rounded-3xl p-4 sm:p-5 border transition-all duration-200 shadow-sm flex flex-col gap-3 cursor-pointer group hover:shadow-md ${isActiveCard
-                        ? "ring-2 ring-[#EF6F8E] border-[#EF6F8E]"
-                        : item.status === "Chưa sửa"
+                      className={`bg-white rounded-3xl p-4 sm:p-5 border transition-all duration-200 shadow-sm flex flex-col gap-3 cursor-pointer group hover:shadow-md ${
+                        isActiveCard
+                          ? "ring-2 ring-[#EF6F8E] border-[#EF6F8E]"
+                          : item.status === "Chưa sửa"
                           ? "border-[#EF6F8E]/30 hover:border-[#EF6F8E]"
                           : "border-[#1E7E34]/20 opacity-90 hover:opacity-100"
                       }`}
-                  >
-                    {/* Card Header: Checkbox (only on /dev), Sender, Time, Status */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-2.5">
-                        {isDevRoute && (
-                          <input
-                            type="checkbox"
-                            checked={selectedReviewIds.includes(item.id)}
-                            onClick={(e) => e.stopPropagation()}
-                            onChange={(e) => toggleSelectReview(e, item.id)}
-                            title={
-                              language === "vi"
-                                ? "Chọn để copy vào Batch Prompt"
-                                : "Select for Batch Prompt"
-                            }
-                            className="mt-1 w-4 h-4 rounded accent-[#D93863] cursor-pointer flex-shrink-0"
-                          />
-                        )}
-                        <div>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
-                              {item.sender}
-                            </h4>
-                            {item.selectedText && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF6F8] group-hover:bg-[#EF6F8E] text-[#D93863] group-hover:text-white text-[10px] font-bold border border-[#EF6F8E]/25 transition-colors">
-                                <MapPin className="w-2.5 h-2.5" />
-                                <span>
-                                  {language === "vi"
-                                    ? "Đi tới đoạn chữ"
-                                    : "Jump to text"}
+                    >
+                      {/* Card Header: Checkbox (only on /dev), Sender, Time, Status */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-2.5">
+                          {isDevRoute && (
+                            <input
+                              type="checkbox"
+                              checked={selectedReviewIds.includes(item.id)}
+                              onClick={(e) => e.stopPropagation()}
+                              onChange={(e) => toggleSelectReview(e, item.id)}
+                              title={
+                                language === "vi"
+                                  ? "Chọn để copy vào Batch Prompt"
+                                  : "Select for Batch Prompt"
+                              }
+                              className="mt-1 w-4 h-4 rounded accent-[#D93863] cursor-pointer flex-shrink-0"
+                            />
+                          )}
+                          <div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
+                                {item.sender}
+                              </h4>
+                              {item.selectedText && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF6F8] group-hover:bg-[#EF6F8E] text-[#D93863] group-hover:text-white text-[10px] font-bold border border-[#EF6F8E]/25 transition-colors">
+                                  <MapPin className="w-2.5 h-2.5" />
+                                  <span>
+                                    {language === "vi"
+                                      ? "Đi tới đoạn chữ"
+                                      : "Jump to text"}
+                                  </span>
                                 </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 text-[11px] text-[#756369] mt-0.5">
+                              <span className="font-mono">
+                                {formatDate(item.createdAt)}
                               </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 text-[11px] text-[#756369] mt-0.5">
-                            <span className="font-mono">
-                              {formatDate(item.createdAt)}
-                            </span>
-                            <span>•</span>
-                            <span className="px-2 py-0.5 bg-[#FFF6F8] rounded-md font-mono text-[10px] text-[#21151A]">
-                              {item.pagePath}
-                            </span>
+                              <span>•</span>
+                              <span className="px-2 py-0.5 bg-[#FFF6F8] rounded-md font-mono text-[10px] text-[#21151A]">
+                                {item.pagePath}
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Status Badge */}
-                      <span
-                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold shrink-0 ${item.status === "Chưa sửa"
-                            ? "bg-[#FFF0F3] text-[#D93863] border border-[#EF6F8E]/30"
-                            : "bg-[#E6F4EA] text-[#1E7E34] border border-[#1E7E34]/20"
+                        {/* Status Badge */}
+                        <span
+                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+                            item.status === "Chưa sửa"
+                              ? "bg-[#FFF0F3] text-[#D93863] border border-[#EF6F8E]/30"
+                              : "bg-[#E6F4EA] text-[#1E7E34] border border-[#1E7E34]/20"
                           }`}
-                      >
-                        {item.status === "Chưa sửa" ? (
-                          <Clock className="w-3 h-3 text-[#D93863]" />
-                        ) : (
-                          <CheckCircle2 className="w-3 h-3 text-[#1E7E34]" />
-                        )}
-                        <span>
-                          {item.status === "Chưa sửa"
-                            ? language === "vi"
-                              ? "Chưa sửa"
-                              : "Pending"
-                            : language === "vi"
+                        >
+                          {item.status === "Chưa sửa" ? (
+                            <Clock className="w-3 h-3 text-[#D93863]" />
+                          ) : (
+                            <CheckCircle2 className="w-3 h-3 text-[#1E7E34]" />
+                          )}
+                          <span>
+                            {item.status === "Chưa sửa"
+                              ? language === "vi"
+                                ? "Chưa sửa"
+                                : "Pending"
+                              : language === "vi"
                               ? "Đã sửa"
                               : "Resolved"}
+                          </span>
                         </span>
-                      </span>
-                    </div>
-
-                    {/* Selected Text Reference */}
-                    {item.selectedText && (
-                      <div className="p-3 bg-[#FFF6F8] group-hover:bg-[#FFF0F3] rounded-2xl border-l-4 border-[#EF6F8E] text-xs text-[#21151A] transition-colors">
-                        <span className="font-bold text-[#D93863] text-[10px] uppercase tracking-wider block mb-0.5">
-                          {language === "vi"
-                            ? "Nội dung được bôi đen (bấm để nhảy tới):"
-                            : "Highlighted text (click to locate):"}
-                        </span>
-                        <p className="italic text-[#756369] line-clamp-2">
-                          &ldquo;{item.selectedText}&rdquo;
-                        </p>
                       </div>
-                    )}
 
-                    {/* Review Content */}
-                    <p className="font-sans text-xs sm:text-sm text-[#21151A] leading-relaxed whitespace-pre-wrap">
-                      {item.content}
-                    </p>
+                      {/* Selected Text Reference */}
+                      {item.selectedText && (
+                        <div className="p-3 bg-[#FFF6F8] group-hover:bg-[#FFF0F3] rounded-2xl border-l-4 border-[#EF6F8E] text-xs text-[#21151A] transition-colors">
+                          <span className="font-bold text-[#D93863] text-[10px] uppercase tracking-wider block mb-0.5">
+                            {language === "vi"
+                              ? "Nội dung được bôi đen (bấm để nhảy tới):"
+                              : "Highlighted text (click to locate):"}
+                          </span>
+                          <p className="italic text-[#756369] line-clamp-2">
+                            &ldquo;{item.selectedText}&rdquo;
+                          </p>
+                        </div>
+                      )}
 
-                    {/* Auto-Detected Intent Chips + Expandable Prompt (only on /dev) */}
-                    {isDevRoute && (
-                      <div
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex flex-col gap-2 cursor-default"
-                      >
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            {intentLabels.slice(0, 3).map((label, idx) => (
-                              <span
-                                key={idx}
-                                className="px-2 py-0.5 rounded-md bg-[#21151A]/[0.04] text-[#756369] text-[10px] font-semibold border border-[#21151A]/10"
-                              >
-                                {label}
-                              </span>
-                            ))}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setExpandedPromptId((prev) =>
-                                prev === item.id ? null : item.id
-                              );
-                            }}
-                            className="text-[11px] font-semibold text-[#D93863] hover:underline flex items-center gap-1"
-                          >
-                            <Sparkles className="w-3 h-3" />
-                            <span>
-                              {isPromptExpanded
-                                ? language === "vi"
-                                  ? "Ẩn Prompt AI"
-                                  : "Hide AI Prompt"
-                                : language === "vi"
+                      {/* Review Content */}
+                      <p className="font-sans text-xs sm:text-sm text-[#21151A] leading-relaxed whitespace-pre-wrap">
+                        {item.content}
+                      </p>
+
+                      {/* Auto-Detected Intent Chips + Expandable Prompt (only on /dev) */}
+                      {isDevRoute && (
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex flex-col gap-2 cursor-default"
+                        >
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              {intentLabels.slice(0, 3).map((label, idx) => (
+                                <span
+                                  key={idx}
+                                  className="px-2 py-0.5 rounded-md bg-[#21151A]/[0.04] text-[#756369] text-[10px] font-semibold border border-[#21151A]/10"
+                                >
+                                  {label}
+                                </span>
+                              ))}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setExpandedPromptId((prev) =>
+                                  prev === item.id ? null : item.id
+                                );
+                              }}
+                              className="text-[11px] font-semibold text-[#D93863] hover:underline flex items-center gap-1"
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              <span>
+                                {isPromptExpanded
+                                  ? language === "vi"
+                                    ? "Ẩn Prompt AI"
+                                    : "Hide AI Prompt"
+                                  : language === "vi"
                                   ? "Xem Prompt AI"
                                   : "View AI Prompt"}
-                            </span>
-                          </button>
+                              </span>
+                            </button>
+                          </div>
+
+                          {isPromptExpanded && (
+                            <pre className="p-3 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/10 text-[11px] font-mono text-[#21151A] whitespace-pre-wrap max-h-52 overflow-y-auto leading-relaxed">
+                              {prompt}
+                            </pre>
+                          )}
                         </div>
+                      )}
 
-                        {isPromptExpanded && (
-                          <pre className="p-3 rounded-2xl bg-[#FFF6F8] border border-[#21151A]/10 text-[11px] font-mono text-[#21151A] whitespace-pre-wrap max-h-52 overflow-y-auto leading-relaxed">
-                            {prompt}
-                          </pre>
-                        )}
-                      </div>
-                    )}
+                      {/* Card Actions */}
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="pt-3 border-t border-[#21151A]/10 flex flex-wrap items-center justify-between gap-2 text-xs cursor-default"
+                      >
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {isDevRoute && (
+                            <button
+                              type="button"
+                              onClick={(e) => void handleCopyCardPrompt(e, item)}
+                              className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all shadow-sm ${
+                                isCopied
+                                  ? "bg-[#1E7E34] text-white"
+                                  : "bg-[#FEE79A] hover:bg-[#FEDC70] text-[#21151A] border border-[#21151A]/10"
+                              }`}
+                              title={
+                                language === "vi"
+                                  ? "Copy prompt AI để dán vào công cụ lập trình"
+                                  : "Copy generated AI prompt"
+                              }
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>
+                                    {language === "vi" ? "Đã copy!" : "Copied!"}
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <Sparkles className="w-3.5 h-3.5 text-[#D93863]" />
+                                  <span>
+                                    {language === "vi"
+                                      ? "Copy Prompt AI"
+                                      : "Copy AI Prompt"}
+                                  </span>
+                                </>
+                              )}
+                            </button>
+                          )}
 
-                    {/* Card Actions */}
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="pt-3 border-t border-[#21151A]/10 flex flex-wrap items-center justify-between gap-2 text-xs cursor-default"
-                    >
-                      <div className="flex items-center gap-2 flex-wrap">
-                        {isDevRoute && (
                           <button
                             type="button"
-                            onClick={(e) => void handleCopyCardPrompt(e, item)}
-                            className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all shadow-sm ${isCopied
-                                ? "bg-[#1E7E34] text-white"
-                                : "bg-[#FEE79A] hover:bg-[#FEDC70] text-[#21151A] border border-[#21151A]/10"
-                              }`}
-                            title={
-                              language === "vi"
-                                ? "Copy prompt AI để dán vào công cụ lập trình"
-                                : "Copy generated AI prompt"
-                            }
+                            disabled={updatingStatusId === item.id}
+                            onClick={(e) => void handleToggleStatus(e, item)}
+                            className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all disabled:opacity-60 ${
+                              item.status === "Chưa sửa"
+                                ? "bg-[#1E7E34] text-white hover:bg-[#155d27] shadow-sm"
+                                : "bg-[#21151A] text-white hover:bg-[#150D10]"
+                            }`}
                           >
-                            {isCopied ? (
+                            {updatingStatusId === item.id ? (
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                            ) : item.status === "Chưa sửa" ? (
                               <>
-                                <Check className="w-3.5 h-3.5" />
+                                <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>
-                                  {language === "vi" ? "Đã copy!" : "Copied!"}
+                                  {language === "vi"
+                                    ? "Đánh dấu đã sửa"
+                                    : "Mark as Resolved"}
                                 </span>
                               </>
                             ) : (
                               <>
-                                <Sparkles className="w-3.5 h-3.5 text-[#D93863]" />
+                                <Clock className="w-3.5 h-3.5" />
                                 <span>
                                   {language === "vi"
-                                    ? "Copy Prompt AI"
-                                    : "Copy AI Prompt"}
+                                    ? "Chuyển về chưa sửa"
+                                    : "Reopen"}
                                 </span>
                               </>
                             )}
+                            {updatingStatusId === item.id && (
+                              <span>
+                                {language === "vi" ? "Đang cập nhật..." : "Updating..."}
+                              </span>
+                            )}
                           </button>
-                        )}
+                        </div>
 
                         <button
                           type="button"
-                          disabled={updatingStatusId === item.id}
-                          onClick={(e) => void handleToggleStatus(e, item)}
-                          className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all disabled:opacity-60 ${item.status === "Chưa sửa"
-                              ? "bg-[#1E7E34] text-white hover:bg-[#155d27] shadow-sm"
-                              : "bg-[#21151A] text-white hover:bg-[#150D10]"
-                            }`}
+                          onClick={(e) => void handleDelete(e, item.id)}
+                          className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+                          title={
+                            language === "vi"
+                              ? "Xóa nhận xét"
+                              : "Delete review"
+                          }
                         >
-                          {updatingStatusId === item.id ? (
-                            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                          ) : item.status === "Chưa sửa" ? (
-                            <>
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>
-                                {language === "vi"
-                                  ? "Đánh dấu đã sửa"
-                                  : "Mark as Resolved"}
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <Clock className="w-3.5 h-3.5" />
-                              <span>
-                                {language === "vi"
-                                  ? "Chuyển về chưa sửa"
-                                  : "Reopen"}
-                              </span>
-                            </>
-                          )}
-                          {updatingStatusId === item.id && (
-                            <span>
-                              {language === "vi" ? "Đang cập nhật..." : "Updating..."}
-                            </span>
-                          )}
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={(e) => void handleDelete(e, item.id)}
-                        className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
-                        title={
-                          language === "vi"
-                            ? "Xóa nhận xét"
-                            : "Delete review"
-                        }
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
                     </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
+                  );
+                })
+              )}
+            </div>
 
-          {/* Sidebar Bottom Info */}
-          <div className="px-4 py-3 bg-white border-t border-[#21151A]/10 text-center text-[11px] text-[#756369]">
-            <span>
-              {language === "vi"
-                ? "Dữ liệu được lưu trữ trực tiếp trên Supabase."
-                : "All comments are persisted on Supabase Postgres."}
-            </span>
-          </div>
+            {/* Sidebar Bottom Info */}
+            <div className="px-4 py-3 bg-white border-t border-[#21151A]/10 text-center text-[11px] text-[#756369]">
+              <span>
+                {language === "vi"
+                  ? "Dữ liệu được lưu trữ trực tiếp trên Supabase."
+                  : "All comments are persisted on Supabase Postgres."}
+              </span>
+            </div>
         </aside>
       )}
 
