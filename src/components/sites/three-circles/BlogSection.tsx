@@ -10,6 +10,10 @@ export function BlogSection() {
   const { language } = useLanguage();
   const t = translations[language];
 
+  if (!SHOW_PENDING_CONTENT) {
+    return null;
+  }
+
   return (
     <section id="blog-section" className="w-full py-16 md:py-24 scroll-mt-20">
       {/* Header */}

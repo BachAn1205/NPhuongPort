@@ -7,7 +7,39 @@ import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
-function getVideoSource(url: string): { kind: "drive" | "video" | "iframe"; src: string } {
+function extractYoutubeId(url: string): string | null {
+  const shortMatch = url.match(/youtu\.be\/([^?&#/]+)/i);
+  if (shortMatch?.[1]) return shortMatch[1];
+
+  const watchMatch = url.match(/[?&]v=([^&#]+)/i);
+  if (watchMatch?.[1]) return watchMatch[1];
+
+  const pathMatch = url.match(/youtube\.com\/(?:embed|shorts|live)\/([^?&#/]+)/i);
+  if (pathMatch?.[1]) return pathMatch[1];
+
+  return null;
+}
+
+function getVideoSource(
+  url: string,
+  autoplay = false
+): { kind: "youtube" | "drive" | "video" | "iframe"; src: string } {
+  const youtubeId = extractYoutubeId(url);
+  if (youtubeId) {
+    const params = new URLSearchParams({
+      rel: "0",
+      modestbranding: "1",
+      playsinline: "1",
+    });
+    if (autoplay) {
+      params.set("autoplay", "1");
+    }
+    return {
+      kind: "youtube",
+      src: `https://www.youtube.com/embed/${youtubeId}?${params.toString()}`,
+    };
+  }
+
   const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
   const driveIdMatch = url.match(/drive\.google\.com\/.*[?&]id=([^&#]+)/i);
   const driveId = driveFileMatch?.[1] || driveIdMatch?.[1];
@@ -68,42 +100,65 @@ export function ServicesSection() {
               className="bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-[#21151A]/10 shadow-sm hover:shadow-md transition-all group"
             >
               <div>
-                {/* Media Frame: Embedded Video Player or Image Upload Placeholder */}
+                {/* Media Frame: Embedded YouTube/Video Player or Image Upload Placeholder */}
                 <div className="mb-5">
                   {videoSource && work.videoUrl ? (
-                    <div className="relative w-full h-44 sm:h-52 rounded-2xl overflow-hidden border border-[#21151A]/10 bg-[#21151A] shadow-sm">
-                      {videoSource.kind === "video" ? (
-                        <video
-                          src={videoSource.src}
-                          controls
-                          playsInline
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <iframe
-                          src={videoSource.src}
-                          title={work.title}
-                          allow="autoplay; fullscreen"
-                          allowFullScreen
-                          className="w-full h-full border-0"
-                        />
-                      )}
+                    <div className="space-y-2">
+                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-[#21151A]/10 bg-black shadow-sm">
+                        {videoSource.kind === "video" ? (
+                          <video
+                            src={videoSource.src}
+                            controls
+                            playsInline
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <iframe
+                            src={videoSource.src}
+                            title={work.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                            className="w-full h-full border-0"
+                          />
+                        )}
+                      </div>
 
-                      {/* Expand / Theater Mode Button (top-left so it doesn't overlap Drive's top-right icon) */}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedWork({
-                            title: work.title,
-                            videoUrl: work.videoUrl!,
-                          })
-                        }
-                        className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#21151A]/85 hover:bg-[#D93863] text-white text-[11px] font-bold backdrop-blur-md border border-white/20 shadow-lg transition-colors cursor-pointer"
-                        title={language === "vi" ? "Phóng to video" : "Expand video"}
-                      >
-                        <Maximize2 className="w-3.5 h-3.5 text-[#FEE79A]" />
-                        <span>{language === "vi" ? "Phóng to" : "Expand"}</span>
-                      </button>
+                      {/* Clean Action Bar below video (never blocks YouTube player controls) */}
+                      <div className="flex items-center justify-between gap-2 px-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedWork({
+                              title: work.title,
+                              videoUrl: work.videoUrl!,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#21151A] hover:bg-[#D93863] text-white text-[11px] font-bold shadow-sm transition-colors cursor-pointer"
+                          title={language === "vi" ? "Phóng to video" : "Expand video"}
+                        >
+                          <Maximize2 className="w-3.5 h-3.5 text-[#FEE79A]" />
+                          <span>{language === "vi" ? "Phóng to video" : "Expand Video"}</span>
+                        </button>
+
+                        <a
+                          href={work.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#756369] hover:text-[#D93863] transition-colors"
+                        >
+                          <span>
+                            {videoSource.kind === "youtube"
+                              ? language === "vi"
+                                ? "Mở trên YouTube"
+                                : "Watch on YouTube"
+                              : language === "vi"
+                              ? "Mở liên kết gốc"
+                              : "Open source"}
+                          </span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
                     </div>
                   ) : (
                     <ImagePlaceholder
@@ -166,11 +221,11 @@ export function ServicesSection() {
         })}
       </div>
 
-      {/* Expanded Video Lightbox Modal */}
+      {/* Expanded Video Theater Lightbox Modal */}
       {expandedWork && (
         <div
           onClick={() => setExpandedWork(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200 review-ignore"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200 review-ignore"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -187,7 +242,15 @@ export function ServicesSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
                 >
-                  <span>{language === "vi" ? "Mở trên Drive" : "Open in Drive"}</span>
+                  <span>
+                    {extractYoutubeId(expandedWork.videoUrl)
+                      ? language === "vi"
+                        ? "Mở trên YouTube"
+                        : "Open on YouTube"
+                      : language === "vi"
+                      ? "Mở liên kết gốc"
+                      : "Open Source"}
+                  </span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
                 <button
@@ -203,7 +266,7 @@ export function ServicesSection() {
 
             <div className="w-full aspect-video bg-black">
               {(() => {
-                const expandedSource = getVideoSource(expandedWork.videoUrl);
+                const expandedSource = getVideoSource(expandedWork.videoUrl, true);
                 return expandedSource.kind === "video" ? (
                   <video
                     src={expandedSource.src}
@@ -216,7 +279,8 @@ export function ServicesSection() {
                   <iframe
                     src={expandedSource.src}
                     title={expandedWork.title}
-                    allow="autoplay; fullscreen"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="w-full h-full border-0"
                   />

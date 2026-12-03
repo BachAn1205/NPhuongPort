@@ -238,7 +238,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       about: "Giới thiệu",
       aboutDesc: "Lịch sử, Tuổi trẻ & Kể chuyện con người",
       impact: "Giáo dục & Cộng đồng",
-      impactDesc: "High School Help Kit (70k+ theo dõi) • Gia sư chuyên Sử",
+      impactDesc: "High School Help Kit (70k+ theo dõi) • Gia sư Lịch sử và Ngữ văn",
       arts: "Nghệ thuật & Văn hóa",
       artsDesc: "Nhạc kịch GALA'25: Hồi Ức Vỡ • Video văn hóa • Piano 12+ năm",
       honors: "Thành tích & Hoạt động",
@@ -305,7 +305,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       hshk: {
         title: "High School Help Kit (HSHK)",
         subtitle: "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS & THPT toàn quốc",
-        role: "Trưởng ban Nhân sự / Head of Human Resources",
+        role: "Trưởng ban Diễn giả / Head of Academic Department",
         timeline: "2024 – Hiện tại",
         overview:
           "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS và THPT trên toàn quốc, đồng hành và hỗ trợ học sinh qua các kỳ thi tuyển sinh và định hướng tương lai.",
@@ -326,19 +326,19 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
       advisor: {
         title: "Dự án Advisor x Advisee 2025",
-        subtitle: "Chương trình gia sư & cố vấn học tập môn Lịch sử chuyên",
-        role: "Gia sư trực tiếp & Cố vấn môn Lịch sử / Tutor & Mentor",
+        subtitle: "Chương trình gia sư & cố vấn học tập môn Lịch sử và Ngữ văn chuyên",
+        role: "Gia sư trực tiếp & Cố vấn môn Lịch sử và Ngữ văn / Tutor & Mentor",
         timeline: "2025",
         overview:
-          "Chương trình đồng hành, hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Sử tại các trường THPT chuyên trên địa bàn Hà Nội.",
+          "Chương trình đồng hành, hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Lịch sử và Ngữ văn tại các trường THPT chuyên trên địa bàn Hà Nội.",
         metrics: [
           { value: "1-kèm-1", label: "cố vấn & định hướng cá nhân hóa" },
           { value: "100%", label: "tận tâm bám sát tiến độ học tập" },
-          { value: "Chuyên Sử", label: "chuẩn đầu ra tuyển sinh lớp 10" },
+          { value: "Lịch sử & Ngữ văn", label: "chuẩn đầu ra tuyển sinh lớp 10 chuyên" },
         ],
         responsibilities: [
-          "Hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Sử tại các trường THPT chuyên Hà Nội.",
-          "Xây dựng lộ trình học tập cá nhân hóa, phương pháp ghi nhớ dòng sự kiện và kỹ năng viết luận lịch sử.",
+          "Hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Lịch sử và Ngữ văn tại các trường THPT chuyên Hà Nội.",
+          "Xây dựng lộ trình học tập cá nhân hóa, phương pháp ghi nhớ dòng sự kiện, phân tích tác phẩm và kỹ năng viết luận Lịch sử – Ngữ văn.",
           "Giúp học sinh rèn luyện tư duy phản biện, làm quen cấu trúc đề thi và đạt kết quả tốt trong kỳ thi tuyển sinh.",
         ],
         reflectionPrompt:
@@ -358,7 +358,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Nữ diễn viên chính / Lead Actress – Clara",
           timeline: "2025",
           imageLabel: "Hình ảnh biểu diễn Nhạc kịch GALA'25: Hồi Ức Vỡ (Vai Clara)",
-          videoUrl: "https://drive.google.com/file/d/1hC0WLPp5BIjle4YpfQNpN5-MLV1gNCnA/view",
+          videoUrl: "https://youtu.be/yywH1HC79N4",
           tags: ["Nhạc kịch", "Nữ chính", "1.000+ Khán giả", "Chuyên Ams"],
           details: [
             "Vở nhạc kịch thường niên quy mô lớn của học sinh trường THPT Chuyên Hà Nội - Amsterdam.",
@@ -374,6 +374,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Người sáng tạo nội dung & Dẫn chuyện / Creator & Narrator",
           timeline: "2024 – 2025",
           imageLabel: "Hình ảnh Dự án Video Khám phá Văn hóa Hà Nội / Dẫn hiện trường",
+          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
           tags: ["Video Content", "Khám phá Văn hóa", "Di sản Hà Nội", "Kể chuyện"],
           details: [
             "Chuỗi video ngắn khám phá các địa điểm lịch sử, làng nghề truyền thống và nét đẹp văn hóa đặc trưng của Hà Nội (phố cổ, di tích lịch sử, không gian văn hóa cộng đồng).",
@@ -387,6 +388,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Diễn viên & Cố vấn Lịch sử / Actor & Historical Advisor",
           timeline: "2024 – 2025",
           imageLabel: "Hình ảnh Tái hiện Lịch sử trên Sân khấu Học đường Chuyên Sử Ams",
+          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
           tags: ["Kịch Lịch sử", "Diễn xuất", "Cố vấn Tư liệu", "Sử Ams"],
           details: [
             "Các tiểu phẩm, hoạt cảnh lịch sử trong khuôn khổ các chương trình học tập và hoạt động ngoại khóa của khối Chuyên Sử trường Ams.",
@@ -441,9 +443,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           year: "2025 – 2026",
         },
         {
-          title: "Thủ khoa / Á khoa Kỳ thi HSG Lịch sử cấp Quận",
-          category: "Kỳ thi chọn Học sinh Giỏi Lớp 9",
-          year: "2023",
+          title: "Á khoa Kỳ thi vào 10 Chuyên Lịch sử Trường THPT Chuyên Hà Nội - Amsterdam",
+          category: "Kỳ thi Tuyển sinh vào lớp 10 Chuyên",
+          year: "2024",
         },
         {
           title: "Học bổng Khuyến khích Học tập Chuyên Ams",
@@ -605,7 +607,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       about: "About",
       aboutDesc: "History, Youth & Human Stories",
       impact: "Education & Impact",
-      impactDesc: "High School Help Kit (70k+ reach) • History Tutoring",
+      impactDesc: "High School Help Kit (70k+ reach) • History & Literature Tutoring",
       arts: "Artistic & Cultural",
       artsDesc: "GALA'25 Musical: Shattered Memories • Hanoi Cultural Video • Piano 12+ Yrs",
       honors: "Leadership & Honors",
@@ -672,7 +674,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       hshk: {
         title: "High School Help Kit (HSHK)",
         subtitle: "Nationwide educational non-profit organization for middle & high school students",
-        role: "Head of Human Resources",
+        role: "Head of Academic Department",
         timeline: "2024 – Present",
         overview:
           "Nationwide educational non-profit supporting secondary and high school students across Vietnam through entrance examinations and personal growth guidance.",
@@ -693,19 +695,19 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
       advisor: {
         title: "Advisor x Advisee Project 2025",
-        subtitle: "Mentorship & tutoring program for specialized History entrance exams",
-        role: "History Tutor & Mentor",
+        subtitle: "Mentorship & tutoring program for specialized History & Literature entrance exams",
+        role: "History & Literature Tutor & Mentor",
         timeline: "2025",
         overview:
-          "Mentorship initiative supporting 9th-grade students preparing for competitive 10th-grade specialized History entrance examinations in Hanoi.",
+          "Mentorship initiative supporting 9th-grade students preparing for competitive 10th-grade specialized History & Literature entrance examinations in Hanoi.",
         metrics: [
           { value: "1-on-1", label: "personalized mentorship & guidance" },
           { value: "100%", label: "dedicated milestone tracking" },
-          { value: "Gifted Track", label: "specialized 10th grade exam standards" },
+          { value: "History & Lit", label: "specialized 10th grade exam standards" },
         ],
         responsibilities: [
-          "Directly tutored 9th graders preparing for specialized high school entrance exams across Hanoi.",
-          "Formulated individualized study roadmaps, chronological timeline memory techniques, and historical essay-writing strategies.",
+          "Directly tutored 9th graders preparing for specialized History & Literature entrance exams across Hanoi.",
+          "Formulated individualized study roadmaps, chronological timeline memory techniques, literary analysis, and essay-writing strategies.",
           "Cultivated critical thinking and analytical frameworks, helping students achieve admission into top specialized schools.",
         ],
         reflectionPrompt:
@@ -725,7 +727,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Lead Actress – Clara",
           timeline: "2025",
           imageLabel: "Musical Theatre GALA'25: Shattered Memories (Role: Clara)",
-          videoUrl: "https://drive.google.com/file/d/1hC0WLPp5BIjle4YpfQNpN5-MLV1gNCnA/view",
+          videoUrl: "https://youtu.be/yywH1HC79N4",
           tags: ["Musical Theatre", "Lead Actress", "1,000+ Audience", "Ams Gifted"],
           details: [
             "Major annual musical production staged by students of Hanoi - Amsterdam High School for the Gifted.",
@@ -741,6 +743,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Creator & Narrator",
           timeline: "2024 – 2025",
           imageLabel: "Hanoi Cultural Discovery Video Project / On-site Presentation",
+          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
           tags: ["Video Content", "Cultural Discovery", "Hanoi Heritage", "Storytelling"],
           details: [
             "Short-form documentary series spotlighting historic landmarks, traditional craft villages, and living cultural spaces in Hanoi.",
@@ -754,6 +757,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           role: "Actor & Historical Advisor",
           timeline: "2024 – 2025",
           imageLabel: "Living History Stage Productions / Ams History Cohort",
+          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
           tags: ["Historical Drama", "Stage Acting", "Archival Advisor", "Ams History"],
           details: [
             "Historical theatrical sketches and vignettes staged within academic showcases and extracurricular milestones at Hanoi - Amsterdam.",
@@ -808,9 +812,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           year: "2025 – 2026",
         },
         {
-          title: "Valedictorian / Salutatorian, District History Olympiad",
-          category: "Grade 9 District Selection Examination",
-          year: "2023",
+          title: "Salutatorian (Ranked 2nd overall), History-Specialized Entrance Exam, Hanoi - Amsterdam High School",
+          category: "Grade 10 Specialized Entrance Examination",
+          year: "2024",
         },
         {
           title: "Merit Academic Scholarship, Hanoi - Amsterdam High School",
