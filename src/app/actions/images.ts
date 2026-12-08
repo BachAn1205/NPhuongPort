@@ -37,6 +37,15 @@ export async function upsertSiteImage(
     if (!slotKey || !url) {
       return { success: false, error: "Thiếu thông tin vị trí hoặc ảnh" };
     }
+    if (
+      !/^data:image\/(webp|jpeg|png);base64,/.test(url) ||
+      url.length > 2.5 * 1024 * 1024
+    ) {
+      return {
+        success: false,
+        error: "Ảnh không đúng định dạng hoặc vượt quá dung lượng cho phép",
+      };
+    }
 
     await prisma.siteImage.upsert({
       where: { slotKey },
@@ -55,7 +64,10 @@ export async function upsertSiteImage(
     return { success: true };
   } catch (error) {
     console.error("Error saving site image:", error);
-    return { success: false, error: "Không thể lưu ảnh vào cơ sở dữ liệu" };
+    return {
+      success: false,
+      error: "Không thể lưu ảnh. Hãy kiểm tra kết nối cơ sở dữ liệu rồi thử lại.",
+    };
   }
 }
 

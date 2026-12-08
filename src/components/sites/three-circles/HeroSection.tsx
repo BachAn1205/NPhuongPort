@@ -71,7 +71,7 @@ export function HeroSection() {
         {/* Row 2: Subtitle & Information */}
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
           <div className="md:col-span-6 md:pr-4 space-y-2">
-            <p className="font-heading font-bold text-base sm:text-lg text-[#21151A]">
+            <p className="font-heading font-extrabold text-3xl sm:text-4xl md:text-[42px] lg:text-[48px] leading-[1.05] tracking-[-0.03em] text-[#21151A] text-balance">
               {t.common.name}
             </p>
             {/* Pending comment card */}

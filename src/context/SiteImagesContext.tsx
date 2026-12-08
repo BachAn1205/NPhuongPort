@@ -11,7 +11,11 @@ import {
 interface SiteImagesContextType {
   images: Record<string, SiteImageRecord>;
   isLoaded: boolean;
-  saveImage: (slotKey: string, url: string, caption?: string) => Promise<boolean>;
+  saveImage: (
+    slotKey: string,
+    url: string,
+    caption?: string
+  ) => Promise<{ success: boolean; error?: string }>;
   removeImage: (slotKey: string) => Promise<boolean>;
 }
 
@@ -25,32 +29,33 @@ export async function compressImageFile(file: File): Promise<string> {
       const img = new window.Image();
       img.onerror = () => reject(new Error("File không phải định dạng ảnh hợp lệ"));
       img.onload = () => {
-        const MAX_SIZE = 1600;
-        let { width, height } = img;
-
-        if (width > MAX_SIZE || height > MAX_SIZE) {
-          if (width > height) {
-            height = Math.round((height * MAX_SIZE) / width);
-            width = MAX_SIZE;
-          } else {
-            width = Math.round((width * MAX_SIZE) / height);
-            height = MAX_SIZE;
-          }
-        }
-
+        const MAX_DIMENSION = 1400;
+        const MAX_DATA_URL_BYTES = 2.5 * 1024 * 1024;
+        let scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
         const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
         const ctx = canvas.getContext("2d");
         if (!ctx) {
-          resolve(reader.result as string);
+          reject(new Error("Không thể xử lý ảnh trên trình duyệt này"));
           return;
         }
 
-        ctx.drawImage(img, 0, 0, width, height);
-        // Prefer WebP for smaller size + transparency support, fallback to JPEG
-        const dataUrl = canvas.toDataURL("image/webp", 0.85);
-        resolve(dataUrl);
+        for (let resizeAttempt = 0; resizeAttempt < 5; resizeAttempt += 1) {
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          for (const quality of [0.82, 0.72, 0.62, 0.52]) {
+            const dataUrl = canvas.toDataURL("image/webp", quality);
+            if (dataUrl.length <= MAX_DATA_URL_BYTES) {
+              resolve(dataUrl);
+              return;
+            }
+          }
+          scale *= 0.8;
+        }
+
+        reject(new Error("Ảnh quá lớn sau khi nén. Hãy chọn ảnh nhỏ hơn."));
       };
       img.src = reader.result as string;
     };
@@ -83,14 +88,24 @@ export function SiteImagesProvider({ children }: { children: React.ReactNode }) 
       ...prev,
       [slotKey]: { url, caption: caption ?? null },
     }));
-    const res = await upsertSiteImage(slotKey, url, caption);
+    let res: { success: boolean; error?: string };
+    try {
+      res = await upsertSiteImage(slotKey, url, caption);
+    } catch {
+      const fresh = await getSiteImages().catch(() => ({ success: false, images: {} }));
+      if (fresh.success) setImages(fresh.images);
+      return {
+        success: false,
+        error: "Không thể kết nối để lưu ảnh. Hãy tải lại trang và thử lại.",
+      };
+    }
     if (!res.success) {
       // Reload from server if failed
       const fresh = await getSiteImages();
       if (fresh.success) setImages(fresh.images);
-      return false;
+      return res;
     }
-    return true;
+    return { success: true };
   };
 
   const removeImage = async (slotKey: string) => {

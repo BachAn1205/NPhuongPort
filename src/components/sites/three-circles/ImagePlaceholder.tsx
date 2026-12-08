@@ -44,12 +44,13 @@ export function ImagePlaceholder({
     setUploading(true);
     try {
       const compressedDataUrl = await compressImageFile(file);
-      const ok = await saveImage(slotKey, compressedDataUrl, label);
-      if (!ok) {
+      const result = await saveImage(slotKey, compressedDataUrl, label);
+      if (!result.success) {
         alert(
-          language === "vi"
-            ? "Không thể lưu ảnh lên Supabase, vui lòng thử lại."
-            : "Failed to save image to Supabase, please try again."
+          result.error ||
+            (language === "vi"
+              ? "Không thể lưu ảnh, vui lòng thử lại."
+              : "Could not save the image. Please try again.")
         );
       }
     } catch (err) {

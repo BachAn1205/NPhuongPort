@@ -10,10 +10,14 @@ const needsExperimentalRequireModule =
 
 const env = { ...process.env };
 if (needsExperimentalRequireModule) {
-  const existing = env.NODE_OPTIONS || "";
-  if (!existing.includes("--experimental-require-module")) {
-    env.NODE_OPTIONS = `${existing} --experimental-require-module`.trim();
+  let nextOptions = env.NODE_OPTIONS || "";
+  if (!nextOptions.includes("--experimental-require-module")) {
+    nextOptions = `${nextOptions} --experimental-require-module`.trim();
   }
+  if (!nextOptions.includes("--disable-warning=ExperimentalWarning")) {
+    nextOptions = `${nextOptions} --disable-warning=ExperimentalWarning`.trim();
+  }
+  env.NODE_OPTIONS = nextOptions;
 }
 
 const child = spawn(process.execPath, [nextBin, ...process.argv.slice(2)], {

@@ -22,12 +22,13 @@ export function StatsSection() {
     setUploadingBg(true);
     try {
       const dataUrl = await compressImageFile(file);
-      const ok = await saveImage("stats_bg", dataUrl, t.stats.bgLabel);
-      if (!ok) {
+      const result = await saveImage("stats_bg", dataUrl, t.stats.bgLabel);
+      if (!result.success) {
         alert(
-          language === "vi"
-            ? "Không thể lưu ảnh lên Supabase, vui lòng thử lại."
-            : "Failed to save image to Supabase, please try again."
+          result.error ||
+            (language === "vi"
+              ? "Không thể lưu ảnh, vui lòng thử lại."
+              : "Could not save the image. Please try again.")
         );
       }
     } catch {
