@@ -350,7 +350,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "03 nghệ thuật & văn hóa",
       headlinePart1: "Kể chuyện qua ",
       headlineHighlight: "Nghệ thuật & Âm nhạc",
-      subhead: "Kết hợp lăng kính lịch sử với nhạc kịch, nghệ thuật biểu diễn và piano cổ điển",
+      subhead: "",
       works: [
         {
           id: "gala25",
@@ -359,7 +359,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           timeline: "2025",
           imageLabel: "Hình ảnh biểu diễn Nhạc kịch GALA'25: Hồi Ức Vỡ (Vai Clara)",
           videoUrl: "https://youtu.be/yywH1HC79N4",
-          tags: ["Nhạc kịch", "Nữ chính", "1.000+ Khán giả", "Chuyên Ams"],
+          tags: ["Nữ chính", "1.000+ Khán giả", "Chuyên Ams"],
           details: [
             "Vở nhạc kịch thường niên quy mô lớn của học sinh trường THPT Chuyên Hà Nội - Amsterdam.",
             "Hóa thân vào nhân vật chính Clara, thể hiện trọn vẹn diễn biến tâm lý phức tạp qua lời thoại, diễn xuất hình thể và giọng hát trực tiếp trước hơn 1.000 khán giả.",
@@ -719,7 +719,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "03 artistic & cultural works",
       headlinePart1: "Storytelling through ",
       headlineHighlight: "art & music",
-      subhead: "Bridging historical narratives with musical theatre, performance art, and classical piano",
+      subhead: "",
       works: [
         {
           id: "gala25",
@@ -728,7 +728,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           timeline: "2025",
           imageLabel: "Musical Theatre GALA'25: Shattered Memories (Role: Clara)",
           videoUrl: "https://youtu.be/yywH1HC79N4",
-          tags: ["Musical Theatre", "Lead Actress", "1,000+ Audience", "Ams Gifted"],
+          tags: ["Lead Actress", "1,000+ Audience", "Ams Gifted"],
           details: [
             "Major annual musical production staged by students of Hanoi - Amsterdam High School for the Gifted.",
             "Portrayed the lead character Clara, conveying complex psychological arcs through dialogue, bodily expression, and live vocal performance before 1,000+ spectators.",

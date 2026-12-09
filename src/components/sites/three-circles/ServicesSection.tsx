@@ -84,9 +84,11 @@ export function ServicesSection() {
             <span className="text-[#D93863]">{t.services.headlineHighlight}</span>
           </h2>
         </div>
-        <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-sm">
-          {t.services.subhead}
-        </p>
+        {t.services.subhead && (
+          <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-sm">
+            {t.services.subhead}
+          </p>
+        )}
       </div>
 
       {/* 2x2 Grid of Artistic Works */}
