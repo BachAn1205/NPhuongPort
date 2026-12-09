@@ -1,12 +1,19 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+} from "react";
 import {
   getSiteImages,
   upsertSiteImage,
   deleteSiteImage,
   SiteImageRecord,
 } from "@/app/actions/images";
+import { staticSiteImages } from "@/lib/static-site-images";
 
 interface SiteImagesContextType {
   images: Record<string, SiteImageRecord>;
@@ -64,15 +71,24 @@ export async function compressImageFile(file: File): Promise<string> {
 }
 
 export function SiteImagesProvider({ children }: { children: React.ReactNode }) {
-  const [images, setImages] = useState<Record<string, SiteImageRecord>>({});
+  const [images, setImages] = useState<Record<string, SiteImageRecord>>(
+    staticSiteImages
+  );
   const [isLoaded, setIsLoaded] = useState(false);
+  const locallyChangedKeys = useRef(new Set<string>());
 
   useEffect(() => {
     let active = true;
     getSiteImages()
       .then((res) => {
         if (active && res.success) {
-          setImages(res.images);
+          setImages((current) => {
+            const next = { ...staticSiteImages, ...current };
+            for (const [key, image] of Object.entries(res.images)) {
+              if (!locallyChangedKeys.current.has(key)) next[key] = image;
+            }
+            return next;
+          });
         }
       })
       .finally(() => {
@@ -84,6 +100,7 @@ export function SiteImagesProvider({ children }: { children: React.ReactNode }) 
   }, []);
 
   const saveImage = async (slotKey: string, url: string, caption?: string) => {
+    locallyChangedKeys.current.add(slotKey);
     setImages((prev) => ({
       ...prev,
       [slotKey]: { url, caption: caption ?? null },
@@ -109,6 +126,7 @@ export function SiteImagesProvider({ children }: { children: React.ReactNode }) 
   };
 
   const removeImage = async (slotKey: string) => {
+    locallyChangedKeys.current.add(slotKey);
     setImages((prev) => {
       const next = { ...prev };
       delete next[slotKey];
