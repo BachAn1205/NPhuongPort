@@ -1,12 +1,13 @@
+export interface StaticSiteImage {
+  url: string;
+  caption: string | null;
+}
+
 /**
- * Bundled image snapshots for records that were previously stored in the
- * database. These are available on the first render while newer uploads can
- * still be loaded from the database in the background.
+ * Hardcoded static image mapping for all uploaded site images.
+ * Add new entries here pointing to files in `public/site-images/`.
  */
-export const staticSiteImages: Record<
-  string,
-  { url: string; caption: string | null }
-> = {
+export const staticSiteImages: Record<string, StaticSiteImage> = {
   about_portrait: {
     url: "/site-images/about_portrait.webp",
     caption: "Ảnh chân dung",

@@ -11,7 +11,6 @@ import { BlogSection } from "@/components/sites/three-circles/BlogSection";
 import { TestimonialsSection } from "@/components/sites/three-circles/TestimonialsSection";
 import { ContactSection } from "@/components/sites/three-circles/ContactSection";
 import { FooterBanner } from "@/components/sites/three-circles/FooterBanner";
-import { ReviewSystem } from "@/components/sites/three-circles/ReviewSystem";
 
 export default function Home() {
   return (
@@ -35,9 +34,6 @@ export default function Home() {
           <FooterBanner />
         </div>
       </main>
-
-      {/* Interactive Review System (Floating selection tooltip + Bottom-right Management Drawer) */}
-      <ReviewSystem />
     </div>
   );
 }
