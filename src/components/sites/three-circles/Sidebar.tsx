@@ -142,12 +142,15 @@ export function Sidebar() {
             </nav>
 
             <div className="pt-3 border-t border-white/20">
-              <button
-                onClick={() => scrollTo("contact-section")}
-                className="w-full py-3 bg-[#21151A] text-white font-medium rounded-xl text-center text-sm hover:bg-[#150D10]"
+              <a
+                href="/cv/nam-phuong-resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full py-3 bg-[#21151A] text-white font-medium rounded-xl text-center text-sm hover:bg-[#150D10]"
               >
                 {t.common.downloadCv}
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -285,12 +288,14 @@ export function Sidebar() {
             <p className="text-white text-sm font-semibold leading-snug">
               {t.nav.academicPortfolio}
             </p>
-            <button
-              onClick={() => scrollTo("contact-section")}
-              className="mt-2.5 w-full py-2.5 px-4 bg-[#21151A] text-white font-medium rounded-xl text-center text-xs hover:bg-[#150D10] transition-colors shadow-sm"
+            <a
+              href="/cv/nam-phuong-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 block w-full py-2.5 px-4 bg-[#21151A] text-white font-medium rounded-xl text-center text-xs hover:bg-[#150D10] transition-colors shadow-sm"
             >
               {t.common.downloadCv}
-            </button>
+            </a>
             {SHOW_PENDING_CONTENT && (
               <p className="text-[10px] text-white/70 mt-1 text-center">
                 {t.common.downloadCvNote}

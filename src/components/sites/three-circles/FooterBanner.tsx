@@ -61,16 +61,19 @@ export function FooterBanner() {
             </span>
           </div>
 
-          {SHOW_PENDING_CONTENT && (
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
-                {t.footer.cvLabel}
-              </span>
-              <span className="text-[#FEE79A] text-xs font-medium block">
-                {t.contact.directCards.cvValue}
-              </span>
-            </div>
-          )}
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block mb-1">
+              {t.footer.cvLabel}
+            </span>
+            <a
+              href="/cv/nam-phuong-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FEE79A] hover:underline text-xs font-medium block"
+            >
+              {t.common.downloadCv}
+            </a>
+          </div>
         </div>
 
         {/* Right Column: Social Links & Tagline */}

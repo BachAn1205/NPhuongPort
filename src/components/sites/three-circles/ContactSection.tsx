@@ -184,16 +184,19 @@ export function ContactSection() {
               </span>
             </div>
 
-            {SHOW_PENDING_CONTENT && (
-              <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
-                <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
-                  {t.contact.directCards.cvLabel}
-                </span>
-                <span className="font-semibold text-[#D93863]">
-                  {t.contact.directCards.cvValue}
-                </span>
-              </div>
-            )}
+            <a
+              href="/cv/nam-phuong-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20 hover:border-[#EF6F8E] transition-colors block"
+            >
+              <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
+                {t.contact.directCards.cvLabel}
+              </span>
+              <span className="font-semibold text-[#D93863] hover:underline">
+                {t.common.downloadCv}
+              </span>
+            </a>
           </div>
         </div>
 

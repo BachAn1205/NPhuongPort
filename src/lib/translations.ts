@@ -601,7 +601,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         locationLabel: "Địa Điểm",
         locationValue: "Hà Nội, Việt Nam",
         cvLabel: "Hồ sơ / Resume",
-        cvValue: "[Đang đợi thông tin: Link to Resume]",
+        cvValue: "NAM PHUONG RESUME.pdf",
       },
     },
     footer: {
@@ -994,7 +994,7 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         locationLabel: "Location",
         locationValue: "Hanoi, Vietnam",
         cvLabel: "Resume / CV",
-        cvValue: "[Pending: Link to Resume]",
+        cvValue: "NAM PHUONG RESUME.pdf",
       },
     },
     footer: {
