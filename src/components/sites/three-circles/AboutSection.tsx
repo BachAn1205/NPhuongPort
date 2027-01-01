@@ -59,48 +59,22 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Narrative Body Copy (Pending User Input) */}
-        {SHOW_PENDING_CONTENT && (
-          <div className="mt-8 space-y-4 font-sans text-sm sm:text-base text-[#756369] leading-relaxed">
-            <div className="p-5 sm:p-6 bg-[#FFF6F8] rounded-2xl border-2 border-dashed border-[#EF6F8E]/40 text-[#21151A]">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#EF6F8E] animate-pulse"></span>
-                <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider">
-                  {t.about.bodyPendingTitle}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[#756369] leading-relaxed mb-3">
-                {t.about.bodyPendingLead}
-              </p>
-              <ul className="text-xs sm:text-sm text-[#756369] list-disc list-inside space-y-1.5 ml-1">
-                <li>
-                  <strong className="text-[#21151A]">{t.about.coreQuestions.q1Title}</strong> {t.about.coreQuestions.q1Desc}
-                </li>
-                <li>
-                  <strong className="text-[#21151A]">{t.about.coreQuestions.q2Title}</strong> {t.about.coreQuestions.q2Desc}
-                </li>
-                <li>
-                  <strong className="text-[#21151A]">{t.about.coreQuestions.q3Title}</strong> {t.about.coreQuestions.q3Desc}
-                </li>
-                <li>
-                  <strong className="text-[#21151A]">{t.about.coreQuestions.q4Title}</strong> {t.about.coreQuestions.q4Desc}
-                </li>
-              </ul>
-            </div>
-          </div>
-        )}
+        {/* Narrative Body Copy */}
+        <div className="mt-8 space-y-4 font-sans text-sm sm:text-base text-[#21151A]/85 leading-relaxed">
+          {t.about.narrativeParagraphs.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
 
         {/* Highlight Pull Quote Box */}
-        {SHOW_PENDING_CONTENT && (
-          <div className="mt-8 p-5 sm:p-6 bg-[#FEE79A]/30 rounded-2xl border border-dashed border-[#FEE79A] text-center sm:text-left">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold block mb-1">
-              {t.about.pullQuoteBadge}
-            </span>
-            <p className="font-sans font-semibold text-sm sm:text-base text-[#21151A] leading-relaxed italic">
-              &ldquo;{t.about.pullQuoteText}&rdquo;
-            </p>
-          </div>
-        )}
+        <div className="mt-8 p-5 sm:p-6 bg-[#FEE79A]/30 rounded-2xl border border-[#FEE79A] text-center sm:text-left">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#D93863] font-semibold block mb-1.5">
+            {t.about.pullQuoteBadge}
+          </span>
+          <p className="font-sans font-semibold text-sm sm:text-base text-[#21151A] leading-relaxed italic">
+            &ldquo;{t.about.pullQuoteText}&rdquo;
+          </p>
+        </div>
 
         {/* Academic Interests Tags */}
         <div className="mt-8 pt-6 border-t border-[#21151A]/10">

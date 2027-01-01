@@ -1,0 +1,15 @@
+// Copy this model into your project's prisma/schema.prisma
+// and run: npx prisma db push (or npx prisma migrate dev)
+
+model Review {
+  id           String   @id @default(cuid())
+  content      String   @db.Text
+  sender       String
+  status       String   @default("Chưa sửa") // "Chưa sửa" | "Đã sửa"
+  selectedText String?  @db.Text
+  pagePath     String   @default("/")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("reviews")
+}

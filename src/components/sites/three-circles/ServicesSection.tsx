@@ -196,15 +196,27 @@ export function ServicesSection() {
                 </ul>
               </div>
 
-              {/* Bottom: Tags & Reflection Prompt */}
+              {/* Bottom: Tags & Reflection */}
               <div className="mt-6 pt-4 border-t border-[#21151A]/10 space-y-3">
-                {SHOW_PENDING_CONTENT && work.reflectionPrompt && (
-                  <div className="p-3 bg-[#FFF0F3] rounded-xl text-xs text-[#756369] italic border border-dashed border-[#EF6F8E]/30 leading-relaxed">
-                    <span className="font-bold text-[#D93863] not-italic block mb-0.5">
+                {work.reflection ? (
+                  <div className="p-3.5 bg-[#FFF0F3] rounded-xl text-xs text-[#21151A]/85 italic border border-[#EF6F8E]/25 leading-relaxed">
+                    <span className="font-bold text-[#D93863] not-italic block mb-1">
                       {language === "vi" ? "Góc nhìn phản tư:" : "Reflective Insight:"}
                     </span>
-                    &ldquo;{work.reflectionPrompt}&rdquo;
+                    <span className="whitespace-pre-line">
+                      &ldquo;{work.reflection}&rdquo;
+                    </span>
                   </div>
+                ) : (
+                  SHOW_PENDING_CONTENT &&
+                  work.reflectionPrompt && (
+                    <div className="p-3 bg-[#FFF0F3] rounded-xl text-xs text-[#756369] italic border border-dashed border-[#EF6F8E]/30 leading-relaxed">
+                      <span className="font-bold text-[#D93863] not-italic block mb-0.5">
+                        {language === "vi" ? "Góc nhìn phản tư:" : "Reflective Insight:"}
+                      </span>
+                      &ldquo;{work.reflectionPrompt}&rdquo;
+                    </div>
+                  )
                 )}
 
                 <div className="flex flex-wrap gap-1.5">

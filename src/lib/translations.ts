@@ -41,6 +41,7 @@ export interface TranslationData {
   hero: {
     classLabel: string;
     classYear: string;
+    leadStatement: string;
     leadPrompt: string;
     inspireTitle: string;
   };
@@ -52,6 +53,7 @@ export interface TranslationData {
     cardBadge: string;
     schoolSubtitle: string;
     portraitLabel: string;
+    narrativeParagraphs: string[];
     bodyPendingTitle: string;
     bodyPendingLead: string;
     coreQuestions: {
@@ -77,6 +79,7 @@ export interface TranslationData {
     badge: string;
     headlinePart1: string;
     headlineHighlight: string;
+    subhead: string;
     tabHshk: string;
     tabAdvisor: string;
     hshk: {
@@ -87,7 +90,8 @@ export interface TranslationData {
       overview: string;
       metrics: { value: string; label: string }[];
       responsibilities: string[];
-      reflectionPrompt: string;
+      reflection?: string;
+      reflectionPrompt?: string;
       imageLabel: string;
     };
     advisor: {
@@ -98,7 +102,8 @@ export interface TranslationData {
       overview: string;
       metrics: { value: string; label: string }[];
       responsibilities: string[];
-      reflectionPrompt: string;
+      reflection?: string;
+      reflectionPrompt?: string;
       imageLabel: string;
     };
   };
@@ -116,6 +121,7 @@ export interface TranslationData {
       videoUrl?: string;
       tags: string[];
       details: string[];
+      reflection?: string;
       reflectionPrompt?: string;
     }[];
   };
@@ -137,6 +143,11 @@ export interface TranslationData {
     leadershipTitlePart1: string;
     leadershipTitleHighlight: string;
     affiliationsTitle: string;
+    skillsTitle: string;
+    languagesLabel: string;
+    languagesValue: string;
+    coreSkillsLabel: string;
+    coreSkills: string[];
     honorsList: {
       title: string;
       category: string;
@@ -257,6 +268,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     hero: {
       classLabel: "khóa",
       classYear: "2027",
+      leadStatement:
+        "Mình muốn tìm hiểu xem lịch sử đã bỏ sót câu chuyện của ai, và người trẻ có thể kể lại những câu chuyện ấy bằng chính tiếng nói của mình như thế nào.",
       leadPrompt:
         "Câu mở đầu (15-20 từ) giới thiệu điều em đang quan tâm tìm hiểu về mối liên kết giữa lịch sử, đời sống người trẻ và nghệ thuật kể chuyện.",
       inspireTitle: "truyền cảm hứng",
@@ -269,6 +282,11 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       cardBadge: "tiểu sử & câu chuyện cá nhân",
       schoolSubtitle: "Lịch sử • Nghệ thuật • Tác động Xã hội",
       portraitLabel: "Ảnh chân dung",
+      narrativeParagraphs: [
+        "Những năm đầu ở lớp Chuyên Sử, mình đi tìm lịch sử qua những sự kiện và mốc thời gian. Đến khi cùng các bạn làm một video ngắn về thói quen thường nhật của người Hà Nội, mình nhận ra lịch sử nằm ngay trong những điều con người làm một cách vô thức. Một thói quen chính là phần lịch sử chưa từng được ghi vào sách giáo khoa. Giờ đây, mình cũng nhìn thế hệ mình như vậy, tự hỏi đâu là những nếp sống chúng mình thừa hưởng và đâu là những điều chúng mình đang tự bồi đắp.",
+        "Cùng một sự tò mò về con người đã nối kết tất cả những việc mình làm. Một em học sinh lớp 9 băn khoăn nên ôn chương nào, một nhân vật trong vở nhạc kịch, hay một câu nhạc trên phím đàn piano: mỗi điều đều mang theo một tâm tư chưa nói thành lời. Việc điều hành các nhóm học tập, dạy gia sư miễn phí và chơi đàn đã dạy mình rằng con người chỉ thật sự mở lòng khi có ai đó lắng nghe trước khi vội vàng trả lời.",
+        "Hà Nội dạy mình cách quan sát rất nhiều điều, nhưng điều thành phố này chưa thể trả lời là nét sinh hoạt nào thuộc về riêng nó. Liệu những người bạn cùng thế hệ ở Seoul hay Hồng Kông có còn giữ những nghi thức nhỏ bé tương tự, và điều gì đã giúp chúng bền bỉ qua thời gian? Lên đại học, mình muốn đối chiếu các xã hội với nhau, để những gì mình quan sát được ở quê hương trở thành điều mình có thể lý giải.",
+      ],
       bodyPendingTitle: "[Đang đợi thông tin: Câu chuyện cá nhân (150–220 từ)]",
       bodyPendingLead: "4 định hướng nội dung cốt lõi của bài viết:",
       coreQuestions: {
@@ -281,8 +299,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         q4Title: "Mục tiêu & định hướng tương lai:",
         q4Desc: "Bạn muốn vận dụng nền tảng lịch sử – xã hội và nghệ thuật này để phát triển điều gì tiếp theo?",
       },
-      pullQuoteBadge: "Trích dẫn nổi bật / Góc nhìn cá nhân",
-      pullQuoteText: "[Đang đợi thông tin: Một thói quen nhỏ hoặc góc nhìn cá nhân phản ánh con người thật]",
+      pullQuoteBadge: "Góc nhìn cá nhân",
+      pullQuoteText:
+        "Ngoài giờ học, mình thường ngồi bên cây đàn piano như từ năm lên bốn. Mình tập đi tập lại những ô nhịp tĩnh lặng nhiều nhất, vì đó là những đoạn dễ bị vội vã lướt qua nhất. Bên cạnh đó, mình luôn là người bạn hỏi thêm một câu nữa sau khi mọi người đã chuyển sang chuyện khác. Mình chưa từng gặp ai nhàm chán, chỉ có những người chưa từng được hỏi đúng cách.",
       interestsBadge: "Lĩnh vực nghiên cứu & mối quan tâm học thuật",
       academicInterests: [
         "Lịch sử & Văn hóa Việt Nam",
@@ -300,25 +319,28 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "02 giáo dục & tác động cộng đồng",
       headlinePart1: "Tiếp sức thế hệ trẻ ",
       headlineHighlight: "& Giáo dục",
+      subhead:
+        "Các sáng kiến do học sinh dẫn dắt nhằm mở rộng cơ hội tiếp cận tài liệu học tập hệ thống, định hướng thi cử và hỗ trợ sức khỏe tinh thần cho học sinh lớp 9 ôn thi vào lớp 10 tại Hà Nội.",
       tabHshk: "High School Help Kit",
       tabAdvisor: "Advisor x Advisee",
       hshk: {
         title: "High School Help Kit (HSHK)",
-        subtitle: "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS & THPT toàn quốc",
-        role: "Trưởng ban Diễn giả / Head of Academic Department",
+        subtitle: "Cộng đồng giáo dục do học sinh điều hành hỗ trợ sĩ tử lớp 9 trên toàn Hà Nội vượt qua kỳ thi tuyển sinh vào lớp 10 công lập và chuyên.",
+        role: "Trưởng ban Chuyên môn (nguyên Trưởng nhóm Sử & Thành viên)",
         timeline: "2024 – Hiện tại",
         overview:
-          "Tổ chức phi lợi nhuận về giáo dục dành cho học sinh THCS và THPT trên toàn quốc, đồng hành và hỗ trợ học sinh qua các kỳ thi tuyển sinh và định hướng tương lai.",
+          "High School Help Kit là cộng đồng giáo dục do học sinh vận hành nhằm đồng hành cùng học sinh lớp 9 trên địa bàn Hà Nội trong kỳ thi tuyển sinh vào các trường THPT công lập và chuyên.",
         metrics: [
-          { value: "70.000+", label: "người theo dõi trên mạng xã hội" },
-          { value: "14", label: "nhóm học tập chuyên biệt ôn thi" },
-          { value: "600+", label: "học sinh & phụ huynh tại Unboxing Day 2025" },
-          { value: "100+", label: "tài liệu, đề thi & bài viết xuất bản" },
+          { value: "70.000+", label: "người theo dõi dự án" },
+          { value: "14+", label: "nhóm học tập Facebook (7k–16k TV/nhóm)" },
+          { value: "~600", label: "học sinh & phụ huynh tại Unboxing Day 2025" },
+          { value: "550+", label: "học sinh tham dự các buổi chia sẻ chiến lược thi" },
         ],
         responsibilities: [
-          "Lãnh đạo và quản lý nhân sự: Điều hành toàn bộ hoạt động tuyển dụng, đào tạo và gắn kết đội ngũ thành viên của tổ chức.",
-          "Đồng tổ chức sự kiện 'Unboxing Day 2025': Sự kiện offline lớn nhất trong năm của HSHK với quy mô 600+ người tham dự; phụ trách điều phối nhân sự vận hành, quản lý tình nguyện viên và hỗ trợ trải nghiệm của người tham dự.",
-          "Quản lý vận hành cộng đồng: Điều phối hoạt động của 14 nhóm học tập, đảm bảo môi trường học tập tích cực, an toàn và hiệu quả cho hàng nghìn học sinh.",
+          "Điều hành hơn 14 nhóm học tập trên Facebook (7.000–16.000 thành viên/nhóm; 70.000+ người theo dõi dự án), duy trì đều đặn 17+ bài viết chuyên môn mỗi tháng trên mỗi nhóm suốt 8 tháng (trung bình 450 học sinh tiếp cận/bài) cùng 14 nhóm chat tư vấn và chiến dịch chăm sóc sức khỏe tinh thần (Letters to You).",
+          "Đồng điều phối sự kiện Unboxing Day 2025 đón tiếp gần 600 học sinh và phụ huynh, tích hợp tư vấn 1-1, 6 phòng chuyên biệt các trường chuyên, không gian Bảo tàng tương tác cùng các phiên trao đổi với chuyên gia tâm lý và dinh dưỡng.",
+          "Dẫn dắt Nhóm môn Lịch sử tổng hợp 100+ tài liệu ôn tập miễn phí và xuất bản 50+ bài viết học thuật – định hướng (2024–2025), trực tiếp hướng dẫn hơn 100 thí sinh lớp 9.",
+          "Trực tiếp chia sẻ chiến lược làm bài thi cho 550+ học sinh với vai trò Diễn giả 1-1 (Unboxing Day 2024, 50+ học sinh) và Diễn giả Bảo tàng (Maska 2025, 500+ học sinh).",
         ],
         reflectionPrompt:
           "Việc quản lý một đội ngũ trẻ và phục vụ cộng đồng 70k+ học sinh dạy bạn điều gì về lãnh đạo? Bài học lớn nhất là gì?",
@@ -326,21 +348,22 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       },
       advisor: {
         title: "Dự án Advisor x Advisee 2025",
-        subtitle: "Chương trình gia sư & cố vấn học tập môn Lịch sử và Ngữ văn chuyên",
-        role: "Gia sư trực tiếp & Cố vấn môn Lịch sử và Ngữ văn / Tutor & Mentor",
+        subtitle: "Chương trình gia sư tình nguyện môn Lịch sử & Ngữ văn cho học sinh lớp 9",
+        role: "Gia sư Tình nguyện môn Lịch sử & Ngữ văn",
         timeline: "2025",
         overview:
-          "Chương trình đồng hành, hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Lịch sử và Ngữ văn tại các trường THPT chuyên trên địa bàn Hà Nội.",
+          "Chương trình dạy học miễn phí môn Lịch sử và Ngữ văn dành cho học sinh lớp 9 có hoàn cảnh khó khăn ôn thi vào lớp 10 công lập và chuyên tại Hà Nội.",
         metrics: [
-          { value: "1-kèm-1", label: "cố vấn & định hướng cá nhân hóa" },
-          { value: "100%", label: "tận tâm bám sát tiến độ học tập" },
+          { value: "Miễn phí", label: "gia sư Lịch sử & Ngữ văn cho học sinh khó khăn" },
+          { value: "Tự biên soạn", label: "giáo án & slide bài giảng hệ thống" },
           { value: "Lịch sử & Ngữ văn", label: "chuẩn đầu ra tuyển sinh lớp 10 chuyên" },
         ],
         responsibilities: [
-          "Hỗ trợ học sinh lớp 9 ôn thi vào lớp 10 chuyên Lịch sử và Ngữ văn tại các trường THPT chuyên Hà Nội.",
-          "Xây dựng lộ trình học tập cá nhân hóa, phương pháp ghi nhớ dòng sự kiện, phân tích tác phẩm và kỹ năng viết luận Lịch sử – Ngữ văn.",
-          "Giúp học sinh rèn luyện tư duy phản biện, làm quen cấu trúc đề thi và đạt kết quả tốt trong kỳ thi tuyển sinh.",
+          "Trực tiếp dạy kèm miễn phí môn Lịch sử và Ngữ văn cho các em học sinh lớp 9 có hoàn cảnh khó khăn đang ôn thi vào các trường THPT công lập và chuyên tại Hà Nội.",
+          "Tự xây dựng giáo án chi tiết và hệ thống slide bài giảng từ đầu nhằm mở rộng cơ hội ôn thi bài bản vượt ra ngoài các lớp học thêm thu phí.",
         ],
+        reflection:
+          "Khi còn là thí sinh, mình nhìn áp lực như khoảng cách giữa điểm số của bản thân và điểm chuẩn. Đó là vấn đề của riêng mình, và cách giải quyết là học chăm hơn.\nKhi trở thành gia sư, mình nhìn thấy những điều điểm số không thể hiện hết. Có em không có điều kiện học thêm. Có em chưa biết lập kế hoạch ôn tập. Có em thuộc bài rất kỹ nhưng lại sợ làm bố mẹ thất vọng. Học chăm hơn không thể giải quyết hết những điều đó.\nMình từng nghĩ tất cả chúng mình đều đang bước vào cùng một kỳ thi. Giờ mình hiểu chúng mình chỉ cùng làm chung một tờ đề thi mà thôi.",
         reflectionPrompt:
           "Chia sẻ cảm nhận khi từ một thí sinh đi thi trở thành người hướng dẫn, áp lực thi cử và sự đồng hành cùng các em học sinh lớp 9.",
         imageLabel: "Dự án Advisor x Advisee 2025 / Hoạt động giảng dạy & cố vấn",
@@ -350,66 +373,62 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "03 nghệ thuật & văn hóa",
       headlinePart1: "Kể chuyện qua ",
       headlineHighlight: "Nghệ thuật & Âm nhạc",
-      subhead: "",
+      subhead: "Các vở diễn sân khấu, kể chuyện bằng hình ảnh và biểu diễn nhạc cổ điển khám phá ký ức lịch sử, nếp sống đô thị và sức bền bỉ của con người.",
       works: [
         {
           id: "gala25",
-          title: "Nhạc kịch GALA'25: \"Hồi Ức Vỡ\"",
-          role: "Nữ diễn viên chính / Lead Actress – Clara",
+          title: "Nhạc kịch GALA'25: \"Hồi Ức Vỡ\" (Shattered Memories)",
+          role: "Nữ diễn viên chính nhạc kịch gốc (Vai \"Clara\")",
           timeline: "2025",
           imageLabel: "Hình ảnh biểu diễn Nhạc kịch GALA'25: Hồi Ức Vỡ (Vai Clara)",
           videoUrl: "https://youtu.be/yywH1HC79N4",
-          tags: ["Nữ chính", "1.000+ Khán giả", "Chuyên Ams"],
+          tags: ["Nữ chính", "1.000+ Khán giả", "Chuyên Ams", "Nhạc kịch gốc"],
           details: [
-            "Vở nhạc kịch thường niên quy mô lớn của học sinh trường THPT Chuyên Hà Nội - Amsterdam.",
-            "Hóa thân vào nhân vật chính Clara, thể hiện trọn vẹn diễn biến tâm lý phức tạp qua lời thoại, diễn xuất hình thể và giọng hát trực tiếp trước hơn 1.000 khán giả.",
-            "Phối hợp cùng dàn diễn viên, ban nhạc và đội ngũ sản xuất trong suốt nhiều tháng tập luyện cường độ cao.",
+            "Đảm nhận vai chính Clara trong vở nhạc kịch sân khấu nguyên tác lấy bối cảnh nước Mỹ cuối thế kỷ XX — một cô gái trẻ đối diện với sang chấn quá khứ và ký ức đánh mất, khai thác chủ đề gia đình, lý tưởng cá nhân và sự chữa lành cảm xúc trước hơn 1.000 khán giả.",
+            "Thực hiện nghiên cứu lịch sử – xã hội về nước Mỹ cuối thế kỷ XX và tâm lý học sang chấn để làm nền tảng nhập vai xuyên suốt nhiều tháng tập luyện.",
           ],
-          reflectionPrompt:
-            "2–3 câu reflection về trải nghiệm hóa thân vào nhân vật Clara, cách nghệ thuật sân khấu giúp bạn thấu hiểu tâm lý con người và kết nối với khán giả.",
-        },
-        {
-          id: "hanoi-culture",
-          title: "Dự án Video Khám phá Văn hóa Hà Nội",
-          role: "Người sáng tạo nội dung & Dẫn chuyện / Creator & Narrator",
-          timeline: "2024 – 2025",
-          imageLabel: "Hình ảnh Dự án Video Khám phá Văn hóa Hà Nội / Dẫn hiện trường",
-          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
-          tags: ["Video Content", "Khám phá Văn hóa", "Di sản Hà Nội", "Kể chuyện"],
-          details: [
-            "Chuỗi video ngắn khám phá các địa điểm lịch sử, làng nghề truyền thống và nét đẹp văn hóa đặc trưng của Hà Nội (phố cổ, di tích lịch sử, không gian văn hóa cộng đồng).",
-            "Tự nghiên cứu tư liệu lịch sử, viết kịch bản, trực tiếp dẫn hiện trường và tham gia biên tập video.",
-            "Mục tiêu: Lan tỏa tình yêu lịch sử – văn hóa Hà Nội đến thế hệ trẻ bằng ngôn ngữ trực quan, hiện đại.",
-          ],
-        },
-        {
-          id: "historical-stage",
-          title: "Tái hiện Lịch sử trên Sân khấu Học đường",
-          role: "Diễn viên & Cố vấn Lịch sử / Actor & Historical Advisor",
-          timeline: "2024 – 2025",
-          imageLabel: "Hình ảnh Tái hiện Lịch sử trên Sân khấu Học đường Chuyên Sử Ams",
-          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
-          tags: ["Kịch Lịch sử", "Diễn xuất", "Cố vấn Tư liệu", "Sử Ams"],
-          details: [
-            "Các tiểu phẩm, hoạt cảnh lịch sử trong khuôn khổ các chương trình học tập và hoạt động ngoại khóa của khối Chuyên Sử trường Ams.",
-            "Đóng góp vào việc thẩm định độ chính xác của trang phục, bối cảnh và lời thoại lịch sử.",
-            "Tham gia diễn xuất để 'thổi hồn' và truyền tải cảm xúc chân thực vào các nhân vật lịch sử.",
-          ],
+          reflection:
+            "Clara sống ở nước Mỹ cuối thế kỷ XX, khi rối loạn căng thẳng sau sang chấn chỉ mới được công nhận là một chẩn đoán chính thức. Thay vì gọi tên nỗi đau, cô trốn chạy khỏi nó: sau khi em gái mất trong một vụ hỏa hoạn, cô dựng nên một thế giới trong mơ nơi Ashley vẫn còn sống. Chi tiết khiến mình suy nghĩ lâu nhất là chính Ashley trong tưởng tượng ấy mới là người nói với cô rằng đó không phải lỗi của cô. Clara chỉ có thể tự tha thứ cho mình qua giọng nói của một người khác.\nHóa thân vào Clara dạy mình rằng đồng cảm không phải là bảo ai đó hãy bước tiếp. Đồng cảm là ở lại đủ lâu để lắng nghe những điều họ không thể thốt thành lời.",
         },
         {
           id: "classical-piano",
-          title: "Nghệ thuật Piano Cổ điển – 12+ năm gắn bó",
-          role: "Nghệ sĩ Piano / Classical Pianist",
+          title: "Biểu diễn Piano Cổ điển & Đào tạo Cá nhân",
+          role: "Học viên Độc lập (Kèm riêng 1-1)",
           timeline: "2013 – Hiện tại",
           imageLabel: "Hình ảnh Biểu diễn Piano Cổ điển tại Le Rythme Concert",
           tags: ["Nhạc Cổ điển", "12+ Năm rèn luyện", "Le Rythme Concert", "Hòa nhạc"],
           details: [
-            "Học và rèn luyện piano cổ điển liên tục trong hơn 12 năm.",
-            "Biểu diễn định kỳ tại các chương trình hòa nhạc thường niên của Le Rythme Concert (2018, 2020, 2023).",
-            "Đạt huy chương / chứng nhận biểu diễn xuất sắc tại các kỳ hòa nhạc.",
+            "Theo đuổi hơn 12 năm rèn luyện piano cổ điển cá nhân hóa từ năm 4 tuổi dưới sự hướng dẫn 1-1, nuôi dưỡng cảm thụ âm nhạc chuyên sâu và kỷ luật tự luyện tập ngoài lộ trình nhạc viện.",
+            "Biểu diễn độc tấu các tác phẩm cổ điển tại chuỗi hòa nhạc Le Rythme Concert (2022–2023), trực tiếp hỗ trợ khả năng giữ nhịp thanh nhạc, điều tiết cảm xúc và bản lĩnh sân khấu cho vở nhạc kịch GALA'25.",
           ],
-          reflectionPrompt:
-            "2–3 câu reflection về việc 12+ năm học piano cổ điển rèn luyện tính kiên trì, kỷ luật và cách tư duy âm nhạc ảnh hưởng đến khả năng cảm thụ lịch sử và văn hóa.",
+          reflection:
+            "Mình ngồi vào đàn piano lần đầu năm bốn tuổi, và từ đó chưa từng thật sự rời đi. Không có lộ trình nhạc viện hay tấm bằng chuyên nghiệp nào để hướng tới, chỉ có mình và một câu nhạc mình vẫn chưa đánh trọn vẹn.\nMình từng nghĩ đam mê nhất định phải dẫn tới một đích đến nào đó. Cây đàn piano đã ở bên mình hơn mười hai năm, và chưa một lần hỏi mình đang đi về đâu.",
+        },
+        {
+          id: "hanoi-culture",
+          title: "Dự án Khám phá Văn hóa Hà Nội – Video Quảng bá Ngắn",
+          role: "Nghiên cứu Nội dung & Đồng sản xuất (Chiến dịch Khối 12)",
+          timeline: "2026",
+          imageLabel: "Hình ảnh Dự án Video Khám phá Văn hóa Hà Nội / Dẫn hiện trường",
+          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
+          tags: ["Video Ngắn", "Văn hóa Hà Nội", "Nếp sống Đô thị", "Kể chuyện"],
+          details: [
+            "Nghiên cứu và tổng hợp các tập quán văn hóa thường nhật của người dân Hà Nội thành một video ngắn quảng bá cho chiến dịch Khối 12.",
+            "Kết nối những nếp sinh hoạt đô thị bình dị với bản sắc của người trẻ hôm nay thông qua ngôn ngữ hình ảnh gần gũi.",
+          ],
+        },
+        {
+          id: "historical-stage",
+          title: "Tái hiện Lịch sử trên Sân khấu – Chương trình Khối Chuyên Sử",
+          role: "Đồng sáng tạo & Điều phối Sản xuất (Hội diễn Văn hóa Trường)",
+          timeline: "2025",
+          imageLabel: "Hình ảnh Tái hiện Lịch sử trên Sân khấu Học đường Chuyên Sử Ams",
+          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
+          tags: ["Kịch Lịch sử", "Sân khấu", "Di sản Việt Nam", "Sử Ams"],
+          details: [
+            "Cùng các thành viên trong khối xây dựng kịch bản kể chuyện, dàn dựng sân khấu và đạo cụ cho tiết mục tái hiện lịch sử trực tiếp, kết nối di sản Việt Nam với sức mạnh bền bỉ của người mẹ.",
+            "Trình diễn trước đông đảo học sinh và thầy cô trong khuôn khổ hội diễn văn hóa thường niên của trường.",
+          ],
         },
       ],
     },
@@ -431,16 +450,27 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       leadershipTitlePart1: "Hoạt động Ngoại khóa & Vai trò ",
       leadershipTitleHighlight: "Lãnh đạo",
       affiliationsTitle: "Các tổ chức & Đơn vị đồng hành",
+      skillsTitle: "Ngôn ngữ & Kỹ năng cốt lõi",
+      languagesLabel: "Ngôn ngữ:",
+      languagesValue: "Tiếng Việt (Bản ngữ) • Tiếng Anh (Thành thạo học thuật — IELTS 7.5)",
+      coreSkillsLabel: "Kỹ năng cốt lõi:",
+      coreSkills: [
+        "Điều phối cộng đồng",
+        "Diễn thuyết trước công chúng",
+        "Thiết kế giáo trình",
+        "Nghiên cứu lịch sử",
+        "Vận hành liên nhóm",
+      ],
       honorsList: [
         {
-          title: "Giải Nhất Kỳ thi HSG Lịch sử cấp Thành phố Hà Nội",
-          category: "Lớp 9 • Sở Giáo dục & Đào tạo Hà Nội",
-          year: "2023 – 2024",
+          title: "Giải Ba Kỳ thi HSG Lịch sử cấp Thành phố Hà Nội (Bảng THPT)",
+          category: "Sở Giáo dục & Đào tạo Hà Nội",
+          year: "2026",
         },
         {
-          title: "Giải Ba Kỳ thi HSG Lịch sử cấp Thành phố Hà Nội (Thi vượt cấp)",
-          category: "Lớp 11 • Kỳ thi HSG cấp Thành phố",
-          year: "2025 – 2026",
+          title: "Danh hiệu Học sinh Xuất sắc & Học bổng Khuyến khích Học tập (4 học kỳ liên tiếp)",
+          category: "Trường THPT Chuyên Hà Nội - Amsterdam",
+          year: "2024 – 2026",
         },
         {
           title: "Á khoa Kỳ thi vào 10 Chuyên Lịch sử Trường THPT Chuyên Hà Nội - Amsterdam",
@@ -448,37 +478,42 @@ export const translations: Record<"vi" | "en", TranslationData> = {
           year: "2024",
         },
         {
-          title: "Học bổng Khuyến khích Học tập Chuyên Ams",
-          category: "Học tập xuất sắc toàn diện",
-          year: "Các kỳ học",
+          title: "Học bổng Khuyến khích Học tập dành cho Học sinh Xuất sắc",
+          category: "Sở Giáo dục & Đào tạo Hà Nội",
+          year: "2024",
         },
         {
-          title: "Huy chương & Chứng nhận Hòa nhạc Piano Le Rythme",
-          category: "Biểu diễn độc tấu & hòa tấu Piano Cổ điển",
-          year: "2018, 2020, 2023",
+          title: "Giải Nhất Kỳ thi HSG Lịch sử cấp Thành phố Hà Nội (Bảng THCS)",
+          category: "Lớp 9 • Sở Giáo dục & Đào tạo Hà Nội",
+          year: "2024",
+        },
+        {
+          title: "Huy chương Bạc (2023) & Giải Khuyến khích (2022) Hòa nhạc Piano Le Rythme",
+          category: "Biểu diễn độc tấu Piano Cổ điển",
+          year: "2022 – 2023",
         },
       ],
       leadershipList: [
         {
-          title: "HoHA – Humans of Hanoi-Amsterdam",
-          role: "Trưởng ban Nhân sự / Head of Human Resources",
-          timeline: "2025 – Hiện tại",
+          title: "Humans of Hanoi - Amsterdam High School (HoHA)",
+          role: "Trưởng ban Nhân sự (CLB & Humanoid Mùa 9; nguyên Thành viên HR & OC Mùa 8)",
+          timeline: "2024 – 2026",
           description:
-            "CLB nhiếp ảnh và nghệ thuật kể chuyện con người trường Ams. Lãnh đạo hoạt động tuyển dụng, đào tạo và gắn kết đội ngũ thành viên.",
+            "Dẫn dắt công tác tuyển chọn ứng viên và điều phối vận hành nội bộ cho tổ chức kể chuyện con người của học sinh trường Ams, ghi lại bản sắc đô thị Hà Nội. Quản lý điều phối tình nguyện viên và hậu cần cho Triển lãm Humanoid (2025, 2026), Humanoid Race Day (2026 - khám phá lịch sử đô thị) và The Merry Express (2025, 2026).",
         },
         {
           title: "Khối Chuyên Sử – THPT Chuyên Hà Nội - Amsterdam",
-          role: "Phó Khối trưởng / Vice Head of Cohort",
-          timeline: "2024 – Hiện tại",
+          role: "Phó Khối trưởng",
+          timeline: "06/2024 – 11/2025",
           description:
-            "Đại diện và điều phối các hoạt động của học sinh chuyên Sử toàn trường; kết nối các thế hệ học sinh chuyên Sử qua các hoạt động truyền thống, học thuật và giao lưu.",
+            "Trực tiếp điều phối hậu cần, ngân sách và kế hoạch sáng tạo cho học sinh Khối Chuyên Sử (lớp 10–12) qua các chương trình Trại Khối (\"Quá khứ nối tiếp Tương lai\") và Ngày hội Khiêu vũ (\"Vượt lên chính mình\").",
         },
         {
-          title: "Camp Blast 2025",
-          role: "Tình nguyện viên / Camp Counselor",
+          title: "Camp Blast 2025: Sunny Land",
+          role: "Tình nguyện viên Thanh niên",
           timeline: "2025",
           description:
-            "Trại hè thanh thiếu niên; hướng dẫn và hỗ trợ các em trại viên trong các hoạt động rèn luyện kỹ năng mềm, làm việc nhóm và phát triển bản thân.",
+            "Hoàn thành hơn 2 tháng tập huấn giáo trình và trực tiếp quản lý, hướng dẫn các em nhỏ xuyên suốt trại hè 6 ngày đa lĩnh vực (Khoa học, Cảm xúc, Văn hóa, Thể thao), tổ chức các workshop hằng ngày rèn kỹ năng làm việc nhóm và nhận thức xã hội.",
         },
       ],
       affiliations: [
@@ -626,6 +661,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
     hero: {
       classLabel: "class",
       classYear: "2027",
+      leadStatement:
+        "I want to know whose stories history leaves out, and how young people can tell them in their own voices.",
       leadPrompt:
         "Opening statement (15–20 words) introducing your passion for the connection between history, youth culture, and the art of storytelling.",
       inspireTitle: "inspire",
@@ -638,6 +675,11 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       cardBadge: "short bio & personal narrative",
       schoolSubtitle: "History • Arts • Social Impact",
       portraitLabel: "Portrait Photo",
+      narrativeParagraphs: [
+        "Throughout my early year in the History-specialized class, I looked for histories and dates. Then my classmates and I made a short video about the everyday habits of Hanoians, and I found it in things people do without thinking. A habit is history that never made into a textbook. Now I look at my own generation the same way, and ask which of our routines we inherited and which we are investing.",
+        "The same curious about people connects the things I do. A ninth grader asking which chapter to revise, a character in a musical, a phrase on the piano: each carries something unsaid. Running study groups, tutoring for free and playing piano have taught me that people open up when someone listens before answering.",
+        "Hanoi taught me to notice many things, but what it cannot tell me is which of its habits are its own. Do neighbours in Seoul or Hong Kong hold on to the same small rituals, and what made them last? At university, I want to compare societies, so that what I notice at home becomes something I can explain.",
+      ],
       bodyPendingTitle: "[Pending: Personal Narrative (150–220 words)]",
       bodyPendingLead: "4 core narrative directions:",
       coreQuestions: {
@@ -650,8 +692,9 @@ export const translations: Record<"vi" | "en", TranslationData> = {
         q4Title: "Future Aspirations:",
         q4Desc: "How do you intend to leverage this foundation in history, social sciences, and the arts moving forward?",
       },
-      pullQuoteBadge: "Pull Quote / Personal Insight",
-      pullQuoteText: "[Pending: A personal habit or perspective reflecting your authentic self]",
+      pullQuoteBadge: "Personal Perspective",
+      pullQuoteText:
+        "Outside class, I am usually at the piano, as I have been since I was four. I repeat the quiet bars most, because they are the easiest to rush. Besides, I am the friend who asks one more question after everyone else has moved on. I have never met a boring person, only people nobody has asked properly.",
       interestsBadge: "Academic Interests Tags",
       academicInterests: [
         "Vietnamese History & Heritage",
@@ -669,47 +712,51 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "02 education & community impact",
       headlinePart1: "Empowering youth ",
       headlineHighlight: "& education",
+      subhead:
+        "Peer-led initiatives expanding access to structured academic resources, exam orientation, and mental-health support for Grade 9 students preparing for Hanoi's high school entrance examinations.",
       tabHshk: "High School Help Kit",
       tabAdvisor: "Advisor x Advisee",
       hshk: {
         title: "High School Help Kit (HSHK)",
-        subtitle: "Nationwide educational non-profit organization for middle & high school students",
-        role: "Head of Academic Department",
+        subtitle: "Student-run educational community supporting Grade 9 candidates across Hanoi through high-stakes public and specialized high school admissions.",
+        role: "Head of Academic Department (prev. History Group Leader & Member)",
         timeline: "2024 – Present",
         overview:
-          "Nationwide educational non-profit supporting secondary and high school students across Vietnam through entrance examinations and personal growth guidance.",
+          "High School Help Kit is a student-run educational community supporting Grade 9 candidates across Hanoi through high-stakes public and specialized high school admissions.",
         metrics: [
-          { value: "70,000+", label: "social media followers" },
-          { value: "14", label: "dedicated subject study groups" },
-          { value: "600+", label: "attendees at Unboxing Day 2025" },
-          { value: "100+", label: "published guides, mock exams & articles" },
+          { value: "70,000+", label: "project followers" },
+          { value: "14+", label: "Facebook study groups (7k–16k members/group)" },
+          { value: "~600", label: "students & parents at Unboxing Day 2025" },
+          { value: "550+", label: "students in live exam-strategy sessions" },
         ],
         responsibilities: [
-          "Human Resources Leadership: Supervised recruitment, onboarding, training, and team culture for all organizational departments.",
-          "Co-organized 'Unboxing Day 2025': HSHK's largest annual offline conference welcoming 600+ students and parents; coordinated operational staff and volunteer experience.",
-          "Community Operations: Managed 14 specialized study groups, fostering a safe, encouraging, and productive academic environment for thousands of learners.",
+          "Managed 14+ Facebook study groups (7,000–16,000 members per group; 70,000+ project followers), sustaining 17+ monthly academic posts per group over 8 months (averaging 450 students reached per post) alongside 14 active advising chat groups and mental-health initiatives (Letters to You).",
+          "Co-managed Unboxing Day 2025 for nearly 600 students and parents, integrating 1-on-1 consultations, 6 specialized high school rooms, an interactive Museum space, and guidance sessions with psychologists and nutritionists.",
+          "Led the History Subject Group to curate 100+ free study files and publish 50+ academic and orientation articles (2024–2025), directly guiding 100+ Grade 9 candidates.",
+          "Delivered live exam-strategy sessions to 550+ students as a 1-on-1 Speaker (Unboxing Day 2024, 50+ students) and Museum Speaker (Maska 2025, 500+ students).",
         ],
         reflectionPrompt:
           "What did leading a youth team and serving a 70k+ community teach you about leadership? What was your most defining lesson?",
         imageLabel: "High School Help Kit (HSHK) / Unboxing Day 2025",
       },
       advisor: {
-        title: "Advisor x Advisee Project 2025",
-        subtitle: "Mentorship & tutoring program for specialized History & Literature entrance exams",
-        role: "History & Literature Tutor & Mentor",
+        title: "Advisor x Advisee 2025",
+        subtitle: "Free History & Literature tutoring and structured exam preparation for underprivileged Grade 9 students",
+        role: "History & Literature Volunteer Tutor",
         timeline: "2025",
         overview:
-          "Mentorship initiative supporting 9th-grade students preparing for competitive 10th-grade specialized History & Literature entrance examinations in Hanoi.",
+          "Volunteer tutoring program providing free History and Literature preparation for underprivileged Grade 9 students aiming for Hanoi's competitive public and specialized high schools.",
         metrics: [
-          { value: "1-on-1", label: "personalized mentorship & guidance" },
-          { value: "100%", label: "dedicated milestone tracking" },
-          { value: "History & Lit", label: "specialized 10th grade exam standards" },
+          { value: "Free", label: "History & Literature tutoring for underprivileged students" },
+          { value: "From Scratch", label: "structured lesson plans & slide decks" },
+          { value: "History & Lit", label: "specialized 10th grade entrance standards" },
         ],
         responsibilities: [
-          "Directly tutored 9th graders preparing for specialized History & Literature entrance exams across Hanoi.",
-          "Formulated individualized study roadmaps, chronological timeline memory techniques, literary analysis, and essay-writing strategies.",
-          "Cultivated critical thinking and analytical frameworks, helping students achieve admission into top specialized schools.",
+          "Provided free History and Literature tutoring to underprivileged Grade 9 students preparing for Hanoi's competitive public and specialized high school entrance examinations.",
+          "Authored structured lesson plans and instructional slide decks from scratch to expand organized exam preparation beyond paid tutoring centers.",
         ],
+        reflection:
+          "As a candidate, I saw pressure as the gap between my score and the cut-off. It was my problem, and the solution was to study harder.\nAs a tutor, I saw what a score cannot show. One student had no paid tutor. Another had no study plan. Another knew the lesson well but was afraid of letting her parents down. Studying harder could not solve all of that.\nI used to think we were all sitting the same exam. Now I know we only share the same paper.",
         reflectionPrompt:
           "Reflect on transitioning from a student examinee to a mentor, handling exam pressure, and walking alongside younger peers.",
         imageLabel: "Advisor x Advisee Project 2025 / Tutoring & Mentorship",
@@ -719,66 +766,62 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       badge: "03 artistic & cultural works",
       headlinePart1: "Storytelling through ",
       headlineHighlight: "art & music",
-      subhead: "",
+      subhead: "Stage productions, visual storytelling, and classical music performances exploring historical memory, urban routines, and human resilience.",
       works: [
         {
           id: "gala25",
-          title: "Musical Theatre GALA'25: \"Shattered Memories\" (Hồi Ức Vỡ)",
-          role: "Lead Actress – Clara",
+          title: "GALA'25: Hồi Ức Vỡ (Shattered Memories)",
+          role: "Original Musical Lead Actress (\"Clara\")",
           timeline: "2025",
           imageLabel: "Musical Theatre GALA'25: Shattered Memories (Role: Clara)",
           videoUrl: "https://youtu.be/yywH1HC79N4",
-          tags: ["Lead Actress", "1,000+ Audience", "Ams Gifted"],
+          tags: ["Lead Actress", "1,000+ Audience", "Ams Gifted", "Original Musical"],
           details: [
-            "Major annual musical production staged by students of Hanoi - Amsterdam High School for the Gifted.",
-            "Portrayed the lead character Clara, conveying complex psychological arcs through dialogue, bodily expression, and live vocal performance before 1,000+ spectators.",
-            "Collaborated with cast, live orchestra, and production crews across months of intensive rehearsals.",
+            "Anchored an original stage musical set in late 20th-century America, portraying Clara, a young woman confronting past trauma and lost memories, to explore themes of family, personal ideals, and emotional healing before 1,000+ attendees.",
+            "Conducted socio-historical research on late 20th-century American society and trauma psychology to ground character interpretation across months of rehearsals.",
           ],
-          reflectionPrompt:
-            "2–3 reflection sentences on bringing Clara to life, how stage arts foster empathy for human psychology, and building resonance with an audience.",
-        },
-        {
-          id: "hanoi-culture",
-          title: "Hanoi Cultural Discovery Video Project",
-          role: "Creator & Narrator",
-          timeline: "2024 – 2025",
-          imageLabel: "Hanoi Cultural Discovery Video Project / On-site Presentation",
-          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
-          tags: ["Video Content", "Cultural Discovery", "Hanoi Heritage", "Storytelling"],
-          details: [
-            "Short-form documentary series spotlighting historic landmarks, traditional craft villages, and living cultural spaces in Hanoi.",
-            "Independently researched archival records, scripted narratives, hosted on-site field shoots, and contributed to post-production editing.",
-            "Mission: Igniting love for Hanoi's heritage among youth through cinematic, relatable, and contemporary visual storytelling.",
-          ],
-        },
-        {
-          id: "historical-stage",
-          title: "Living History on High School Stage",
-          role: "Actor & Historical Advisor",
-          timeline: "2024 – 2025",
-          imageLabel: "Living History Stage Productions / Ams History Cohort",
-          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
-          tags: ["Historical Drama", "Stage Acting", "Archival Advisor", "Ams History"],
-          details: [
-            "Historical theatrical sketches and vignettes staged within academic showcases and extracurricular milestones at Hanoi - Amsterdam.",
-            "Advised on historical authenticity of period costumes, sets, and speech cadence.",
-            "Breathed emotional resonance and human vulnerability into iconic figures from Vietnam's history.",
-          ],
+          reflection:
+            "Clara lives in late twentieth-century America, when post-traumatic stress had only recently become an official diagnosis. Instead of naming her pain, she hides from it: after her younger sister dies in a fire, she builds a dream world where Ashley is still alive. The detail I thought about longest is that this imagined Ashley is the one who tells her it was not her fault. Clara could forgive herself only in someone else’s voice.\nPlaying her taught me that empathy is not asking someone to move on. It is staying long enough to hear what they cannot say.",
         },
         {
           id: "classical-piano",
-          title: "Classical Piano – 12+ Years of Dedication",
-          role: "Classical Pianist",
+          title: "Classical Piano Performance & Private Training",
+          role: "Independent Student (1-on-1 Tutelage)",
           timeline: "2013 – Present",
           imageLabel: "Classical Piano Performance at Le Rythme Concert Series",
           tags: ["Classical Music", "12+ Years Discipline", "Le Rythme Concert", "Pianist"],
           details: [
-            "Trained in classical piano repertoire continuously for over twelve years.",
-            "Regular performer at the annual Le Rythme Concert Series (2018, 2020, 2023).",
-            "Awarded distinctions and recital medals across concert seasons.",
+            "Pursued 12+ years of individualized classical piano training since age four via private mentorship, cultivating advanced musicality and independent practice habits outside formal conservatory tracks.",
+            "Performed solo classical works at Le Rythme Concert (2022–2023), directly strengthening vocal timing, emotional pacing, and live-stage composure for GALA'25.",
           ],
-          reflectionPrompt:
-            "2–3 reflection sentences on how 12+ years of classical piano cultivate perseverance and how musical structure influences your sensitivity to history and cultural expression.",
+          reflection:
+            "I was four when I first sat at a piano, and I have never really left. There was no conservatory plan and no certificate to work towards, just me and a phrase I still could not get right.\nI used to think a passion had to lead somewhere. The piano has been with me for more than twelve years, and it has never asked me where we are going.",
+        },
+        {
+          id: "hanoi-culture",
+          title: "Hanoi Cultural Exploration Project – Promotional Short Video",
+          role: "Content Researcher & Co-Producer (Grade 12 Campaign)",
+          timeline: "2026",
+          imageLabel: "Hanoi Cultural Exploration Project / Promotional Short Video",
+          videoUrl: "https://youtu.be/hoIXMMMH9ZY",
+          tags: ["Short Video", "Hanoi Culture", "Urban Routines", "Storytelling"],
+          details: [
+            "Researched and compiled everyday cultural practices of Hanoi residents into a promotional short video for the Grade 12 Campaign.",
+            "Connected grassroots urban routines to contemporary youth identity through accessible visual storytelling.",
+          ],
+        },
+        {
+          id: "historical-stage",
+          title: "Historical Stage Reenactment – History Cohort Showcase",
+          role: "Co-Creator & Production Coordinator (Annual School Cultural Competition)",
+          timeline: "2025",
+          imageLabel: "Historical Stage Reenactment / Ams History Cohort Showcase",
+          videoUrl: "https://youtu.be/7mF4z7d4e7Q",
+          tags: ["Historical Drama", "Stage Production", "Vietnamese Heritage", "Ams History"],
+          details: [
+            "Co-developed the narrative concept, staging, and physical props with cohort members for a live historical reenactment intertwining Vietnamese heritage with maternal resilience.",
+            "Performed before students and faculty at the annual school cultural competition.",
+          ],
         },
       ],
     },
@@ -800,54 +843,70 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       leadershipTitlePart1: "Extracurricular Roles & ",
       leadershipTitleHighlight: "Leadership",
       affiliationsTitle: "Associated Organizations & Cohorts",
+      skillsTitle: "Languages & Core Skills",
+      languagesLabel: "Languages:",
+      languagesValue: "Vietnamese (Native) • English (Advanced academic proficiency — IELTS 7.5)",
+      coreSkillsLabel: "Core Skills:",
+      coreSkills: [
+        "Community mobilization",
+        "Public speaking",
+        "Curriculum design",
+        "Historical inquiry",
+        "Cross-team operations",
+      ],
       honorsList: [
         {
-          title: "First Prize, Hanoi City History Student Academic Olympiad",
-          category: "Grade 9 • Hanoi Department of Education & Training",
-          year: "2023 – 2024",
+          title: "Third Prize, Hanoi Municipal Excellent Student Competition in History (High School Division)",
+          category: "Hanoi Department of Education & Training",
+          year: "2026",
         },
         {
-          title: "Third Prize, Hanoi City History Olympiad (Accelerated Participation)",
-          category: "Grade 11 • Citywide Academic Competition",
-          year: "2025 – 2026",
+          title: "Academic Excellence Award & Merit Scholarship (4 consecutive semesters), Hanoi - Amsterdam High School",
+          category: "Academic Merit Distinction",
+          year: "2024 – 2026",
         },
         {
-          title: "Salutatorian (Ranked 2nd overall), History-Specialized Entrance Exam, Hanoi - Amsterdam High School",
+          title: "Salutatorian (Ranked 2nd Overall), History-Specialized Entrance Exam, Hanoi - Amsterdam High School",
           category: "Grade 10 Specialized Entrance Examination",
           year: "2024",
         },
         {
-          title: "Merit Academic Scholarship, Hanoi - Amsterdam High School",
-          category: "Academic Merit Distinction",
-          year: "Academic Semesters",
+          title: "Merit Scholarship for Excellent Students, Hanoi Department of Education and Training",
+          category: "Municipal Academic Merit Distinction",
+          year: "2024",
         },
         {
-          title: "Distinction Medal, Le Rythme Classical Piano Concert Series",
-          category: "Solo & Ensemble Classical Repertoire",
-          year: "2018, 2020, 2023",
+          title: "First Prize, Hanoi Municipal Excellent Student Competition in History (Lower Secondary Division)",
+          category: "Grade 9 • Hanoi Department of Education & Training",
+          year: "2024",
+        },
+        {
+          title: "Silver Medal (2023) & Honorable Mention (2022), Le Rythme Piano Concert",
+          category: "Solo Classical Piano Repertoire",
+          year: "2022 – 2023",
         },
       ],
       leadershipList: [
         {
-          title: "HoHA – Humans of Hanoi-Amsterdam",
-          role: "Head of Human Resources",
-          timeline: "2025 – Present",
+          title: "Humans of Hanoi - Amsterdam High School (HoHA)",
+          role: "Head of Human Resources (Club & Humanoid Season 9; prev. HR & OC Member, Season 8)",
+          timeline: "2024 – 2026",
           description:
-            "Human storytelling and photography club of Hanoi - Amsterdam. Leading member recruitment, leadership development, and team engagement.",
+            "Led recruitment screening and coordinated internal operations for a student storytelling organization documenting Hanoi's urban identity and community voices. Managed volunteer staffing and logistics across Humanoid Exhibition (2025, 2026), Humanoid Race Day (2026 - urban history exploration), and The Merry Express (2025, 2026).",
         },
         {
-          title: "History-Specialized Cohort, Hanoi - Amsterdam High School",
-          role: "Vice Head of Cohort",
-          timeline: "2024 – Present",
+          title: "History Specialized Cohort, Hanoi - Amsterdam High School",
+          role: "Vice Head",
+          timeline: "Jun 2024 – Nov 2025",
           description:
-            "Representing and coordinating activities for all history-specialized students; connecting cohorts through tradition, academic forums, and community events.",
+            "Directed logistics, budget coordination, and creative planning for History-specialized students (Grades 10–12) across Cohort Camp (\"Past Connecting to Future\") and Dance Festival (\"Overcoming Oneself\").",
         },
         {
-          title: "Camp Blast 2025",
-          role: "Camp Counselor",
+          title: "Camp Blast 2025: Sunny Land",
+          role: "Youth Volunteer",
           timeline: "2025",
           description:
-            "Youth summer leadership camp; guided campers through team-building exercises, communication workshops, and self-discovery journeys.",
+            "Completed 2+ months of curriculum training and directly supervised children throughout a 6-day multidisciplinary camp (Science, Emotion, Culture, Sports), facilitating daily workshops that built teamwork and social awareness.",
         },
       ],
       affiliations: [

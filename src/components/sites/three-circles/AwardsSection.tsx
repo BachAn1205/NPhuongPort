@@ -34,7 +34,7 @@ export function AwardsSection() {
 
             <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#D93863]">
               <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25">
-                2018
+                2022
               </span>
               <span className="text-[#756369]">–</span>
               <span className="px-3 py-1 rounded-lg bg-[#FFF0F3] border border-[#EF6F8E]/25">
@@ -123,6 +123,31 @@ export function AwardsSection() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Languages & Core Skills */}
+          <div className="mt-6 pt-5 border-t border-[#21151A]/10 flex flex-col gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs sm:text-sm">
+              <span className="font-heading font-bold text-[#21151A]">
+                {t.awards.languagesLabel}
+              </span>
+              <span className="font-sans text-[#756369]">
+                {t.awards.languagesValue}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-heading font-bold text-xs sm:text-sm text-[#21151A] mr-1">
+                {t.awards.coreSkillsLabel}
+              </span>
+              {t.awards.coreSkills.map((skill, idx) => (
+                <span
+                  key={idx}
+                  className="px-3 py-1 bg-[#FFF0F3] text-[#21151A] text-xs font-semibold rounded-xl border border-[#EF6F8E]/20"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

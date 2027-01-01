@@ -21,11 +21,16 @@ export function ProjectsSection() {
       id="education-impact-section"
       className="w-full py-12 md:py-20 scroll-mt-20"
     >
-      <div className="mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#21151A] tracking-tight">
           {t.projects.headlinePart1}
           <span className="text-[#D93863]">{t.projects.headlineHighlight}</span>
         </h2>
+        {t.projects.subhead && (
+          <p className="font-sans text-xs sm:text-sm text-[#756369] max-w-md leading-relaxed">
+            {t.projects.subhead}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-8 md:gap-10">
@@ -102,15 +107,29 @@ export function ProjectsSection() {
               </ul>
             </div>
 
-            {SHOW_PENDING_CONTENT && (
-              <div className="p-4 sm:p-5 bg-[#FEE79A]/30 rounded-2xl border border-dashed border-[#FEE79A] text-xs sm:text-sm text-[#21151A] leading-relaxed">
-                <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider block mb-1">
+            {project.reflection ? (
+              <div className="p-4 sm:p-5 bg-[#FEE79A]/30 rounded-2xl border border-[#FEE79A] text-xs sm:text-sm text-[#21151A] leading-relaxed">
+                <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider block mb-1.5">
                   {language === "vi"
-                    ? "Góc nhìn phản tư & Bài học lãnh đạo"
-                    : "Leadership Reflection & Insights"}
+                    ? "Góc nhìn phản tư"
+                    : "Personal Reflection"}
                 </span>
-                <p className="italic text-[#756369]">&ldquo;{project.reflectionPrompt}&rdquo;</p>
+                <p className="italic text-[#21151A]/85 whitespace-pre-line">
+                  &ldquo;{project.reflection}&rdquo;
+                </p>
               </div>
+            ) : (
+              SHOW_PENDING_CONTENT &&
+              project.reflectionPrompt && (
+                <div className="p-4 sm:p-5 bg-[#FEE79A]/30 rounded-2xl border border-dashed border-[#FEE79A] text-xs sm:text-sm text-[#21151A] leading-relaxed">
+                  <span className="font-mono text-xs font-bold text-[#D93863] uppercase tracking-wider block mb-1">
+                    {language === "vi"
+                      ? "Góc nhìn phản tư & Bài học lãnh đạo"
+                      : "Leadership Reflection & Insights"}
+                  </span>
+                  <p className="italic text-[#756369]">&ldquo;{project.reflectionPrompt}&rdquo;</p>
+                </div>
+              )
             )}
           </article>
         ))}

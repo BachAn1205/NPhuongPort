@@ -70,9 +70,12 @@ export function HeroSection() {
 
         {/* Row 2: Subtitle & Information */}
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
-          <div className="md:col-span-6 md:pr-4 space-y-2">
+          <div className="md:col-span-6 md:pr-4 space-y-3">
             <p className="font-heading font-extrabold text-3xl sm:text-4xl md:text-[42px] lg:text-[48px] leading-[1.05] tracking-[-0.03em] text-[#21151A] text-balance">
               {t.common.name}
+            </p>
+            <p className="font-sans text-sm sm:text-base text-[#756369] leading-relaxed max-w-md">
+              {t.hero.leadStatement}
             </p>
             {/* Pending comment card */}
             {SHOW_PENDING_CONTENT && (
