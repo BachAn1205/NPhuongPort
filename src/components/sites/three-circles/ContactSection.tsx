@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 import { submitContactMessage } from "@/app/actions/contact";
@@ -159,9 +158,8 @@ export function ContactSection() {
 
           {/* Direct Contact & Waiting Info Bar */}
           <div
-            className={`mt-8 pt-8 border-t border-[#21151A]/10 grid grid-cols-1 gap-4 text-xs ${
-              SHOW_PENDING_CONTENT ? "sm:grid-cols-3" : "sm:grid-cols-2"
-            }`}
+            className={`mt-8 pt-8 border-t border-[#21151A]/10 grid grid-cols-1 gap-4 text-xs ${SHOW_PENDING_CONTENT ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
           >
             <div className="bg-[#FFF6F8] p-3 rounded-xl border border-[#EF6F8E]/20">
               <span className="font-mono text-[10px] text-[#756369] uppercase tracking-wider block mb-1">
@@ -197,18 +195,6 @@ export function ContactSection() {
                 {t.common.downloadCv}
               </span>
             </a>
-          </div>
-        </div>
-
-        {/* Envelope graphics below the card */}
-        <div className="relative -mt-16 sm:-mt-24 pointer-events-none select-none z-0 overflow-hidden rounded-b-3xl">
-          <div className="relative w-full h-44 sm:h-56">
-            <Image
-              src="/sites/three-circles/68-d0DkyP0q2p03a0Z3b1hL6yK24.png"
-              alt="Envelope envelope art illustration"
-              fill
-              className="object-contain object-bottom"
-            />
           </div>
         </div>
       </div>
