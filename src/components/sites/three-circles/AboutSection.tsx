@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
-import { SHOW_PENDING_CONTENT } from "@/lib/site-config";
 
 export function AboutSection() {
   const { language } = useLanguage();
@@ -90,29 +89,6 @@ export function AboutSection() {
                 {interest}
               </span>
             ))}
-          </div>
-        </div>
-
-        {/* Research & Independent Study */}
-        <div className="mt-8 pt-6 border-t border-[#21151A]/10">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#756369] font-medium block mb-2">
-            {t.about.researchBadge}
-          </span>
-          <div className="p-4 bg-[#FFF6F8] rounded-2xl border border-[#21151A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h4 className="font-heading font-bold text-sm sm:text-base text-[#21151A]">
-                {t.about.researchTitle}
-              </h4>
-              <p className="text-xs text-[#756369] mt-0.5">
-                {t.about.researchDesc}
-              </p>
-            </div>
-            {SHOW_PENDING_CONTENT && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EF6F8E]/10 text-[#D93863] text-xs font-semibold rounded-full border border-[#EF6F8E]/30 whitespace-nowrap self-start sm:self-auto">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EF6F8E]"></span>
-                {t.about.researchStatus}
-              </span>
-            )}
           </div>
         </div>
 
