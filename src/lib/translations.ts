@@ -132,6 +132,7 @@ export interface TranslationData {
     stat1: { value: string; label: string };
     stat2: { value: string; label: string };
     stat3: { value: string; label: string };
+    stat4: { value: string; label: string };
   };
   awards: {
     badge: string;
@@ -438,7 +439,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       bgLabel: "Hình ảnh trường THPT Chuyên Hà Nội - Amsterdam / Không gian học tập",
       stat1: { value: "9.6 / 10", label: "GPA Lớp 11 (GPA Lớp 10: 9.4)" },
       stat2: { value: "7.5", label: "Chứng chỉ IELTS Academic Overall" },
-      stat3: { value: "2027", label: "Khối Chuyên Sử • THPT Chuyên Hà Nội - Amsterdam" },
+      stat3: { value: "1510", label: "Điểm SAT (Digital SAT)" },
+      stat4: { value: "2027", label: "Khối Chuyên Sử • THPT Chuyên Hà Nội - Amsterdam" },
     },
     awards: {
       badge: "04 thành tích & hoạt động ngoại khóa",
@@ -831,7 +833,8 @@ export const translations: Record<"vi" | "en", TranslationData> = {
       bgLabel: "Hanoi - Amsterdam High School for the Gifted / Academic Environment",
       stat1: { value: "9.6 / 10", label: "Grade 11 GPA (Grade 10 GPA: 9.4)" },
       stat2: { value: "7.5", label: "IELTS Academic Overall" },
-      stat3: { value: "2027", label: "History Major • Hanoi - Amsterdam High School" },
+      stat3: { value: "1510", label: "SAT Score" },
+      stat4: { value: "2027", label: "History Major • Hanoi - Amsterdam High School" },
     },
     awards: {
       badge: "04 leadership, activities & honors",
